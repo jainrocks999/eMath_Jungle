@@ -1,3 +1,4 @@
+import 'package:emath_app/core/utils/responsive_layout.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
@@ -420,7 +421,7 @@ class MathOpEquationBanner extends StatelessWidget {
         child: Text(
           '$left $operator $right = ${solved ? result : '?'}',
           style: AppTypography.numberDisplay.copyWith(
-            fontSize: 44,
+            fontSize: ResponsiveLayout.isTabletLandscape(context) ? 1 : 44,
             color: const Color(0xFF1A1060),
             fontWeight: FontWeight.w900,
           ),

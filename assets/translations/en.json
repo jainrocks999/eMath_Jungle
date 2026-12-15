@@ -187,7 +187,7 @@
     "hero_title": "Tune the app before your child starts playing.",
     "hero_subtitle": "This first version focuses on working controls you can use right now. We can add language next in the same place.",
     "language_title": "Language",
-    "language_subtitle": "Switch app language using JSON-based translations. New language files appear here automatically.",
+    "language_subtitle": "Choose the language for voice prompts and on-screen text.",
     "active_child_title": "Active Child",
     "active_child_subtitle": "Choose which child profile should continue the next learning session.",
     "audio_title": "Audio Controls",
@@ -924,7 +924,7 @@
   "premium": {
     "section_title": "Upgrade to Pro",
     "title": "Remove ads forever",
-    "subtitle": "One-time purchase. No banners or full-screen ads, on this Google account for life.",
+    "subtitle": "One-time purchase. No banners or full-screen ads, on your account for life.",
     "buy": "Remove ads",
     "buy_with_price": "Remove ads – {price}",
     "restore": "Restore purchase",
@@ -934,7 +934,7 @@
     "pending": "Payment is processing. Ads will be removed as soon as it completes.",
     "cancelled": "Purchase cancelled.",
     "error": "Something went wrong. Please try again.",
-    "nothing_to_restore": "No purchase found on this Google account."
+    "nothing_to_restore": "No purchase found for this account."
   },
   "parental_gate": {
     "badge": "For grown-ups",

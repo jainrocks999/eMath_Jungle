@@ -3,6 +3,7 @@ import 'package:emath_app/core/constants/app_colors.dart';
 import 'package:emath_app/core/constants/app_typography.dart';
 import 'package:emath_app/core/services/premium_service.dart';
 import 'package:emath_app/features/parent_dashboard/widgets/parent_report_tabs.dart';
+import 'package:emath_app/shared/widgets/parental_gate.dart';
 import 'package:emath_app/shared/widgets/top_snackbar.dart';
 import 'package:flutter/material.dart';
 
@@ -49,10 +50,12 @@ class _UpgradeToProCardState extends State<UpgradeToProCard> {
   }
 
   Future<void> _buy() async {
+    if (!await showParentalGate(context) || !mounted) return;
     await _premium.buyRemoveAds();
   }
 
   Future<void> _restore() async {
+    if (!await showParentalGate(context) || !mounted) return;
     final restored = await _premium.restorePurchases();
     if (!mounted || restored) return;
     TopSnackbar.show(

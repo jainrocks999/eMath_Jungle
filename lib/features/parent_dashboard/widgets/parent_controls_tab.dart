@@ -107,7 +107,7 @@ class _ParentControlsTabState extends State<ParentControlsTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
       children: [
-        if (Platform.isAndroid) ...[
+        if (Platform.isAndroid || Platform.isIOS) ...[
           ParentSectionTitle('⭐ ${context.tr('premium.section_title')}'),
           const UpgradeToProCard(),
         ],

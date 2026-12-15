@@ -14,9 +14,16 @@ class PremiumService {
 
   static final PremiumService instance = PremiumService._();
 
-  static const String removeAdsProductId = 'emath_pro_upgrade';
+  static const String removeAdsProductId =
+      'com.eflashapps.emath.adfree.lifetime';
 
   static const String _adsRemoveKey = 'emath_pro_removed';
+
+  /// Development builds show no ads by default. To test ads in debug, run:
+  /// `flutter run --dart-define=SHOW_ADS=true`
+  /// Release builds are not affected by this flag.
+  // static const bool _showAdsInDebug =
+  //     bool.fromEnvironment('SHOW_ADS', defaultValue: false);
 
   final InAppPurchase _iap = InAppPurchase.instance;
 
@@ -39,9 +46,30 @@ class PremiumService {
   bool get _isAndroid =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
+  bool get _isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  bool _restoreInProgress = false;
+  Completer<bool>? _restoreCompleter;
+
+  void _completeRestore(bool value) {
+    final completer = _restoreCompleter;
+    if (completer != null && !completer.isCompleted) {
+      completer.complete(value);
+    }
+  }
+
   Future<void> initialize() async {
     if (_initialized) return;
     _initialized = true;
+
+    // Development: treat the app as premium so no ads are loaded/shown.
+    // Skip the store and saved prefs entirely, so release behaviour and
+    // persisted purchases stay untouched. Pass --dart-define=SHOW_ADS=true
+    // to test ads (with AdMob test IDs) in a debug build.
+    // if (kDebugMode && !_showAdsInDebug) {
+    //   adsRemoved.value = true;
+    //   return;
+    // }
 
     final prefs = await SharedPreferences.getInstance();
     adsRemoved.value = prefs.getBool(_adsRemoveKey) ?? false;
@@ -75,7 +103,11 @@ class PremiumService {
     try {
       if (!await _iap.isAvailable()) return;
       await loadProduct();
-      if (_isAndroid) await _refreshOwnership(restore: false);
+      if (_isAndroid) {
+        await _refreshOwnership(restore: false);
+      } else if (_isIOS) {
+        await _syncIOSOwnership();
+      }
     } catch (e) {
       debugPrint('Premium store sync failed: $e');
     }
@@ -130,6 +162,23 @@ class PremiumService {
     }
   }
 
+  Future<void> _syncIOSOwnership() async {
+    final completer = Completer<bool>();
+    _restoreCompleter = completer;
+    try {
+      await _iap.restorePurchases();
+      final owned = await completer.future.timeout(
+        const Duration(seconds: 8),
+        onTimeout: () => false,
+      );
+      if (owned) await _setAdsRemoved(true);
+    } catch (e) {
+      debugPrint('$e');
+    } finally {
+      _restoreCompleter = null;
+    }
+  }
+
   Future<bool> buyRemoveAds() async {
     if (adsRemoved.value) return true;
     status.value = PremiumStatus.loading;
@@ -153,9 +202,13 @@ class PremiumService {
       _purchaseInFlight = false;
       debugPrint('Buy failed: ${e.code} ${e.message}');
 
-      if ('${e.code} ${e.message}'.toLowerCase().contains('owned')) {
-        await restorePurchases();
-        return true;
+      // if ('${e.code} ${e.message}'.toLowerCase().contains('owned')) {
+      //   await restorePurchases();
+      //   return true;
+      // }
+      final text = '${e.code} ${e.message}'.toLowerCase();
+      if (_isIOS || text.contains('owned')) {
+        return await restorePurchases();
       }
       status.value = PremiumStatus.error;
       return false;
@@ -168,21 +221,40 @@ class PremiumService {
   }
 
   Future<bool> restorePurchases() async {
+    if (_restoreInProgress) return adsRemoved.value;
+    _restoreInProgress = true;
+    _restoreCompleter = Completer<bool>();
     status.value = PremiumStatus.loading;
     try {
       await _iap.restorePurchases();
-      if (_isAndroid) await _refreshOwnership(restore: true);
+      if (_isAndroid) {
+        await _refreshOwnership(restore: true);
+        status.value =
+            adsRemoved.value ? PremiumStatus.purchased : PremiumStatus.idle;
+        return adsRemoved.value;
+      }
+
+      final restored = await _restoreCompleter!.future.timeout(
+        const Duration(seconds: 8),
+        onTimeout: () => adsRemoved.value,
+      );
+      status.value = restored ? PremiumStatus.purchased : PremiumStatus.idle;
+      return restored;
     } catch (e) {
       debugPrint('Restore failed:$e');
       status.value = PremiumStatus.error;
       return adsRemoved.value;
+    } finally {
+      _restoreInProgress = false;
+      _restoreCompleter = null;
     }
-    status.value =
-        adsRemoved.value ? PremiumStatus.purchased : PremiumStatus.idle;
-    return adsRemoved.value;
   }
 
   Future<void> _onPurchaseUpdates(List<PurchaseDetails> purchases) async {
+    if (_restoreInProgress && purchases.isEmpty) {
+      _completeRestore(false);
+      return;
+    }
     for (final purchase in purchases) {
       // When the user closes Play's sheet (or it fails before a purchase
       // exists) Android reports it with an empty product ID. This app sells
@@ -204,17 +276,21 @@ class PremiumService {
         case PurchaseStatus.restored:
           await _setAdsRemoved(true);
           status.value = PremiumStatus.purchased;
+          _completeRestore(true);
         case PurchaseStatus.canceled:
           status.value = PremiumStatus.cancelled;
+          _completeRestore(false);
         case PurchaseStatus.error:
           debugPrint('Purchase error: ${purchase.error}');
           status.value = PremiumStatus.error;
+          _completeRestore(false);
       }
 
       if (purchase.pendingCompletePurchase) {
         await _iap.completePurchase(purchase);
       }
     }
+    if (_restoreInProgress) _completeRestore(adsRemoved.value);
   }
 
   Future<void> _setAdsRemoved(bool value) async {
