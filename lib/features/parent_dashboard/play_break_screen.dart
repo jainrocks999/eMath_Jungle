@@ -7,6 +7,7 @@ import '../../core/constants/app_typography.dart';
 import '../../core/router/app_router.dart';
 import '../../shared/widgets/adaptive_hub_scaffold.dart';
 import '../../shared/widgets/celebration_bear.dart';
+import '../../shared/widgets/parental_gate.dart';
 
 enum PlayBreakReason { timeUp, activityOff }
 
@@ -19,6 +20,11 @@ class PlayBreakScreen extends StatelessWidget {
 
   static PlayBreakReason reasonFromQuery(String? value) =>
       value == 'off' ? PlayBreakReason.activityOff : PlayBreakReason.timeUp;
+
+  Future<void> _openParentZone(BuildContext context) async {
+    if (!await confirmParentZoneEntry(context) || !context.mounted) return;
+    context.push(AppRoutes.parentDashboard);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +96,7 @@ class PlayBreakScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   TextButton.icon(
-                    onPressed: () => context.push(AppRoutes.parentDashboard),
+                    onPressed: () => _openParentZone(context),
                     icon: const Icon(
                       Icons.lock_outline_rounded,
                       color: AppColors.parentAccent,

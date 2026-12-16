@@ -1,13 +1,15 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:emath_app/features/parent_dashboard/widgets/upgrade_to_pro_card.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../ads/ad_platform.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_links.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/services/parent_controls_service.dart';
 import '../../../core/services/performance_service.dart';
+import '../../../shared/widgets/parental_gate.dart';
 import '../../kingdom/journey_activity_data.dart';
 import '../parent_insights.dart';
 import 'parent_report_tabs.dart';
@@ -91,6 +93,22 @@ class _ParentControlsTabState extends State<ParentControlsTab> {
     _toast(context.tr('parent_dashboard.controls.cleared'));
   }
 
+  Future<void> _openPrivacyPolicy() async {
+    if (!await showParentalGate(context)) return;
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        AppLinks.privacyPolicy,
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      debugPrint('Opening the privacy policy failed: $e');
+    }
+    if (!opened && mounted) {
+      _toast(context.tr('parent_dashboard.controls.privacy_policy_failed'));
+    }
+  }
+
   void _toast(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -107,7 +125,7 @@ class _ParentControlsTabState extends State<ParentControlsTab> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
       children: [
-        if (Platform.isAndroid || Platform.isIOS) ...[
+        if (adsSupported) ...[
           ParentSectionTitle('⭐ ${context.tr('premium.section_title')}'),
           const UpgradeToProCard(),
         ],
@@ -248,6 +266,20 @@ class _ParentControlsTabState extends State<ParentControlsTab> {
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           child: Column(
             children: [
+              ListTile(
+                leading: const Icon(
+                  Icons.privacy_tip_outlined,
+                  color: AppColors.parentAccent,
+                ),
+                title: Text(
+                  context.tr('parent_dashboard.controls.privacy_policy'),
+                  style: AppTypography.bodySmall.copyWith(
+                    color: parentInk,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                onTap: _openPrivacyPolicy,
+              ),
               ListTile(
                 leading: const Icon(
                   Icons.delete_outline_rounded,

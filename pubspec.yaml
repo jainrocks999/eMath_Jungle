@@ -88,6 +88,10 @@ dependency_overrides:
   # Local fork adds iOS Swift Package Manager support until upstream adopts it.
   flutter_tts:
     path: third_party/flutter_tts
+  # Android-only copy of google_mobile_ads 9.1.0. The iOS app is in the Kids
+  # Category and must not link an ad SDK (App Review Guideline 1.3).
+  google_mobile_ads:
+    path: third_party/google_mobile_ads
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

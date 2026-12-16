@@ -1,13 +1,11 @@
-import 'dart:io' show Platform;
-
 import 'package:emath_app/core/services/premium_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../core/router/app_router.dart';
+import 'ad_platform.dart';
 import 'ad_request_config.dart';
 import 'interstitial_ad_manager.dart';
-import 'native_interstitial.dart';
 
 /// Central ad API — same pattern most production apps use:
 /// preload once, show interstitial with cooldown, banner on eligible screens.
@@ -45,29 +43,11 @@ class AdService {
     AppRoutes.kingdom,
   };
 
-  bool get _adsRemoved => PremiumService.instance.adsRemoved.value;
-
-  /// iOS shows a native ad on a full-screen page instead of an interstitial,
-  /// so taps can go through the parental gate first.
-  bool get _useNativeFullScreen => !kIsWeb && Platform.isIOS;
-
-  void _preloadFullScreenAd() {
-    if (_useNativeFullScreen) {
-      NativeInterstitialManager.instance.preload();
-    } else {
-      InterstitialAdManager.instance.preload();
-    }
-  }
-
-  bool _showFullScreenAd({VoidCallback? onDismissed}) {
-    return _useNativeFullScreen
-        ? NativeInterstitialManager.instance
-            .showIfAvailable(onDismissed: onDismissed)
-        : InterstitialAdManager.instance
-            .showIfAvailable(onDismissed: onDismissed);
-  }
+  bool get _adsRemoved =>
+      !adsSupported || PremiumService.instance.adsRemoved.value;
 
   Future<void> initialize() async {
+    if (!adsSupported) return;
     await MobileAds.instance.initialize();
     await AdRequestConfig.applyGlobalSettings();
     loadInterstitial();
@@ -90,7 +70,7 @@ class AdService {
 
   void loadInterstitial() {
     if (_adsRemoved) return;
-    _preloadFullScreenAd();
+    InterstitialAdManager.instance.preload();
   }
 
   bool get canShowInterstitial {
@@ -113,7 +93,7 @@ class AdService {
       return;
     }
 
-    final shown = _showFullScreenAd(
+    final shown = InterstitialAdManager.instance.showIfAvailable(
       onDismissed: () {
         _lastInterstitialAt = DateTime.now();
         onFinished();
@@ -133,7 +113,7 @@ class AdService {
       return;
     }
 
-    final shown = _showFullScreenAd(
+    final shown = InterstitialAdManager.instance.showIfAvailable(
       onDismissed: () {
         _lastInterstitialAt = DateTime.now();
         loadInterstitial();

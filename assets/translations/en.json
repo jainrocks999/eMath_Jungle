@@ -185,7 +185,7 @@
     "loading_subtitle": "Preparing your controls.",
     "hero_badge": "Parent Friendly Controls",
     "hero_title": "Tune the app before your child starts playing.",
-    "hero_subtitle": "This first version focuses on working controls you can use right now. We can add language next in the same place.",
+    "hero_subtitle": "Choose the language, sounds and child profile for the next session.",
     "language_title": "Language",
     "language_subtitle": "Choose the language for voice prompts and on-screen text.",
     "active_child_title": "Active Child",
@@ -194,8 +194,6 @@
     "audio_subtitle": "These switches work across the app for music, sound effects, and spoken prompts.",
     "preview_title": "Preview & Reset",
     "preview_subtitle": "Try the current sound settings or quickly return to defaults.",
-    "coming_next_title": "Coming Next",
-    "coming_next_subtitle": "Language and voice selection can plug into this screen next without changing the layout.",
     "music_subtitle": "Background tracks on home and learning screens",
     "sfx_subtitle": "Correct, wrong, and reward feedback sounds",
     "voice_preview": "Hear Voice Preview",
@@ -205,7 +203,6 @@
     "reset_defaults": "Reset To Defaults",
     "resetting": "Resetting...",
     "reset_success": "Settings reset to default values.",
-    "coming_next_body": "Language selector, voice accent choices, and spoken instruction options can be added here next.",
     "parent_controls_title": "Parent Controls",
     "parent_controls_subtitle": "These tools are available because you opened settings from the parent dashboard.",
     "parent_pin_active": "Parent PIN is active",
@@ -383,7 +380,9 @@
       "clear_body": "This deletes all recorded rounds and tries. Stars, badges and the journey map are not affected.",
       "clear_confirm": "Clear",
       "cleared": "Performance report cleared.",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "privacy_policy": "Privacy policy",
+      "privacy_policy_failed": "Couldn't open the privacy policy. Check your internet and try again."
     },
     "profile": {
       "add_title": "Add a child",
@@ -939,13 +938,8 @@
   "parental_gate": {
     "badge": "For grown-ups",
     "title": "Ask a grown-up",
-    "message": "This opens an ad outside the app. A grown-up needs to answer this first:",
+    "message": "A grown-up needs to answer this first:",
     "cancel": "Cancel",
-    "wrong": "That's not right. Please ask a grown-up.",
-    "tap_ad_now": "Thanks! Now tap the ad once to open it."
-  },
-  "ads": {
-    "label": "Ad",
-    "close": "Close ad"
+    "wrong": "That's not right. Please ask a grown-up."
   }
 }

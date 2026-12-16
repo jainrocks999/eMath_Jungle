@@ -1,14 +1,12 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_request_config.dart';
-import 'parental_ad_gate.dart';
 import 'ad_units_ids.dart';
 
+/// Android only; show it only when `adsSupported` is true.
 class BannerAdWidget extends StatefulWidget {
   const BannerAdWidget({super.key, this.bottomPadding = 0});
 
@@ -29,9 +27,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   int _retryAttempt = 0;
   Timer? _retryTimer;
 
-  /// iOS: grown-up approval before the ad can open (see ParentalAdGate).
-  final _gate = ParentalAdGateController();
-
   static const Duration _retryDelay = Duration(seconds: 8);
   static const int _maxRetries = 6;
 
@@ -48,18 +43,9 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
     }
   }
 
-  Future<AdSize?> _resolveBannerSize(
-      double width, Orientation orientation) async {
+  Future<AdSize?> _resolveBannerSize(double width) async {
     final adWidth = width.truncate();
     if (adWidth <= 0) return null;
-
-    // iOS "large" adaptive banners are 320x100 and cover too much UI.
-    // Use the standard anchored adaptive size (~50px tall) on Apple devices.
-    if (!kIsWeb && Platform.isIOS) {
-      // Standard ~50px banner; large adaptive is 100px and blocks UI on iPhone/iPad.
-      // ignore: deprecated_member_use
-      return AdSize.getAnchoredAdaptiveBannerAdSize(orientation, adWidth);
-    }
 
     return AdSize.getLargeAnchoredAdaptiveBannerAdSize(adWidth);
   }
@@ -67,7 +53,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   Future<void> _loadAd(double width, Orientation orientation) async {
     _retryTimer?.cancel();
 
-    final size = await _resolveBannerSize(width, orientation);
+    final size = await _resolveBannerSize(width);
     if (!mounted || size == null) {
       _scheduleRetry(width, orientation);
       return;
@@ -100,10 +86,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             _retryAttempt = 0;
           });
         },
-        // The ad was tapped and is opening: lock again right away, so the
-        // next tap (e.g. after coming back) shows the parental gate again.
-        onAdClicked: (_) => _gate.relock(),
-        onAdOpened: (_) => _gate.relock(),
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
           debugPrint(
@@ -136,7 +118,6 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   void dispose() {
     _retryTimer?.cancel();
-    _gate.dispose();
     _bannerAd?.dispose();
     super.dispose();
   }
@@ -162,10 +143,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             child: SizedBox(
               width: _adSize!.width.toDouble(),
               height: _adSize!.height.toDouble(),
-              child: ParentalAdGate(
-                controller: _gate,
-                child: AdWidget(ad: _bannerAd!),
-              ),
+              child: AdWidget(ad: _bannerAd!),
             ),
           ),
         ),

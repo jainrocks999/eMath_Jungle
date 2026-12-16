@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:emath_app/core/constants/app_colors.dart';
 import 'package:emath_app/core/constants/app_typography.dart';
+import 'package:emath_app/shared/widgets/parental_gate.dart';
 import 'package:emath_app/shared/widgets/top_snackbar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +14,8 @@ import 'core/services/app_store_version_service.dart';
 ///
 /// * Android: Play's immediate in-app update; cancelling shows a snackbar.
 /// * iOS: no in-app update API exists, so the App Store version is checked and
-///   "Update now" opens the App Store. Coming back without updating shows the
-///   same snackbar.
+///   "Update now" opens the App Store after the parental gate. Coming back
+///   without updating shows the same snackbar.
 class StartupUpdateGate extends StatefulWidget {
   const StartupUpdateGate({super.key, required this.child});
 
@@ -34,13 +35,7 @@ class _StartupUpdateGateState extends State<StartupUpdateGate>
   AppStoreRelease? _iosRelease;
   bool _openedAppStore = false;
 
-  BuildContext? _overlayContext;
-
-  late final OverlayEntry _screenEntry =
-      OverlayEntry(builder: (overlayContext) {
-    _overlayContext = overlayContext;
-    return _UpdateRequiredPage(onUpdate: _onUpdatePressed);
-  });
+  BuildContext? _pageContext;
 
   bool get _isAndroid =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -57,10 +52,6 @@ class _StartupUpdateGateState extends State<StartupUpdateGate>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    if (_updateRequired) {
-      _screenEntry.remove();
-      _screenEntry.dispose();
-    }
     super.dispose();
   }
 
@@ -110,7 +101,10 @@ class _StartupUpdateGateState extends State<StartupUpdateGate>
 
   Future<void> _openAppStore() async {
     final release = _iosRelease;
-    if (release == null) return;
+    final pageContext = _pageContext;
+    if (release == null || pageContext == null) return;
+    // This leaves the app, so Kids Category rules need a grown-up first.
+    if (!await showParentalGate(pageContext) || !mounted) return;
     try {
       final opened = await launchUrl(
         release.storeUrl,
@@ -172,11 +166,11 @@ class _StartupUpdateGateState extends State<StartupUpdateGate>
 
   void _showMessage(String key) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final overlayContext = _overlayContext;
-      if (!mounted || overlayContext == null) return;
+      final pageContext = _pageContext;
+      if (pageContext == null || !pageContext.mounted) return;
       TopSnackbar.show(
-        overlayContext,
-        message: overlayContext.tr(key),
+        pageContext,
+        message: pageContext.tr(key),
         color: AppColors.primary,
         softColor: AppColors.primaryLight,
         icon: Icons.system_update_rounded,
@@ -187,9 +181,20 @@ class _StartupUpdateGateState extends State<StartupUpdateGate>
   @override
   Widget build(BuildContext context) {
     if (!_updateRequired) return widget.child;
+    // This sits above the app's router, so it brings its own Navigator for the
+    // parental gate dialog and the snackbar to attach to.
     return PopScope(
       canPop: false,
-      child: Overlay(initialEntries: [_screenEntry]),
+      child: HeroControllerScope.none(
+        child: Navigator(
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            builder: (pageContext) {
+              _pageContext = pageContext;
+              return _UpdateRequiredPage(onUpdate: _onUpdatePressed);
+            },
+          ),
+        ),
+      ),
     );
   }
 }

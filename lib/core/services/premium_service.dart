@@ -7,8 +7,11 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../ads/ad_platform.dart';
+
 enum PremiumStatus { idle, loading, pending, purchased, cancelled, error }
 
+/// The "Remove ads" purchase. Inactive where the app has no ads (iOS).
 class PremiumService {
   PremiumService._();
 
@@ -59,7 +62,7 @@ class PremiumService {
   }
 
   Future<void> initialize() async {
-    if (_initialized) return;
+    if (_initialized || !adsSupported) return;
     _initialized = true;
 
     // Development: treat the app as premium so no ads are loaded/shown.

@@ -16,7 +16,7 @@ import 'data/models/lesson_progress.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await PremiumService.instance.initialize(); 
+  await PremiumService.instance.initialize();
   await AdService.instance.initialize();
   await EasyLocalization.ensureInitialized();
   await AppLocaleConfig.ensureLoaded();

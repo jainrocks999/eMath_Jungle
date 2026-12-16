@@ -272,13 +272,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         const SizedBox(height: 12),
                         _buildPreviewCard(),
-                        const SizedBox(height: 20),
-                        _buildSectionHeader(
-                          context.tr('settings.coming_next_title'),
-                          context.tr('settings.coming_next_subtitle'),
-                        ),
-                        const SizedBox(height: 12),
-                        _buildComingSoonCard(),
                       ],
                     ),
                   ),
@@ -511,38 +504,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 backgroundColor: AppColors.parentAccent,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 15),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildComingSoonCard() {
-    return _SettingsCard(
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: AppColors.secondaryLight,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Icon(
-              Icons.translate_rounded,
-              color: AppColors.parentAccent,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              context.tr('settings.coming_next_body'),
-              style: AppTypography.body.copyWith(
-                color: const Color(0xFF546071),
-                fontWeight: FontWeight.w600,
-                height: 1.4,
               ),
             ),
           ),

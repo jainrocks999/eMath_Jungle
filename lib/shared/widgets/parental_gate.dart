@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
@@ -8,7 +10,7 @@ import '../../core/constants/app_typography.dart';
 import 'top_snackbar.dart';
 
 /// Asks a question young children can't answer before something only a
-/// grown-up should do (e.g. opening an ad, which leaves the app).
+/// grown-up should do (e.g. a purchase, or a link that leaves the app).
 ///
 /// Returns true only when the right answer was tapped.
 Future<bool> showParentalGate(BuildContext context) async {
@@ -28,6 +30,13 @@ Future<bool> showParentalGate(BuildContext context) async {
   return passed == true;
 }
 
+/// Grown-up check before the Parent Zone opens, so a child can't lift their
+/// own play-time limit. iOS only: Android opens the Parent Zone directly.
+Future<bool> confirmParentZoneEntry(BuildContext context) async {
+  if (defaultTargetPlatform != TargetPlatform.iOS) return true;
+  return showParentalGate(context);
+}
+
 class _ParentalGateDialog extends StatefulWidget {
   const _ParentalGateDialog();
 
@@ -37,7 +46,9 @@ class _ParentalGateDialog extends StatefulWidget {
 
 class _ParentalGateDialogState extends State<_ParentalGateDialog> {
   final _random = math.Random();
-  late final int _a = 6 + _random.nextInt(4);
+
+  /// 12-19 × 6-9: harder than the times tables the app itself teaches.
+  late final int _a = 12 + _random.nextInt(8);
   late final int _b = 6 + _random.nextInt(4);
   late final int _answer = _a * _b;
 

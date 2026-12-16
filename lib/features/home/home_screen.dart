@@ -14,6 +14,7 @@ import '../../data/models/quest_model.dart';
 import '../../data/repositories/home_content_repository.dart';
 import '../../shared/widgets/adaptive_hub_scaffold.dart';
 import '../../shared/widgets/kid_oops_view.dart';
+import '../../shared/widgets/parental_gate.dart';
 import '../../core/utils/responsive_layout.dart';
 import 'home_content_mappers.dart';
 import 'home_content_provider.dart';
@@ -106,6 +107,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with RouteAware {
     } else {
       context.push(route);
     }
+  }
+
+  Future<void> _openRoute(String route) async {
+    if (route == AppRoutes.parentDashboard &&
+        !await confirmParentZoneEntry(context)) {
+      return;
+    }
+    if (!mounted) return;
+    _navigateWithoutHomeMusic(route);
   }
 
   Future<void> _loadProgress() async {
@@ -211,9 +221,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with RouteAware {
         const SizedBox(width: 12),
         _HeaderActions(
           totalStars: _progressSnapshot.totalStars,
-          onParentTap: () => _navigateWithoutHomeMusic(
-            AppRoutes.parentDashboard,
-          ),
+          onParentTap: () => _openRoute(AppRoutes.parentDashboard),
           onSettingsTap: () => _navigateWithoutHomeMusic(
             AppRoutes.settings,
           ),
@@ -255,9 +263,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> with RouteAware {
           action: action,
           title: _featureTitle(context, action),
           subtitle: _featureSubtitle(context, action),
-          onTap: () => _navigateWithoutHomeMusic(
-            action.route,
-          ),
+          onTap: () => _openRoute(action.route),
         );
       },
     );
