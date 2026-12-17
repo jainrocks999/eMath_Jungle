@@ -48,10 +48,10 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
       .join(' + ');
 
   @override
-  String mission(BuildContext context) => tr('mission', {'order': _orderText});
+  String mission(BuildContext context) => jobText('mission', {'order': _orderText});
 
   @override
-  String spokenMission(BuildContext context) => tr('mission', {
+  String spokenMission(BuildContext context) => jobText('mission', {
         'order': _order.wanted.entries
             .map((entry) => '${entry.value} ${_fruitName(entry.key)}')
             .join(', '),
@@ -84,14 +84,14 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
       for (final fruit in _order.offered) fruit: _amountOf(fruit),
     });
     if (wrong == null) {
-      solve(item: '${_basket.length}', praise: tr('praise'));
+      solve(item: '${_basket.length}', praise: jobText('praise'));
       return;
     }
     final wanted = _order.wanted[wrong] ?? 0;
     final key = wanted == 0
         ? 'not_ordered'
         : (_amountOf(wrong) < wanted ? 'too_few' : 'too_many');
-    miss(tr(key, {'fruit': _fruitName(wrong)}));
+    miss(jobText(key, {'fruit': _fruitName(wrong)}));
   }
 
   @override
@@ -103,7 +103,7 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
       actions: [
         PlankButton(
           icon: Icons.shopping_basket_rounded,
-          label: tr('serve'),
+          label: jobText('serve'),
           onTap: open && _basket.isNotEmpty ? _serve : null,
         ),
       ],
@@ -152,7 +152,7 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
             height: 82,
             child: _FruitPile(
               fruit: _order.offered[i],
-              label: tr('pick', {'fruit': _fruitName(_order.offered[i])}),
+              label: jobText('pick', {'fruit': _fruitName(_order.offered[i])}),
               onTap: open ? () => _pick(_order.offered[i]) : null,
             ),
           ),
@@ -181,7 +181,7 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
                         children: [
                           for (var i = 0; i < _basket.length; i++)
                             TapSpot(
-                              label: tr('put_back', {
+                              label: jobText('put_back', {
                                 'fruit': _fruitName(_basket[i]),
                               }),
                               onTap: () => _putBack(i),

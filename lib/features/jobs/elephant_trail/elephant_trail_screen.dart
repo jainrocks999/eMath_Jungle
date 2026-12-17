@@ -59,7 +59,7 @@ class _ElephantTrailScreenState extends State<ElephantTrailScreen>
   }
 
   @override
-  String mission(BuildContext context) => tr('mission', {
+  String mission(BuildContext context) => jobText('mission', {
         'word': AppLocalization.numberWord(context, _digit),
       });
 
@@ -106,7 +106,7 @@ class _ElephantTrailScreenState extends State<ElephantTrailScreen>
       // One reminder per attempt, not one per pixel.
       _wasLost = true;
       _holding = false;
-      miss(tr('off_trail'));
+      miss(jobText('off_trail'));
     }
   }
 
@@ -116,18 +116,18 @@ class _ElephantTrailScreenState extends State<ElephantTrailScreen>
     setState(() {
       _stroke++;
       _walked = 0;
-      if (!last) note = tr('next_part');
+      if (!last) note = jobText('next_part');
     });
     if (last) {
       solve(
         item: '$_digit',
-        praise: tr('praise', {
+        praise: jobText('praise', {
           'word': AppLocalization.numberWord(context, _digit),
         }),
       );
     } else {
       JungleSound.grow.play();
-      say(tr('next_part'));
+      say(jobText('next_part'));
     }
   }
 
@@ -188,7 +188,7 @@ class _ElephantTrailScreenState extends State<ElephantTrailScreen>
             child: IgnorePointer(
               child: JungleArt(
                 done ? 'gaju_cheer' : 'gaju',
-                label: tr('gaju'),
+                label: jobText('gaju'),
               ),
             ),
           ),

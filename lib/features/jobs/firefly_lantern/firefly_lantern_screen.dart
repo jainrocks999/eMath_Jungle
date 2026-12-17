@@ -69,7 +69,7 @@ class _FireflyLanternScreenState extends State<FireflyLanternScreen>
       Offset((index + 0.5) / _flying, 0.2 + random.nextDouble() * 0.6);
 
   @override
-  String mission(BuildContext context) => tr('mission', {
+  String mission(BuildContext context) => jobText('mission', {
         'count': '$_target',
         'word': AppLocalization.numberWord(context, _target),
       });
@@ -97,12 +97,12 @@ class _FireflyLanternScreenState extends State<FireflyLanternScreen>
     if (_caught == _target) {
       solve(
         item: '$_target',
-        praise: tr('praise', {
+        praise: jobText('praise', {
           'word': AppLocalization.numberWord(context, _target),
         }),
       );
     } else {
-      miss(tr(_caught < _target ? 'too_few' : 'too_many'));
+      miss(jobText(_caught < _target ? 'too_few' : 'too_many'));
     }
   }
 
@@ -115,7 +115,7 @@ class _FireflyLanternScreenState extends State<FireflyLanternScreen>
       actions: [
         PlankButton(
           icon: Icons.lock_rounded,
-          label: tr('close'),
+          label: jobText('close'),
           onTap: open ? _closeLantern : null,
         ),
       ],
@@ -136,7 +136,7 @@ class _FireflyLanternScreenState extends State<FireflyLanternScreen>
           width: lanternWidth,
           height: lanternHeight,
           child: TapSpot(
-            label: tr('let_go'),
+            label: jobText('let_go'),
             onTap: _letOneGo,
             child: Stack(
               fit: StackFit.expand,
@@ -207,7 +207,7 @@ class _FireflyLanternScreenState extends State<FireflyLanternScreen>
       width: 58,
       height: 58,
       child: TapSpot(
-        label: tr('catch_one'),
+        label: jobText('catch_one'),
         onTap: open ? () => _catch(index) : null,
         child: const JungleArt('firefly'),
       ),

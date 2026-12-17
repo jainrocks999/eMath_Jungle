@@ -62,7 +62,7 @@ class _LilyPadsScreenState extends State<LilyPadsScreen> with JobSession {
   }
 
   @override
-  String mission(BuildContext context) => tr('mission', {
+  String mission(BuildContext context) => jobText('mission', {
         'word': AppLocalization.numberWord(context, _row.target),
       });
 
@@ -74,7 +74,7 @@ class _LilyPadsScreenState extends State<LilyPadsScreen> with JobSession {
       setState(() => _landed = column);
       solve(
         item: '$number',
-        praise: tr('praise', {
+        praise: jobText('praise', {
           'word': AppLocalization.numberWord(context, number),
         }),
       );
@@ -82,7 +82,7 @@ class _LilyPadsScreenState extends State<LilyPadsScreen> with JobSession {
       JungleSound.plop.play();
       setState(() => _sunk.add(column));
       miss(
-        tr('sunk', {
+        jobText('sunk', {
           'wrong': AppLocalization.numberWord(context, number),
           'word': AppLocalization.numberWord(context, _row.target),
         }),

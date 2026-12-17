@@ -34,13 +34,13 @@ App Review rejected eMath under Guideline 4.3(a) because it shares most of its c
 | Art (40 drawings, 5 scenes), 9 sound effects, 2 music loops, font | `assets/jungle`, `assets/audio/jungle`, `assets/fonts` |
 | Old 13 feature folders, bear, castle, Fredoka, old audio and video removed | |
 
-All Dart files pass a syntax check. Nothing has been type-checked or run on a device.
+The finished files have no analyzer errors of their own; every remaining error comes from the items below. Nothing has been run on a device yet.
 
 ## To do
 
 ### 1. Eight job screens
 
-Put each in `lib/features/jobs/<folder>/<folder>_screen.dart` and follow `toucan_basket_screen.dart`: a `State` with `JobSession`, `setUpRound()`, `mission()`, then `miss(hint)` or `solve(praise:, item:)`. Draw inside `JobFrame(stage:)`, where the size is at least 360 x 400 units. The class name must match the one in `job_catalog.dart`.
+Put each in `lib/features/jobs/<folder>/<folder>_screen.dart` and follow `toucan_basket_screen.dart`: a `State` with `JobSession`, `setUpRound()`, `mission()`, then `miss(hint)` or `solve(praise:, item:)`. Use `jobText('key')` for the job's own texts. Draw inside `JobFrame(stage:)`, where the size is at least 360 x 400 units. The class name must match the one in `job_catalog.dart`.
 
 | Folder | Skill | Data | Gameplay | `item` for the parent report |
 |---|---|---|---|---|

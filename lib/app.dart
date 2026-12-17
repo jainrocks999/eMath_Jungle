@@ -60,7 +60,6 @@ class _EMathAppState extends State<EMathApp> {
         await ParentControlsService.instance.startSession();
         await DeviceOrientationService.applyLock();
         await AppAudioService.instance.handleAppResumed();
-        await AudioService().handleAppResumed();
         break;
       case AppLifecycleState.inactive:
       case AppLifecycleState.hidden:

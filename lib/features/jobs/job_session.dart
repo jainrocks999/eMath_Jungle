@@ -50,7 +50,8 @@ mixin JobSession<T extends StatefulWidget> on State<T> {
   /// answer away.
   String spokenMission(BuildContext context) => mission(context);
 
-  String tr(String key, [Map<String, String> args = const {}]) =>
+  /// A text of this job, from `jobs.<moduleId>.<key>`.
+  String jobText(String key, [Map<String, String> args = const {}]) =>
       context.tr('jobs.$moduleId.$key', namedArgs: args);
 
   @override
