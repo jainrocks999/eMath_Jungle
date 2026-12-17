@@ -4,7 +4,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:emath_app/app_update_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/constants/app_colors.dart';
 import 'core/constants/app_typography.dart';
@@ -15,14 +14,14 @@ import 'core/services/parent_controls_service.dart';
 import 'core/utils/audio_service.dart';
 import 'core/utils/responsive_layout.dart';
 
-class MathKingdomApp extends ConsumerStatefulWidget {
-  const MathKingdomApp({super.key});
+class EMathApp extends StatefulWidget {
+  const EMathApp({super.key});
 
   @override
-  ConsumerState<MathKingdomApp> createState() => _MathKingdomAppState();
+  State<EMathApp> createState() => _EMathAppState();
 }
 
-class _MathKingdomAppState extends ConsumerState<MathKingdomApp> {
+class _EMathAppState extends State<EMathApp> {
   late final AppLifecycleListener _appLifecycleListener;
   final FlutterTts _lifecycleTts = FlutterTts();
 
@@ -89,6 +88,7 @@ class _MathKingdomAppState extends ConsumerState<MathKingdomApp> {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.fontFamily,
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
@@ -133,7 +133,6 @@ class _MathKingdomAppState extends ConsumerState<MathKingdomApp> {
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(textScale),
           ),
-          // child: child ?? const SizedBox.shrink(),
           child: StartupUpdateGate(
             child: child ?? const SizedBox.shrink(),
           ),

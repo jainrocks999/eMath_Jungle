@@ -31,6 +31,11 @@ class ChildProfileService {
 
   Box<ChildProfile> get _profilesBox => Hive.box<ChildProfile>('profiles');
 
+  /// Age of the child playing, as of the last [loadSnapshot]. Jobs use it to
+  /// pick how big their numbers are.
+  int? get activeAge => _activeAge;
+  int? _activeAge;
+
   /// True once at least one child profile exists. The app asks for one
   /// before it can be used.
   bool get hasProfiles => _profilesBox.isNotEmpty;
@@ -41,6 +46,7 @@ class ChildProfileService {
     final activeIndex = prefs.getInt(_activeProfileIndexKey) ?? 0;
     final safeIndex =
         profiles.isEmpty ? -1 : activeIndex.clamp(0, profiles.length - 1);
+    _activeAge = profiles.isEmpty ? null : profiles[safeIndex].age;
 
     return ChildProfileSnapshot(
       profiles: profiles,

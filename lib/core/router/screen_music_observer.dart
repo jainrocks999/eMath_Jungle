@@ -1,80 +1,59 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../services/audio_service.dart';
-import 'app_router.dart';
+import 'app_routes.dart';
 
-/// Restores screen-owned background music when routes are popped.
-///
-/// GoRouter + [RouteAware] is unreliable for top-level routes, so this observer
-/// listens to navigator transitions directly.
+/// Picks the background tune from the screen on top: the night tune for jobs
+/// that happen after dark, silence for grown-up screens, the day tune
+/// everywhere else. Screens don't manage music themselves.
 class ScreenMusicNavigatorObserver extends NavigatorObserver {
-  static const Duration _resumeDelay = Duration(milliseconds: 220);
+  static const Duration _settleDelay = Duration(milliseconds: 220);
 
-  int _resumeToken = 0;
+  static const Set<String> _nightRoutes = {
+    AppRoutes.lantern,
+    AppRoutes.nightSafari,
+  };
+  static const Set<String> _quietRoutes = {
+    AppRoutes.splash,
+    AppRoutes.parentDashboard,
+    AppRoutes.settings,
+  };
+
+  Timer? _pending;
 
   @override
-  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    _scheduleMusicForRoute(previousRoute);
-  }
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      _tuneFor(route);
 
   @override
-  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    _scheduleMusicForRoute(previousRoute);
-  }
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      _tuneFor(previousRoute);
 
   @override
-  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
-    _scheduleMusicForRoute(newRoute);
-  }
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      _tuneFor(previousRoute);
 
-  void _scheduleMusicForRoute(Route<dynamic>? route) {
-    if (route == null) return;
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) =>
+      _tuneFor(newRoute);
 
-    final location = _routeLocation(route);
-    if (location == null) return;
+  void _tuneFor(Route<dynamic>? route) {
+    // Dialogs and sheets have no path: keep whatever is playing.
+    final path = route?.settings.name;
+    if (path == null || !path.startsWith('/')) return;
 
-    final token = ++_resumeToken;
-    Future<void>.delayed(_resumeDelay, () {
-      if (token != _resumeToken) return;
-      _playMusicForLocation(location);
+    _pending?.cancel();
+    _pending = Timer(_settleDelay, () {
+      final audio = AppAudioService.instance;
+      if (_quietRoutes.contains(path)) {
+        audio.stopBackgroundMusic();
+      } else if (_nightRoutes.contains(path)) {
+        audio.playNightMusic();
+      } else {
+        audio.playDayMusic();
+      }
     });
-  }
-
-  String? _routeLocation(Route<dynamic> route) {
-    final name = route.settings.name;
-    if (name != null && name.isNotEmpty) {
-      return name.startsWith('/') ? name : '/$name';
-    }
-    return null;
-  }
-
-  void _playMusicForLocation(String location) {
-    switch (location) {
-      case AppRoutes.home:
-      case AppRoutes.onboarding:
-        AppAudioService.instance.playHomeMusic();
-        return;
-      case AppRoutes.kingdom:
-        AppAudioService.instance.playKingdomMusic();
-        return;
-      case AppRoutes.startlearning:
-      case AppRoutes.learnNumbers:
-      case AppRoutes.counting:
-      case AppRoutes.findNumber:
-      case AppRoutes.tracing:
-      case AppRoutes.matching:
-      case AppRoutes.miniQuiz:
-      case AppRoutes.addition:
-      case AppRoutes.subtraction:
-      case AppRoutes.multiplication:
-      case AppRoutes.division:
-      case AppRoutes.sequencing:
-      case AppRoutes.patterns:
-      case AppRoutes.stickers:
-        AppAudioService.instance.playStartCountingMusic();
-        return;
-      default:
-        return;
-    }
   }
 }

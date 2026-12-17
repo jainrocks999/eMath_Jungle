@@ -2,7 +2,8 @@ import 'package:emath_app/core/services/premium_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-import '../core/router/app_router.dart';
+import '../core/router/app_routes.dart';
+import '../core/services/parent_controls_service.dart';
 import 'ad_platform.dart';
 import 'ad_request_config.dart';
 import 'interstitial_ad_manager.dart';
@@ -25,24 +26,6 @@ class AdService {
     AppRoutes.settings,
   };
 
-  static const Set<String> _gameRoutes = {
-    AppRoutes.learnNumbers,
-    AppRoutes.counting,
-    AppRoutes.findNumber,
-    AppRoutes.tracing,
-    AppRoutes.matching,
-    AppRoutes.miniQuiz,
-    AppRoutes.mathOperations,
-    AppRoutes.addition,
-    AppRoutes.subtraction,
-    AppRoutes.multiplication,
-    AppRoutes.division,
-    AppRoutes.sequencing,
-    AppRoutes.patterns,
-    AppRoutes.stickers,
-    AppRoutes.kingdom,
-  };
-
   bool get _adsRemoved =>
       !adsSupported || PremiumService.instance.adsRemoved.value;
 
@@ -60,7 +43,7 @@ class AdService {
 
   bool isGameRoute(String? route) {
     if (route == null) return false;
-    return _gameRoutes.contains(route);
+    return ParentControlsService.playRoutes.contains(route);
   }
 
   bool isInterstitialBlocked(String? route) {

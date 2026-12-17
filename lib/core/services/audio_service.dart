@@ -13,7 +13,6 @@ class AppAudioService {
   static final AppAudioService instance = AppAudioService._();
 
   final AudioPlayer _bgPlayer = AudioPlayer();
-  final AudioPlayer _celebrationPlayer = AudioPlayer();
 
   final Map<String, Source> _sourceCache = {};
   bool _isConfigured = false;
@@ -43,7 +42,6 @@ class AppAudioService {
     ).build();
 
     await _bgPlayer.setAudioContext(mixedAudioContext);
-    await _celebrationPlayer.setAudioContext(mixedAudioContext);
     _isConfigured = true;
   }
 
@@ -155,30 +153,15 @@ class AppAudioService {
     _enqueue(() => _applyDesired(seq));
   }
 
-  Future<void> playHomeMusic() async {
-    await _playLoopingBackgroundMusic(
-      'assets/audio/bg/home_music(1).mp3',
-      volume: 0.35,
-    );
-  }
-  Future<void> playKingdomMusic() async {
-    await _playLoopingBackgroundMusic(
-      'assets/audio/bg/home_music(1).mp3',
-      volume: 0.18,
-    );
-  }
+  Future<void> playDayMusic() => _playLoopingBackgroundMusic(
+        'assets/audio/jungle/jungle_day.m4a',
+        volume: 0.30,
+      );
 
-  Future<void> playStartCountingMusic() async {
-    await _playLoopingBackgroundMusic(
-      // 'assets/audio/bg/start_counting.mp3',
-      'assets/audio/bg/home_music(1).mp3',
-      volume: 0.42,
-    );
-  }
-
-  Future<void> stopHomeMusic() async {
-    await stopBackgroundMusic();
-  }
+  Future<void> playNightMusic() => _playLoopingBackgroundMusic(
+        'assets/audio/jungle/jungle_night.m4a',
+        volume: 0.34,
+      );
 
   Future<void> stopBackgroundMusic() async {
     _desiredTrackPath = null;
@@ -186,15 +169,6 @@ class AppAudioService {
     _resumeTrackPath = null;
     final seq = ++_commandSeq;
     _enqueue(() => _applyDesired(seq));
-  }
-
-  Future<void> pauseHomeMusic() async {
-    await pauseBackgroundMusic();
-  }
-
-  Future<void> pauseBackgroundMusic() async {
-    await _bgPlayer.pause();
-    _isBackgroundMusicPlaying = false;
   }
 
   Future<void> handleAppBackgrounded() async {
@@ -213,7 +187,6 @@ class AppAudioService {
     _enqueue(() async {
       if (seq != _commandSeq) return;
       await _bgPlayer.stop();
-      await _celebrationPlayer.stop();
       if (seq != _commandSeq) return;
       _isBackgroundMusicPlaying = false;
       _currentBackgroundTrack = null;
@@ -229,24 +202,5 @@ class AppAudioService {
     _resumeTrackPath = null;
     if (track == null) return;
     await _playLoopingBackgroundMusic(track, volume: volume);
-  }
-
-  Future<void> playCelebrationMusic() async {
-    if (_isAppInBackground) return;
-    await _ensureConfigured();
-    try {
-      await _celebrationPlayer.stop();
-      await _celebrationPlayer.setReleaseMode(ReleaseMode.release);
-      await _celebrationPlayer.setVolume(0.85);
-      await _celebrationPlayer.play(
-        await _sourceForAsset('assets/audio/bg/celebration.mp3'),
-      );
-    } catch (error) {
-      debugPrint('Celebration music asset missing: $error');
-    }
-  }
-
-  Future<void> stopCelebrationMusic() async {
-    await _celebrationPlayer.stop();
   }
 }

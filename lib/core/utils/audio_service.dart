@@ -1,142 +1,56 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 
 import '../services/audio_settings_service.dart';
-import 'tts_voice_helper.dart';
 
+/// Plays short sound effects over the background music.
 class AudioService {
-  static final AudioService _instance = AudioService._internal();
   factory AudioService() => _instance;
-  AudioService._internal();
+  AudioService._();
 
-  final AudioPlayer _sfxPlayer = AudioPlayer();
-  final AudioPlayer _musicPlayer = AudioPlayer();
-  final FlutterTts _tts = FlutterTts();
+  static final AudioService _instance = AudioService._();
 
-  bool _musicEnabled = true;
+  /// A few players in rotation, so quick taps (drums, fireflies) overlap
+  /// instead of cutting each other off.
+  late final List<AudioPlayer> _players =
+      List.generate(3, (_) => AudioPlayer());
+  int _next = 0;
+  bool _configured = false;
   bool _sfxEnabled = true;
 
-  Future<void> init() async {
-    // Configure TTS
-    await TtsVoiceHelper.configureSharedAudio(_tts);
-    await TtsVoiceHelper.applyPreferredVoice(
-      _tts,
-      locale: 'en-IN',
-      fallbackLocales: const ['en-US', 'hi-IN'],
-    );
-    await TtsVoiceHelper.applyPreferredSpeechRate(
-      _tts,
-      normalRate: 0.45,
-      slowRate: 0.3,
-    );
-    await _tts.setVolume(1.0);
-    await _tts.setPitch(1.1); // Slightly warm/high
-
-    // Start background music (Uncomment when you add the asset)
-    // await _musicPlayer.setReleaseMode(ReleaseMode.loop);
-    // await playMusic('music/background_1.mp3');
-  }
-
-  // Play a pre-recorded voice file
-  Future<void> playVoice(String fileName) async {
+  /// [file] is relative to `assets/audio`, e.g. `jungle/pop.wav`.
+  Future<void> playSfx(String file) async {
+    if (!_sfxEnabled) return;
     try {
-      await _sfxPlayer.play(AssetSource('audio/voice/$fileName'));
-    } catch (e) {
-      debugPrint("Voice asset missing: $fileName");
+      if (!await AudioSettingsService.instance.isSfxEnabled()) return;
+      await _configure();
+      final player = _players[_next];
+      _next = (_next + 1) % _players.length;
+      await player.stop();
+      await player.play(AssetSource('audio/$file'));
+    } catch (error) {
+      debugPrint('Could not play $file: $error');
     }
   }
 
-  // Speak a number name (uses TTS fallback until MP3s are added)
-  Future<void> speakNumber(int number) async {
-    final names = [
-      'zero',
-      'one',
-      'two',
-      'three',
-      'four',
-      'five',
-      'six',
-      'seven',
-      'eight',
-      'nine',
-      'ten'
-    ];
-    if (number >= 0 && number <= 10) {
-      await _tts.speak(names[number]);
-    }
-  }
-
-  // Speak counting: "one", "two", "three"...
-  Future<void> speakCount(int count) async {
-    await speakNumber(count);
-  }
-
-  // Correct feedback — randomize to avoid repetition
-  Future<void> playCorrectFeedback() async {
-    final options = ['Great job!', 'Amazing!', 'Wonderful!', 'You did it!'];
-    options.shuffle();
-    await _tts.speak(options.first);
-    await playSfx('sfx/correct.mp3');
-  }
-
-  Future<void> playWrongFeedback() async {
-    await playSfx('sfx/wrong_soft.mp3');
-  }
-
-  Future<void> playSfx(String fileName) async {
-    if (!_sfxEnabled || !await AudioSettingsService.instance.isSfxEnabled()) {
-      return;
-    }
-    try {
-      await _sfxPlayer.setPlayerMode(PlayerMode.lowLatency);
-      await _sfxPlayer.setVolume(1.0);
-      await _sfxPlayer.stop();
-      await _sfxPlayer.play(AssetSource('audio/$fileName'));
-    } catch (e) {
-      debugPrint("SFX asset missing: $fileName");
-    }
-  }
-
-  Future<void> playMusic(String fileName) async {
-    if (!_musicEnabled ||
-        !await AudioSettingsService.instance.isMusicEnabled()) {
-      return;
-    }
-    try {
-      await _musicPlayer.play(AssetSource('audio/$fileName'));
-    } catch (e) {
-      debugPrint("Music asset missing: $fileName");
-    }
-  }
-
-  void setMusicEnabled(bool enabled) {
-    _musicEnabled = enabled;
-    if (!enabled) {
-      _musicPlayer.stop();
-    } else {
-      _musicPlayer.resume();
+  Future<void> _configure() async {
+    if (_configured) return;
+    _configured = true;
+    final mixed = AudioContextConfig(
+      focus: AudioContextConfigFocus.mixWithOthers,
+    ).build();
+    for (final player in _players) {
+      await player.setAudioContext(mixed);
+      await player.setPlayerMode(PlayerMode.lowLatency);
     }
   }
 
   void setSfxEnabled(bool enabled) => _sfxEnabled = enabled;
 
-  void setSpeechRate(String rate) {
-    AudioSettingsService.instance.setSpeechRateMode(rate);
-    TtsVoiceHelper.applyPreferredSpeechRate(
-      _tts,
-      normalRate: 0.45,
-      slowRate: 0.3,
-    );
-  }
-
   Future<void> handleAppBackgrounded() async {
-    await _musicPlayer.stop();
-    await _sfxPlayer.stop();
-    await _tts.stop();
-  }
-
-  Future<void> handleAppResumed() async {
-    // Screen-owned background music is restored by AppAudioService.
+    if (!_configured) return;
+    for (final player in _players) {
+      await player.stop();
+    }
   }
 }

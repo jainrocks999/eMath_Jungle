@@ -1,50 +1,49 @@
 import 'package:flutter/material.dart';
 
+/// Jungle palette: leaves, river, sunlight and bark.
 class AppColors {
-  // From the feature documentation
-  static const Color primary = Color(0xFFFF6B35); // Vibrant Orange
-  static const Color secondary = Color(0xFF4ECDC4); // Teal
-  static const Color accent = Color(0xFFFFE66D); // Sunny Yellow
-  static const Color success = Color(0xFF95E1D3); // Mint Green
-  static const Color background = Color(0xFFFFF9F0); // Warm Cream
-  static const Color surface = Color(0xFFFFFFFF); // White
-  static const Color textPrimary = Color(0xFF2D3436); // Dark Charcoal
-  static const Color textSecondary = Color(0xFF636E72); // Medium Gray
- 
-  // Derived shades for states
-  static const Color primaryLight = Color(0xFFFFD4C2);
-  static const Color secondaryLight = Color(0xFFB8F0EC);
-  static const Color correctFeedback = Color(0xFF95E1D3);
-  static const Color incorrectFeedback = Color(0xFFFFB3A7);
+  AppColors._();
 
-  // Shared UI surfaces and borders
-  static const Color surfaceAlt = Color(0xFFFFF1E6);
-  static const Color surfaceMuted = Color(0xFFF7F3EC);
-  static const Color outline = Color(0xFFE8D8C8);
-  static const Color outlineStrong = Color(0xFFD6BFA9);
-  static const Color disabled = Color(0xFFC9C5C1);
-  static const Color shadow = Color(0x1F2D3436);
-  static const Color overlayScrim = Color(0x662D3436);
+  // Leaves
+  static const Color primary = Color(0xFF277A43);
+  static const Color primaryLight = Color(0xFFD3EBC0);
+  static const Color leafBright = Color(0xFF63B94D);
+  static const Color leafDark = Color(0xFF1C5A33);
 
-  // Supportive semantic colors
-  static const Color warning = Color(0xFFFFC857);
-  static const Color info = Color(0xFF7BC6FF);
-  static const Color premiumGold = Color(0xFFF4B942);
-  static const Color premiumGoldLight = Color(0xFFFFE7A6);
+  // River
+  static const Color secondary = Color(0xFF1F7FAE);
+  static const Color secondaryLight = Color(0xFFCBE9F6);
 
-  // Screen-specific mood colors
-  static const Color splashSky = Color(0xFFFFF3E0);
-  static const Color homeHighlight = Color(0xFFFFF0B8);
-  static const Color restBackground = Color(0xFFF8F4FF);
-  static const Color parentBackground = Color(0xFFF4F6F8);
-  static const Color parentSurface = Color(0xFFFFFFFF);
-  static const Color parentAccent = Color(0xFF5C7AEA);
+  // Sunlight and clay
+  static const Color accent = Color(0xFFFFD166);
+  static const Color clay = Color(0xFFD9532C);
+  static const Color clayLight = Color(0xFFFBDCCB);
 
-  // Kingdom zone colors
-  static const Color gardenGreen = Color(0xFF6BCB77);
-  static const Color meadowYellow = Color(0xFFFFD166);
- static const Color castleGray = Color(0xFFB9B9B9);
-  static const Color bridgeBlue = Color(0xFF4ECDC4);
-  static const Color pathwayPeach = Color(0xFFFFB38A);
-  static const Color stairsLavender = Color(0xFFCDB4FF);
+  // Wood
+  static const Color bark = Color(0xFF6B4426);
+  static const Color plank = Color(0xFFE2BC7C);
+  static const Color plankDark = Color(0xFFB98B45);
+
+  // Night
+  static const Color night = Color(0xFF16213E);
+  static const Color dusk = Color(0xFF6B4E91);
+
+  // Paper surfaces and text
+  static const Color background = Color(0xFFF3F7E0);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color paper = Color(0xFFFFF9EA);
+  static const Color textPrimary = Color(0xFF33261D);
+  static const Color textSecondary = Color(0xFF66584B);
+  static const Color outline = Color(0xFFDED3B6);
+  static const Color disabled = Color(0xFFB9B4A6);
+  static const Color shadow = Color(0x2433261D);
+
+  // Feedback
+  static const Color warning = Color(0xFFF2A33A);
+  static const Color info = Color(0xFF5BB7DB);
+
+  // Parent Zone
+  static const Color parentBackground = Color(0xFFF3F6EE);
+  static const Color parentAccent = Color(0xFF1F6F5C);
+  static const Color premiumGold = Color(0xFFE3A52B);
 }

@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../router/app_router.dart';
+import '../router/app_routes.dart';
 import 'reward_progress_service.dart';
 
 /// Parent-set limits (daily play time, activities turned off) plus the play
@@ -26,26 +26,22 @@ class ParentControlsService {
 
   /// Activity routes a parent can switch off, keyed by module id.
   static const Map<String, String> moduleRoutes = {
-    RewardModuleIds.learnNumbers: AppRoutes.learnNumbers,
-    RewardModuleIds.findNumber: AppRoutes.findNumber,
-    RewardModuleIds.countObjects: AppRoutes.counting,
-    RewardModuleIds.traceNumbers: AppRoutes.tracing,
-    RewardModuleIds.matchNumbers: AppRoutes.matching,
-    RewardModuleIds.miniQuiz: AppRoutes.miniQuiz,
-    RewardModuleIds.addition: AppRoutes.addition,
-    RewardModuleIds.subtraction: AppRoutes.subtraction,
-    RewardModuleIds.multiplication: AppRoutes.multiplication,
-    RewardModuleIds.division: AppRoutes.division,
-    RewardModuleIds.sequencing: AppRoutes.sequencing,
-    RewardModuleIds.patterns: AppRoutes.patterns,
+    RewardModuleIds.learnNumbers: AppRoutes.lantern,
+    RewardModuleIds.findNumber: AppRoutes.lilyPads,
+    RewardModuleIds.countObjects: AppRoutes.basket,
+    RewardModuleIds.traceNumbers: AppRoutes.elephantTrail,
+    RewardModuleIds.matchNumbers: AppRoutes.nests,
+    RewardModuleIds.miniQuiz: AppRoutes.nightSafari,
+    RewardModuleIds.addition: AppRoutes.logBridge,
+    RewardModuleIds.subtraction: AppRoutes.slothTree,
+    RewardModuleIds.multiplication: AppRoutes.seedRows,
+    RewardModuleIds.division: AppRoutes.fairPicnic,
+    RewardModuleIds.sequencing: AppRoutes.antParade,
+    RewardModuleIds.patterns: AppRoutes.drumCircle,
   };
 
   /// Every screen where the child is playing. Blocked once time is up.
-  static final Set<String> playRoutes = {
-    ...moduleRoutes.values,
-    AppRoutes.mathOperations,
-    AppRoutes.numberRecognition,
-  };
+  static final Set<String> playRoutes = {...moduleRoutes.values};
 
   int _dailyLimitMinutes = 0;
   Set<String> _disabledModules = <String>{};
