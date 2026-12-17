@@ -617,5 +617,23 @@
       "round_start_first": "चलो नंबर सीखें! शाबाश, राउंड {round} शुरू। नंबर {from} से {to}।",
       "round_start": "राउंड {round}। नंबर {from} से {to}।"
     }
-  }
+  },
+  "home_greeting": "नमस्ते, {name}!",
+  "home_parents": "माता-पिता",
+  "rescue_title": "{animal} को मदद चाहिए!",
+  "rescue_title_done": "शाबाश! {animal} खुश है",
+  "rescue_title_buddy": "तुम्हारे दोस्त को मदद चाहिए!",
+  "rescue_title_done_buddy": "शाबाश! तुम्हारा दोस्त खुश है",
+  "rescue_sub_firefly": "जुगनू गिनो",
+  "rescue_sub_done": "कल नया मिशन मिलेगा",
+  "rescue_cta": "मदद करो",
+  "rescue_cta_done": "फिर से खेलो",
+  "rescue_badge_done": "आज का काम पूरा",
+  "rescue_listen": "सुनो",
+  "streak_text": "{n} दिन लगातार",
+  "streak_zero": "आज से शुरुआत करो",
+  "home_trails": "चलो खेलें",
+  "home_camp": "कैंप बनाओ",
+  "home_jungle": "मेरा जंगल",
+  "home_journal": "फील्ड जर्नल"
 }

@@ -617,5 +617,23 @@
       "round_start_first": "Let's learn numbers! Great, start with round {round}. Numbers {from} to {to}.",
       "round_start": "Round {round}. Numbers {from} to {to}."
     }
-  }
+  },
+  "home_greeting": "Hi, {name}!",
+  "home_parents": "Parents",
+  "rescue_title": "{animal} needs help!",
+  "rescue_title_done": "Well done! {animal} is happy",
+  "rescue_title_buddy": "Your friend needs help!",
+  "rescue_title_done_buddy": "Well done! Your friend is happy",
+  "rescue_sub_firefly": "Count the fireflies",
+  "rescue_sub_done": "New rescue tomorrow",
+  "rescue_cta": "Help now",
+  "rescue_cta_done": "Play again",
+  "rescue_badge_done": "Done for today",
+  "rescue_listen": "Listen",
+  "streak_text": "{n} day streak",
+  "streak_zero": "Start your streak today",
+  "home_trails": "Let's Play",
+  "home_camp": "Build Camp",
+  "home_jungle": "My Jungle",
+  "home_journal": "Field Journal"
 }
