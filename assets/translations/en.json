@@ -436,7 +436,11 @@
     "counting_creek": "Counting Creek",
     "number_path": "Number Path",
     "thinking_hill": "Thinking Hill",
-    "learning": "Learning Trail"
+    "learning": "Learning Trail",
+    "play": "Play",
+    "completed": "completed",
+    "not_completed": "not completed",
+    "recommended": "recommended"
   },
   "build_camp": {
     "title": "Build Camp",

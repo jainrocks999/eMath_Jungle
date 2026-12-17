@@ -28,6 +28,7 @@ class CampScreen extends StatefulWidget {
 class _CampScreenState extends State<CampScreen> {
   final RangerVoice _voice = RangerVoice();
   String _name = '';
+  String _avatar = '';
   RewardProgressSnapshot _progress = RewardProgressSnapshot.empty;
   int _seedsLeft = 0;
   DailyRescue? _daily;
@@ -57,6 +58,7 @@ class _CampScreenState extends State<CampScreen> {
     if (!mounted) return;
     setState(() {
       _name = profile.activeProfile?.name ?? '';
+      _avatar = profile.activeProfile?.avatarPath ?? '';
       _progress = progress;
       _seedsLeft =
           progress.seedsEarned - JungleGardenService.seedsSpent(planted);
@@ -98,11 +100,13 @@ class _CampScreenState extends State<CampScreen> {
           else
             CampHomeView(
               name: _name,
+              avatar: _avatar,
               seeds: _seedsLeft,
               streakDays: _progress.streakDays,
               rescueJob: daily == null ? null : jobFor(daily.moduleId),
               rescueDone: daily?.done ?? false,
               onParents: _openParentZone,
+              onSettings: () => _go(AppRoutes.settings),
               onRescue: _openDaily,
               onListen: (text) => unawaited(_voice.say(context, text)),
               onTrails: () => _go(AppRoutes.trails),
@@ -121,11 +125,13 @@ class CampHomeView extends StatelessWidget {
   const CampHomeView({
     super.key,
     required this.name,
+    this.avatar = '',
     required this.seeds,
     required this.streakDays,
     required this.rescueJob,
     required this.rescueDone,
     required this.onParents,
+    required this.onSettings,
     required this.onRescue,
     required this.onListen,
     required this.onTrails,
@@ -135,11 +141,15 @@ class CampHomeView extends StatelessWidget {
   });
 
   final String name;
+
+  /// The active child's avatar, an emoji.
+  final String avatar;
   final int seeds;
   final int streakDays;
   final JungleJob? rescueJob;
   final bool rescueDone;
   final VoidCallback onParents;
+  final VoidCallback onSettings;
   final VoidCallback onRescue;
   final ValueChanged<String> onListen;
   final VoidCallback onTrails;
@@ -165,7 +175,13 @@ class CampHomeView extends StatelessWidget {
                 spacing: 3,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _TopBar(seeds: seeds, onParents: onParents),
+                  _TopBar(
+                    name: name,
+                    avatar: avatar,
+                    seeds: seeds,
+                    onParents: onParents,
+                    onSettings: onSettings,
+                  ),
                   const SizedBox(height: 4),
                   _Wordmark(name: name, done: rescueDone),
                   const SizedBox(height: 15),
@@ -289,40 +305,58 @@ class _PressableState extends State<_Pressable> {
 // ---------------------------------------------------------------------------
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.seeds, required this.onParents});
+  const _TopBar({
+    required this.name,
+    required this.avatar,
+    required this.seeds,
+    required this.onParents,
+    required this.onSettings,
+  });
+  final String name;
+  final String avatar;
   final int seeds;
   final VoidCallback onParents;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // profile icon
-        Semantics(
-          label: '${context.tr('camp.seeds_left')}: $seeds',
-          excludeSemantics: true,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: _T.pill(_T.cream),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const JungleArt('seed', width: 26, height: 26),
-                const SizedBox(width: 6),
-                Text(
-                  '$seeds',
-                  style: AppTypography.bodyStrong.copyWith(
-                    color: _T.textMain,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
+        // Profile and seeds share the left side; the name gives way first.
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(child: _ProfileChip(name: name, avatar: avatar)),
+              const SizedBox(width: 8),
+              Semantics(
+                label: '${context.tr('camp.seeds_left')}: $seeds',
+                excludeSemantics: true,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  decoration: _T.pill(_T.cream),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const JungleArt('seed', width: 26, height: 26),
+                      const SizedBox(width: 6),
+                      Text(
+                        '$seeds',
+                        style: AppTypography.bodyStrong.copyWith(
+                          color: _T.textMain,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-        const Spacer(),
+        const SizedBox(width: 8),
         _Pressable(
           onTap: onParents,
           label: context.tr('home_parents'),
@@ -334,10 +368,10 @@ class _TopBar extends StatelessWidget {
                 size: 30, color: _T.textSoft),
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: 8),
         _Pressable(
-          onTap: () {}, //go setting screen
-          label: context.tr('home_parents'),
+          onTap: onSettings,
+          label: context.tr('camp.settings'),
           child: Container(
             constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
@@ -347,6 +381,69 @@ class _TopBar extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// The active child's avatar and name. Shown only, not a button.
+class _ProfileChip extends StatelessWidget {
+  const _ProfileChip({required this.name, required this.avatar});
+  final String name;
+  final String avatar;
+
+  @override
+  Widget build(BuildContext context) {
+    final shownName = name.trim();
+    final shownAvatar = avatar.trim().isEmpty ? '🙂' : avatar.trim();
+    return LayoutBuilder(builder: (context, constraints) {
+      // On a narrow bar only the avatar is shown.
+      final showName = constraints.maxWidth >= 100;
+      return Semantics(
+        label: shownName,
+        excludeSemantics: true,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: EdgeInsets.fromLTRB(4, 4, showName ? 12 : 4, 4),
+          decoration: _T.pill(_T.cream),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox.square(
+                dimension: 36,
+                child: DecoratedBox(
+                  decoration: const BoxDecoration(
+                    color: _T.speakerBg,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: MediaQuery.withNoTextScaling(
+                      child: Text(
+                        shownAvatar,
+                        style: const TextStyle(fontSize: 22),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (shownName.isNotEmpty && showName) ...[
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    shownName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.bodyStrong.copyWith(
+                      color: _T.textMain,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    });
   }
 }
 

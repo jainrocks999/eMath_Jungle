@@ -436,7 +436,11 @@
     "counting_creek": "गिनती की धारा",
     "number_path": "नंबर रास्ता",
     "thinking_hill": "सोच की पहाड़ी",
-    "learning": "सीखने का रास्ता"
+    "learning": "सीखने का रास्ता",
+    "play": "खेलो",
+    "completed": "पूरा हुआ",
+    "not_completed": "पूरा नहीं हुआ",
+    "recommended": "सुझाया गया"
   },
   "build_camp": {
     "title": "कैंप बनाओ",

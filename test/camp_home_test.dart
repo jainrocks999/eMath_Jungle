@@ -79,11 +79,13 @@ Future<void> _pumpHome(
               backgroundColor: const Color(0xFFB9E3A5),
               body: CampHomeView(
                 name: 'Aarav',
+                avatar: '🦁',
                 seeds: 24,
                 streakDays: streak,
                 rescueJob: job ?? _firefly,
                 rescueDone: done,
                 onParents: () {},
+                onSettings: () {},
                 onRescue: () {},
                 onListen: (_) {},
                 onTrails: () {},
