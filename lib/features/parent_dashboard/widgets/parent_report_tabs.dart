@@ -7,10 +7,10 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/services/performance_service.dart';
 import '../../../core/services/reward_progress_service.dart';
-import '../../kingdom/journey_activity_data.dart';
+import '../../jobs/job_catalog.dart';
 import '../parent_insights.dart';
 
-const Color parentInk = Color(0xFF1E1060);
+const Color parentInk = AppColors.textPrimary;
 const Color parentMuted = Color(0xFF5A6B7A);
 
 /// Colour for an average number of tries: green → amber → red.
@@ -199,9 +199,9 @@ class ParentOverviewTab extends StatelessWidget {
         _StatGrid(
           stats: [
             (
-              '⭐',
-              '${progress.totalStars}',
-              context.tr('parent_dashboard.stat.stars'),
+              '🌱',
+              '${progress.seedsEarned}',
+              context.tr('parent_dashboard.stat.seeds'),
             ),
             (
               '🔥',
@@ -674,7 +674,7 @@ class ParentReportsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Most played first; untouched activities at the bottom.
-    final activities = [...journeyActivities]..sort((a, b) {
+    final activities = [...jungleJobs]..sort((a, b) {
         final ra = report.module(a.moduleId)?.rounds ??
             progress.completionCountFor(a.moduleId);
         final rb = report.module(b.moduleId)?.rounds ??
@@ -682,8 +682,8 @@ class ParentReportsTab extends StatelessWidget {
         final byRounds = rb.compareTo(ra);
         return byRounds != 0
             ? byRounds
-            : journeyActivities.indexOf(a).compareTo(
-                  journeyActivities.indexOf(b),
+            : jungleJobs.indexOf(a).compareTo(
+                  jungleJobs.indexOf(b),
                 );
       });
 
@@ -748,7 +748,7 @@ class _ModuleReportCard extends StatelessWidget {
     required this.onPractice,
   });
 
-  final JourneyActivity activity;
+  final JungleJob activity;
   final ModulePerformance? module;
   final int completions;
   final VoidCallback onPractice;

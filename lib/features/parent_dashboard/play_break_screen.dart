@@ -6,7 +6,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_typography.dart';
 import '../../core/router/app_router.dart';
 import '../../shared/widgets/adaptive_hub_scaffold.dart';
-import '../../shared/widgets/celebration_bear.dart';
+import '../../shared/jungle/jungle_art.dart';
 import '../../shared/widgets/parental_gate.dart';
 
 enum PlayBreakReason { timeUp, activityOff }
@@ -54,7 +54,7 @@ class PlayBreakScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const CelebrationBear(size: 120),
+                  const Gaju(size: 120),
                   const SizedBox(height: 12),
                   Text(
                     context.tr(

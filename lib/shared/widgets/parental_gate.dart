@@ -63,7 +63,7 @@ class _ParentalGateDialogState extends State<_ParentalGateDialog> {
     return choices.toList()..shuffle(_random);
   }();
 
-  static const _ink = Color(0xFF1E1060);
+  static const _ink = AppColors.textPrimary;
   static const _muted = Color(0xFF5A6B7A);
 
   @override

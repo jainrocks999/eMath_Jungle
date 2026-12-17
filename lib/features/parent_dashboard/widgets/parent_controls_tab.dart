@@ -10,7 +10,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/services/parent_controls_service.dart';
 import '../../../core/services/performance_service.dart';
 import '../../../shared/widgets/parental_gate.dart';
-import '../../kingdom/journey_activity_data.dart';
+import '../../jobs/job_catalog.dart';
 import '../parent_insights.dart';
 import 'parent_report_tabs.dart';
 
@@ -228,7 +228,7 @@ class _ParentControlsTabState extends State<ParentControlsTab> {
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           child: Column(
             children: [
-              for (final activity in journeyActivities)
+              for (final activity in jungleJobs)
                 SwitchListTile.adaptive(
                   value: _controls.isModuleEnabled(activity.moduleId),
                   onChanged: (enabled) =>

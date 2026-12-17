@@ -107,7 +107,6 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
 
   Future<void> _updateSpeechRateMode(String mode) async {
     await AudioSettingsService.instance.setSpeechRateMode(mode);
-    AudioService().setSpeechRate(mode);
     if (!mounted) return;
     setState(() {
       _audioSettings = AudioSettingsSnapshot(
@@ -135,7 +134,6 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
                     title: context.tr('parent_dashboard.title'),
                     subtitle: context.tr('parent_dashboard.loading_subtitle'),
                     color: AppColors.parentAccent,
-                    compact: true,
                   )
                 : _buildDashboard(),
           ),
@@ -164,7 +162,6 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
         title: context.tr('parent_dashboard.title'),
         subtitle: context.tr('parent_dashboard.loading_subtitle'),
         color: AppColors.parentAccent,
-        compact: true,
       );
     }
     final controls = ParentControlsService.instance;
@@ -470,7 +467,7 @@ class _ParentDashboardScreenState extends State<ParentDashboardScreen> {
                 child: Text(
                   context.tr('common.speech_rate'),
                   style: AppTypography.bodyStrong.copyWith(
-                    color: const Color(0xFF1E1060),
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),

@@ -4,8 +4,8 @@
     "native_language_name": "English"
   },
   "app": {
-    "title": "eMath App - by eFlash apps",
-    "name": "eMath App"
+    "title": "eMath Jungle",
+    "subtitle": "Junior Ranger Maths"
   },
   "common": {
     "skip": "Skip",
@@ -31,154 +31,7 @@
     }
   },
   "splash": {
-    "skip": "Skip",
-    "title": "Math Fun"
-  },
-  "onboarding": {
-    "hero_title": "Math Fun ",
-    "hero_subtitle": "Count, trace & play with numbers!",
-    "sunny_badge": "FLASH APPS",
-    "swipe_hint": "Count, trace & play with numbers!",
-    "current_step": "Current step",
-    "go_to_step": "Go to step",
-    "magic_step": "Card Step {step}",
-    "skip_onboarding": "Skip onboarding",
-    "cta": {
-      "start_learning": "Let's Play!",
-      "next_adventure": "Next",
-      "start_subtitle": "Start learning with us",
-      "next_subtitle": "Flip to the next card"
-    },
-    "pages": {
-      "1": {
-        "title": "Say Hi and let’s explore together!",
-        "description": "Your number buddy is here to learn and play with you."
-      },
-      "2": {
-        "title": "Flip, Listen & Learn",
-        "description": "Tap the flash cards to hear numbers and count fun objects."
-      },
-      "3": {
-        "title": "Collect Star Cards",
-        "description": "Trace numbers, add, subtract and solve playful puzzles. Earn stars and fill your card collection!"
-      }
-    }
-  },
-  "home": {
-    "hero_title": "eMATH APP",
-    "hero_subtitle": "Count, trace & play with numbers!",
-    "sunny_badge": "FLASH APPS",
-    "start_learning_title": "Start Learning!",
-    "start_learning_subtitle": "Flip cards & learn numbers",
-    "choose_quest_title": "Choose a Quest 🗺️",
-    "choose_quest_subtitle": "Pick a deck and start flipping!",
-    "coming_soon": "Soon",
-    "featured_actions": {
-      "start_learning": {
-        "title": "Start Learning",
-        "subtitle": "Number magic & playful counting"
-      },
-      "kingdom_map": {
-        "title": "Journey Map",
-        "subtitle": "Every level takes you one step further"
-      },
-      "sticker_album": {
-        "title": "Sticker Album",
-        "subtitle": "Stars, stickers & shiny rewards"
-      },
-      "parent_zone": {
-        "title": "Parent Zone",
-        "subtitle": "Settings, progress & tools"
-      }
-    },
-    "quests": {
-      "counting": {
-        "label": "Counting",
-        "description": "Count objects and numbers 1-20"
-      },
-      "tracing": {
-        "label": "Tracing",
-        "description": "Trace and write numbers beautifully"
-      },
-      "matching": {
-        "label": "Matching",
-        "description": "Match numbers to their groups"
-      },
-      "math_operations": {
-        "label": "Math Operations",
-        "description": "Add, subtract, multiply, and divide"
-      },
-      "sequencing": {
-        "label": "Sequencing",
-        "description": "Put numbers in the right order"
-      },
-      "patterns": {
-        "label": "Patterns",
-        "description": "Spot and complete magical patterns"
-      }
-    },
-    "daily_challenges": {
-      "learn_numbers": {
-        "title": "Learn Numbers",
-        "subtitle": "Wake up the number bear and hear today's counting words."
-      },
-      "count_objects": {
-        "title": "Count Objects",
-        "subtitle": "Count the picture friends and tap the right answer."
-      },
-      "find_number": {
-        "title": "Find Correct Number",
-        "subtitle": "Listen carefully and pick the magical number you hear."
-      },
-      "match_numbers": {
-        "title": "Match Numbers",
-        "subtitle": "Match the number to the right object group."
-      },
-      "mini_quiz": {
-        "title": "Mini Quiz",
-        "subtitle": "Take on a mixed brain challenge and keep your streak glowing."
-      },
-      "addition": {
-        "title": "Addition",
-        "subtitle": "Combine two groups and fill the bowl with the answer."
-      },
-      "sequencing": {
-        "title": "Sequencing",
-        "subtitle": "Complete today's missing number trail in the right order."
-      },
-      "patterns": {
-        "title": "Patterns",
-        "subtitle": "Spot the repeating shape pattern and finish it."
-      }
-    },
-    "error": {
-      "title": "Oops! Home needs a quick retry.",
-      "subtitle": "Tap below and we will load your learning cards again.",
-      "button": "Try Again"
-    },
-    "daily": {
-      "reward_earned": "Daily bonus earned!",
-      "challenge_complete": "{title} complete!",
-      "daily_challenge_complete": "Daily challenge complete!",
-      "daily_goal_complete": "Daily goal complete!",
-      "start_today_challenge": "Start today's challenge",
-      "play_challenge": "Play {title}",
-      "adventures_done": {
-        "one": "{} activity done",
-        "other": "{} activities done"
-      },
-      "reward_added_today": "+{stars} stars have been added to today's adventure.",
-      "reward_added_for_challenge": "+{stars} stars added for {title}.",
-      "challenge_bonus_today": "You cleared today's challenge and unlocked the bonus.",
-      "challenge_bonus_named": "You cleared {title} and unlocked the daily bonus.",
-      "streak_glowing": "Your {days}-day streak is glowing bright.",
-      "goal_complete_keep_going": "You reached today's goal. Keep the magic going!",
-      "challenge_complete_keep_going": "You cleared {title}. Keep the magic going!",
-      "remaining_to_crown": "{count} more to earn today's crown",
-      "remaining_to_goal": "{subtitle} {count} more to finish today's goal.",
-      "badge_claimed": "⭐ +{stars} claimed",
-      "badge_daily": "{emoji} Daily Challenge"
-    }
+    "tagline": "Junior Ranger Maths"
   },
   "settings": {
     "title": "Settings",
@@ -241,15 +94,15 @@
     "summary_subtitle": "A quick adult-friendly snapshot of today and the current streak.",
     "activity_levels_title": "Activity Levels",
     "activity_levels_subtitle": "No scores, only gentle progress labels for young learners.",
-    "open_start_learning": "Open Start Learning",
-    "sessions_and_stars": "{sessions} sessions • {stars} stars",
-    "summary_body": "This week's focus: keep the {streak} alive, celebrate {today} adventures today, and build on {stars} stars earned so far.",
+    "open_start_learning": "Open Seedt Learning",
+    "sessions_and_stars": "{sessions} sessions • {seeds} seeds",
+    "summary_body": "This week's focus: keep the {streak} alive, celebrate {today} adventures today, and build on {seeds} seeds earned so far.",
     "streak_label": "{count}-day streak",
     "mastery": {
       "exploring": "Exploring",
       "practicing": "Practicing",
       "confident": "Confident",
-      "notStarted": "Not started"
+      "notStarted": "Not seedted"
     },
     "modules": {
       "addition": "Addition",
@@ -278,10 +131,11 @@
     "minutes_short": "{count} min",
     "hours_short": "{hours} h {minutes} min",
     "stat": {
-      "stars": "Stars earned",
+      "stars": "Seeds earned",
       "streak": "Day streak",
       "rounds_week": "Rounds this week",
-      "first_try": "Right on first try"
+      "first_try": "Right on first try",
+      "seeds": "Seeds"
     },
     "week_title": "This Week",
     "week_subtitle": "{time} of play in the last 7 days",
@@ -329,11 +183,13 @@
       "dragMatch": "Drag & match",
       "writeNumber": "Write the number",
       "missingNumber": "Missing number",
-      "compareGroups": "Compare groups"
+      "compareGroups": "Compare groups",
+      "one_kind": "One kind",
+      "two_kinds": "Two kinds"
     },
     "tips_intro": "Suggestions based on how your child actually played. Short, playful practice works best.",
     "tips": {
-      "start_title": "Start the first adventure together",
+      "start_title": "Seedt the first adventure together",
       "start_body": "Sit with {name} for the first few rounds. Tips here will become personal once they play.",
       "practice_items_title": "Practise {items} in {activity}",
       "practice_items_body": "{name} needed about {tries} tries on {items}.",
@@ -350,7 +206,7 @@
       "routine_body": "{name} played on only a few days this week. 10 minutes every day helps more than one long session.",
       "limit_title": "Consider a daily time limit",
       "limit_body": "Average play is about {minutes} minutes a day. You can set a limit in Controls.",
-      "howto_trace": "Away from the screen, trace {items} together with a finger in the air, on sand or on paper — always starting from the top dot.",
+      "howto_trace": "Away from the screen, trace {items} together with a finger in the air, on sand or on paper — always seedting from the top dot.",
       "howto_find": "Spot {items} together on clocks, number plates and house numbers.",
       "howto_count": "Count real things up to {items} — spoons, toys, steps — touching each one as you say the number.",
       "howto_math": "Act out {items} with fingers or small toys before playing again.",
@@ -376,8 +232,8 @@
       "new_pin": "New 4-digit PIN",
       "pin_changed": "Parent PIN updated.",
       "clear_title": "Clear performance report",
-      "clear_subtitle": "Removes recorded tries. Stars and badges are kept.",
-      "clear_body": "This deletes all recorded rounds and tries. Stars, badges and the journey map are not affected.",
+      "clear_subtitle": "Removes recorded tries. Seeds and badges are kept.",
+      "clear_body": "This deletes all recorded rounds and tries. Seeds, badges and the journey map are not affected.",
       "clear_confirm": "Clear",
       "cleared": "Performance report cleared.",
       "cancel": "Cancel",
@@ -389,9 +245,9 @@
       "edit_title": "Edit profile",
       "name": "Name",
       "name_ideas": "Suggested names (tap to use)",
-      "name_idea_1": "Little Star",
+      "name_idea_1": "Little Seed",
       "name_idea_2": "Champ",
-      "name_idea_3": "Superstar",
+      "name_idea_3": "Superseed",
       "name_idea_4": "Buddy",
       "name_idea_5": "Hero",
       "name_idea_6": "Sunshine",
@@ -412,431 +268,65 @@
       "saved": "{name}'s profile saved.",
       "saved_with_suggestion": "{name}'s profile saved with the suggested settings.",
       "delete_title": "Remove {name}?",
-      "delete_body": "This removes the profile from this device. Stars and reports are shared and are not deleted.",
+      "delete_body": "This removes the profile from this device. Seeds and reports are shared and are not deleted.",
       "delete_last_body": "This is the last profile. After removing it you'll need to create a new child profile to keep using the app.",
       "delete": "Remove",
       "playing_now": "Playing now"
     }
   },
-  "learning": {
-    "loading_title": "Loading...",
-    "loading_subtitle": "Getting your next activity ready.",
-    "round": "Round {current} of {total}",
-    "tap_to_hear": "Tap 🔊 to hear again",
-    "tap_objects_to_count": "Tap objects to count",
-    "try_again": "Try again!",
-    "try_again_count": "Try again. Count carefully.",
-    "great_job": "Great job!",
-    "finish": "Finish",
-    "next": "Next",
-    "previous": "Previous",
-    "reset": "Reset",
-    "back_to_menu": "Back to Start Learning",
-    "next_module": "Next: {title}",
-    "next_learning": "Next Learning",
-    "collect": "Collect!",
-    "mastered": "Mastered",
-    "start_adventure": "Start adventure",
-    "start_practice": "Start practice",
-    "wins": "{count} wins",
-    "win_one": "1 win",
-    "unlock_at_stars": "Unlock at {stars} stars",
-    "open_rewards": "Open rewards",
-    "claimed_rewards": "{count} claimed rewards",
-    "all_rounds_complete": "All {total} Rounds Complete",
-    "activity_complete": "Activity Complete!",
-    "counting_complete": "Counting Complete!",
-    "finish_every_challenge": "You finished every challenge. Keep going with the next adventure!",
-    "stars_earned": "+{stars} stars earned",
-    "speaker": "Hear again",
-    "listen": "Listen!",
-    "wow": "Wow!",
-    "yay": "Yay!",
-    "tap": "Tap",
-    "drag_here": "Drag here",
-    "drop_zone": "Drop zone",
-    "how_many": "How many {label}?",
-    "count_prompt": "Count each picture and tap the correct number.",
-    "count_the": "Count the {label}. How many do you see?",
-    "great_count": "Great job! {count} {label}.",
-    "match_prompt": "Match the number to the picture group.",
-    "find_prompt": "Listen and tap the correct number.",
-    "quiz_mode_tap": "Tap the number",
-    "quiz_mode_drag": "Drag to match",
-    "quiz_mode_write": "Type the number",
-    "sequencing_prompt": "Put the missing number in the right place.",
-    "compare_more_prompt": "Tap the group with more {label}.",
-    "compare_less_prompt": "Tap the group with fewer {label}.",
-    "patterns_prompt": "Complete the pattern.",
-    "addition_speak_prompt": "{a} plus {b} equals what?",
-    "addition_speak_success": "{a} plus {b} equals {total}.",
-    "subtraction_speak_prompt": "{total} minus {remove} equals what? Take away {remove}.",
-    "subtraction_speak_success": "{total} minus {remove} equals {remaining}.",
-    "multiplication_speak_prompt": "{groups} groups of {perGroup} equals what?",
-    "multiplication_speak_success": "{groups} groups of {perGroup} equals {product}.",
-    "division_speak_prompt": "{total} divided by {groups} equals what? Share the objects into equal groups.",
-    "division_speak_success": "{total} divided by {groups} equals {quotient}.",
-    "addition_complete": "Addition Adventure Complete!",
-    "subtraction_complete": "Subtraction Adventure Complete!",
-    "multiplication_complete": "Multiplication Adventure Complete!",
-    "division_complete": "Division Adventure Complete!",
-    "sequencing_complete": "Sequencing Complete!",
-    "patterns_complete": "Patterns Complete!",
-    "new_adventure_unlocked": "New Adventure Unlocked",
-    "unlocked_message": "You earned enough stars to unlock this new learning adventure.",
-    "later": "Later",
-    "open_now": "Open Now",
-    "module_locked": "{title} is Locked",
-    "stars_needed": "You need {count} more stars to unlock this adventure.",
-    "keep_learning": "Keep Learning",
-    "choose_learner": "Choose Learner",
-    "choose_learner_subtitle": "Pick who is playing right now.",
-    "welcome_back": "Welcome back, {name}!",
-    "welcome_back_message": "Let's collect more stars and unlock new adventures today.",
-    "playing_as": "Playing as {name}",
-    "choose_activity": "Choose a fun activity and become a Math Hero!",
-    "today_mission": "Today's Mission",
-    "stars_collected": "{count} Stars Collected!",
-    "all_unlocked": "{count} completed adventures • everything unlocked",
-    "unlock_next": "{count} completed adventures • unlock {title} at {stars} stars",
-    "daily_goal_progress": "Daily goal progress",
-    "daily_goal_done": "Daily goal complete. Amazing work today!",
-    "daily_goal_remaining": "{count} more adventure to finish today's goal",
-    "daily_goal_remaining_other": "{count} more adventures to finish today's goal",
-    "learning_adventures": "Learning Adventures",
-    "tap_activity_hint": "Tap any activity to start your magical learning journey!",
-    "more_adventures": "More Math Adventures",
-    "more_adventures_subtitle": "Patterns, sequencing, and operation quests from the home map.",
-    "streak_start": "Start now",
-    "streak_days": "{count} days",
-    "today_adventures": "{count}/3 adventures",
-    "rewards_banner_stars": "{count} Stars Earned!",
-    "rewards_banner_claimed": "{count} rewards claimed so far",
-    "try_again_hear": "Try again. Tap the speaker if you want to hear it again.",
-    "amazing_number": "Amazing! It is {word}.",
-    "trace_prompt": "Trace the number with your finger.",
-    "stroke_complete": "Great tracing!",
-    "learn_swipe_hint": "Swipe or tap numbers to explore.",
-    "quiz_write_prompt": "Tap the numbers to answer.",
-    "sequencing_drag_hint": "Drag the missing number into the gap.",
-    "patterns_drag_hint": "Drag the shape to complete the pattern.",
-    "addition_drag_hint": "Drag or tap every object into the bowl.",
-    "subtraction_drag_hint": "Drag objects away to subtract.",
-    "multiplication_drag_hint": "Build equal groups by dragging objects.",
-    "division_drag_hint": "Share objects into equal groups.",
-    "need_help_move_all": "Need help? Tap to move all",
-    "group_a": "Group A",
-    "group_b": "Group B",
-    "math_group_label": "Group {index}",
-    "math_each_label": "{count} each",
-    "division_left_to_share": "{count} left to share",
-    "division_summary": "{total} total • {groups} bowls • {each} each",
-    "left_group": "Left group",
-    "right_group": "Right group",
-    "drop_here": "Drop here",
-    "take_away_count": "Take away {count}",
-    "left_here": "{count} left here",
-    "quiz_drag_card_hint": "Hold a number card and drag it into the glowing box.",
-    "write_the_answer": "Write the answer",
-    "check_answer": "Check Answer",
-    "write_answer": "Write Answer",
-    "count_forward": "Count forward",
-    "count_backward": "Count backward",
-    "fill_missing_number": "Fill the missing number.",
-    "fill_missing_in_order": "Fill the missing number in order.",
-    "count_backward_fill_gap": "Count backward and fill the gap.",
-    "count_by_twos_fill_gap": "Count by twos and fill the gap.",
-    "count_by_threes_fill_gap": "Count by threes and fill the gap.",
-    "count_by_fives_fill_gap": "Count by fives and fill the gap.",
-    "find_even_number": "Find the missing even number.",
-    "find_odd_number": "Find the missing odd number.",
-    "sequence_blank": "blank",
-    "sequencing_forward": "Forward Order",
-    "sequencing_backward": "Backward Order",
-    "sequencing_skip_two": "Skip by 2",
-    "sequencing_skip_three": "Skip by 3",
-    "sequencing_skip_five": "Skip by 5",
-    "sequencing_even": "Even Numbers",
-    "sequencing_odd": "Odd Numbers",
-    "patterns_ab": "AB Pattern",
-    "patterns_abb": "ABB Pattern",
-    "trace_start_green_dot": "Start at the green dot.",
-    "trace_follow_path": "Lovely! Keep following the dotted path.",
-    "trace_almost_there": "Almost there, finish the stroke!",
-    "trace_try_again_stroke": "Nice try. Let's start that stroke again.",
-    "trace_start_from_dot": "Start from the green dot to trace {word}.",
-    "trace_ghost_hint": "Ghost hint is showing this stroke path. Trace over the glowing line.",
-    "trace_number_complete": "Hooray! {display} is complete.",
-    "trace_stroke_line": "Stroke {stroke}: {prompt} {hear_again}",
-    "trace_ghost_helper_on": "Ghost helper line is on now."
-  },
   "modules": {
     "learn_numbers": {
-      "title": "Learn Numbers",
-      "subtitle": "Swipe giant number art from 0 to 30"
+      "title": "Count Fireflies",
+      "subtitle": "Learn numbers 1 to 20"
     },
     "trace_numbers": {
-      "title": "Trace Numbers",
-      "subtitle": "Trace and write numbers beautifully"
+      "title": "Trace with Gaju",
+      "subtitle": "Write numbers"
     },
     "count_objects": {
-      "title": "Count Objects",
-      "subtitle": "Count fruits, stars and toys"
+      "title": "Toucan's Basket",
+      "subtitle": "Count objects"
     },
     "find_correct_number": {
-      "title": "Find Correct Number",
-      "subtitle": "Choose the correct magical number"
+      "title": "Lily Pad Jump",
+      "subtitle": "Find the number"
     },
     "match_numbers": {
-      "title": "Match Numbers",
-      "subtitle": "Match numbers with correct objects"
+      "title": "Weaver Nests",
+      "subtitle": "Match numbers"
     },
     "mini_quiz": {
-      "title": "Mini Quiz",
-      "subtitle": "Test your brain with fun questions"
-    },
-    "rewards": {
-      "title": "Rewards",
-      "subtitle": "Collect stars and unlock trophies"
-    },
-    "math_operations": {
-      "title": "Math Operations",
-      "subtitle": "Add, subtract, multiply, and divide"
+      "title": "Night Safari",
+      "subtitle": "Count and answer"
     },
     "addition": {
-      "title": "Addition",
-      "subtitle": "Combine groups"
+      "title": "Log Bridge",
+      "subtitle": "Addition"
     },
     "subtraction": {
-      "title": "Subtraction",
-      "subtitle": "Take objects away"
+      "title": "Sloth Tree",
+      "subtitle": "Subtraction"
     },
     "multiplication": {
-      "title": "Multiplication",
-      "subtitle": "Build equal groups"
+      "title": "Seed Rows",
+      "subtitle": "Multiplication"
     },
     "division": {
-      "title": "Division",
-      "subtitle": "Share into groups"
+      "title": "Fair Picnic",
+      "subtitle": "Division"
     },
     "sequencing": {
-      "title": "Sequencing",
-      "subtitle": "Put numbers in the right order"
+      "title": "Ant Parade",
+      "subtitle": "Number order"
     },
     "patterns": {
-      "title": "Patterns",
-      "subtitle": "Spot and complete magical patterns"
+      "title": "Drum Circle",
+      "subtitle": "Patterns"
     },
-    "kingdom_map": {
-      "title": "Journey Map",
-      "subtitle": "See your path, activities & badges"
-    },
-    "start_learning": {
-      "title": "Start Learning",
-      "subtitle": "Number magic & playful counting"
+    "count_in_order": {
+      "title": "Count in Order",
+      "subtitle": "Count numbers 0 to 30"
     }
-  },
-  "objects": {
-    "apple": {
-      "singular": "apple",
-      "plural": "apples"
-    },
-    "candy": {
-      "singular": "candy",
-      "plural": "candies"
-    },
-    "car": {
-      "singular": "car",
-      "plural": "cars"
-    },
-    "balloon": {
-      "singular": "balloon",
-      "plural": "balloons"
-    },
-    "star": {
-      "singular": "star",
-      "plural": "stars"
-    }
-  },
-  "math_operations": {
-    "title": "Math Ops",
-    "hero_title": "Operation Adventure",
-    "hero_subtitle": "Practice all four operation worlds and keep building your star bank.",
-    "math_stars": "Math stars",
-    "played": "Played",
-    "all_progress": "All four operations have progress. Amazing work!",
-    "next_milestone": "Next milestone: complete {current} of {total} operation adventures.",
-    "intro": "Addition, subtraction, multiplication, and division in one place."
-  },
-  "start_learning": {
-    "title": "Start Learning",
-    "title_with_name": "{name}'s Quest",
-    "quest_emoji": "🎮"
-  },
-  "kingdom": {
-    "title": "My Journey Map",
-    "subtitle": "Every activity moves you one step further!",
-    "reset_map": "Reset map",
-    "find_me": "Find me",
-    "loading": "Loading your journey map...",
-    "new_place_unlocked": "New Place Unlocked on Your Journey",
-    "new_place_message": "Your learning adventures opened a magical new place on the map.",
-    "explore_map": "Explore the Map",
-    "zone_locked_clouds": "This place is still hidden behind the clouds.",
-    "next_best_quest": "Next best quest",
-    "today_completed": "Today completed: {count} quest",
-    "today_completed_other": "Today completed: {count} quests",
-    "unlock_grow_zones": "Unlock this place by growing earlier zones.",
-    "unlock_grow_zones_short": "Unlock by growing earlier zones.",
-    "zones": {
-      "garden": {
-        "title": "Number Garden",
-        "subtitle": "Flowers bloom when number lessons are done.",
-        "hint": "Practice number recognition to grow brighter flowers.",
-        "cta": "Play Number Quest"
-      },
-      "path": {
-        "title": "Pattern Pathway",
-        "subtitle": "Pattern quests add shining tiles to the walkway.",
-        "hint": "Complete pattern adventures to decorate the path.",
-        "cta": "Play Patterns"
-      },
-      "castle": {
-        "title": "Shape Castle",
-        "subtitle": "Trace carefully and the castle rises stone by stone.",
-        "hint": "Tracing numbers builds stronger walls and towers.",
-        "cta": "Play Tracing Quest"
-      },
-      "meadow": {
-        "title": "Counting Meadow",
-        "subtitle": "Animals gather here after counting adventures.",
-        "hint": "Count objects to invite more meadow friends.",
-        "cta": "Play Counting Quest"
-      },
-      "bridge": {
-        "title": "Math Bridge",
-        "subtitle": "Add and take away to grow bridge stones.",
-        "hint": "Play addition and subtraction here.",
-        "cta": "Play Math Ops"
-      },
-      "stairs": {
-        "title": "Sequence Stairs",
-        "subtitle": "Sequencing adventures raise the glowing steps here.",
-        "hint": "Put numbers in order to climb higher.",
-        "cta": "Open Sequencing"
-      }
-    },
-    "rewards_progress": "{progress}/{goal} journey rewards",
-    "stat_stars": "Stars",
-    "stat_activities": "Activities",
-    "stat_badges": "Badges",
-    "stat_streak": "Day streak",
-    "continue_journey": "Continue Journey",
-    "you_are_here": "You are here",
-    "path_title": "My Path",
-    "places_done": "{done}/{total} places done",
-    "start": "Start",
-    "finish": "Royal Finish",
-    "finish_locked": "Finish every place to reach the crown!",
-    "journey_complete": "You finished the whole journey! 🎉",
-    "status_done": "Done!",
-    "status_current": "Up next",
-    "status_open": "Open",
-    "status_locked": "Locked",
-    "badges_title": "My Badges",
-    "see_all": "See all",
-    "next_badge": "{count} more stars to unlock {name}",
-    "all_badges": "You unlocked every badge!",
-    "activities_title": "Activities I Did",
-    "played_count": "Played {count}×",
-    "not_played": "Not tried yet",
-    "stars_earned": "+{count} stars",
-    "play": "Play",
-    "close": "Close"
-  },
-  "rewards": {
-    "title": "Sticker Album",
-    "loading": "Loading your rewards...",
-    "categories": {
-      "stickers": "Stickers",
-      "badges": "Badges",
-      "trophies": "Trophies"
-    },
-    "stars_header": "{count} Stars",
-    "next_reward": "{count} stars to next reward",
-    "all_claimed": "All rewards collected!",
-    "locked": "Locked",
-    "unlocked": "Unlocked",
-    "claim": "Collect!",
-    "claimed": "Collected",
-    "need_stars": "Need {count} stars",
-    "items": {
-      "sticker-sun": {
-        "title": "Sunny Star",
-        "subtitle": "Happy morning sticker",
-        "description": "A bright golden sticker for cheerful learning days."
-      },
-      "sticker-rainbow": {
-        "title": "Rainbow Pop",
-        "subtitle": "Color splash sticker",
-        "description": "Unlocked after a few wins to decorate your collection."
-      },
-      "sticker-balloon": {
-        "title": "Balloon Buddy",
-        "subtitle": "Floating fun sticker",
-        "description": "A party balloon sticker for steady practice."
-      },
-      "sticker-crown": {
-        "title": "Mini Crown",
-        "subtitle": "Royal sticker reward",
-        "description": "A royal crown for children who keep showing up."
-      },
-      "badge-counter": {
-        "title": "Counting Champ",
-        "subtitle": "Badge for number confidence",
-        "description": "Celebrate strong counting progress with this mint badge."
-      },
-      "badge-tracer": {
-        "title": "Tracing Pro",
-        "subtitle": "Badge for careful writing",
-        "description": "Awarded to learners who trace with patience."
-      },
-      "badge-matcher": {
-        "title": "Matching Master",
-        "subtitle": "Badge for quick thinking",
-        "description": "A smart badge for strong visual matching."
-      },
-      "badge-quiz": {
-        "title": "Quiz Wizard",
-        "subtitle": "Badge for mixed challenges",
-        "description": "A shiny badge for handling tap, drag, and write tasks."
-      },
-      "trophy-bronze": {
-        "title": "Bronze Castle Cup",
-        "subtitle": "First journey trophy",
-        "description": "A small but proud trophy for early milestones."
-      },
-      "trophy-silver": {
-        "title": "Silver Moon Cup",
-        "subtitle": "Middle milestone trophy",
-        "description": "A silver reward for consistent learning sessions."
-      },
-      "trophy-gold": {
-        "title": "Golden Math Cup",
-        "subtitle": "Big celebration trophy",
-        "description": "A golden cup for becoming a strong math star."
-      },
-      "trophy-royal": {
-        "title": "Royal Hero Crown",
-        "subtitle": "Top collection reward",
-        "description": "The grand reward for children who finish many adventures."
-      }
-    }
-  },
-  "placeholder": {
-    "coming_soon": "Coming soon in eMath App",
-    "try_start_learning": "Try Start Learning",
-    "back_to_home": "Back To Home"
   },
   "numbers": {
     "0": "Zero",
@@ -870,33 +360,6 @@
     "28": "Twenty eight",
     "29": "Twenty nine",
     "30": "Thirty"
-  },
-  "trace_strokes": {
-    "round_loop": "Make one round loop.",
-    "slide_down": "Start at the top and slide down.",
-    "curve_top_swoop": "Curve across the top, then swoop down and slide right.",
-    "two_belly_curves": "Make two soft belly curves.",
-    "roof_line": "Draw the roof line across the middle.",
-    "standing_line": "Now trace the tall standing line.",
-    "across_tummy": "Go across, down, and around the tummy.",
-    "loop_tuck": "Loop around and tuck into the middle.",
-    "slide_slant": "Slide across the top, then slant down.",
-    "top_loop": "Trace the top loop.",
-    "bottom_loop": "Trace the bottom loop.",
-    "round_head": "Make the round head.",
-    "tall_tail": "Finish with the tall tail.",
-    "trace_one_first": "Trace the one first.",
-    "zero_loop": "Now make the zero loop."
-  },
-  "pattern_prompts": {
-    "ab_next": "Find what comes next.",
-    "ab_turns": "The pieces take turns. Which one comes next?",
-    "ab_repeating": "Look for the repeating pattern.",
-    "ab_repeating_piece": "Find the next repeating piece.",
-    "abb_two_same": "One piece, then two the same. What comes next?",
-    "abb_group_three": "Watch the group of three and complete it.",
-    "abb_repeat_three": "Repeat the three-piece pattern.",
-    "abb_complete_group": "Complete the last group."
   },
   "play_break": {
     "time_up_title": "Time for a break! 🌙",
@@ -941,5 +404,208 @@
     "message": "A grown-up needs to answer this first:",
     "cancel": "Cancel",
     "wrong": "That's not right. Please ask a grown-up."
+  },
+  "join_rangers": {
+    "page1_title": "Hi, Junior Ranger!",
+    "page1_body": "I am Gaju the elephant. I need your help in the jungle.",
+    "page2_title": "Help jungle friends",
+    "page2_body": "Count, match, and solve little maths jobs to help animals.",
+    "page3_title": "Grow your jungle",
+    "page3_body": "Finish jobs to earn seeds and plant them in your own jungle.",
+    "next": "Next",
+    "start": "Let's go!"
+  },
+  "camp": {
+    "greeting": "Hello, Ranger!",
+    "greeting_name": "Hello, {name}!",
+    "today_job": "Today {animal} needs help: {job}",
+    "daily_rescue": "Today's Rescue",
+    "help_now": "Help now",
+    "done_today": "Done for today",
+    "streak": "Streak days",
+    "seeds_left": "Seeds",
+    "trails": "Trails",
+    "build_camp": "Build Camp",
+    "my_jungle": "My Jungle",
+    "journal": "Field Journal",
+    "settings": "Settings",
+    "parent_zone": "Parent Zone"
+  },
+  "trails": {
+    "title": "Trails",
+    "counting_creek": "Counting Creek",
+    "number_path": "Number Path",
+    "thinking_hill": "Thinking Hill",
+    "learning": "Learning Trail"
+  },
+  "build_camp": {
+    "title": "Build Camp",
+    "subtitle": "Help build the camp with maths!"
+  },
+  "my_jungle": {
+    "title": "My Jungle",
+    "hint": "Pick an item, then tap an empty spot to plant it. Tap a plant to remove it."
+  },
+  "journal": {
+    "title": "Field Journal",
+    "times_helped": "Times helped: {count}",
+    "next": "Next",
+    "default_fact": "This jungle friend loves when you help!",
+    "facts": {
+      "firefly": "Fireflies make their own light.",
+      "toucan": "Toucans use their big beaks to pick fruit.",
+      "bird": "Weaver birds build nests from grass.",
+      "gaju": "Elephants can remember places for a long time.",
+      "frog": "Frogs start life as tadpoles in water.",
+      "ant": "Ants can carry things much heavier than themselves.",
+      "gorilla": "Gorillas love to drum on their chests.",
+      "owl": "Owls can see well in the dark.",
+      "tiger": "Tigers have stripes that are all different.",
+      "sloth": "Sloths move very slowly in trees.",
+      "butterfly": "Butterflies taste with their feet.",
+      "monkey": "Monkeys love to share food with friends."
+    }
+  },
+  "jobs": {
+    "back": "Back",
+    "progress": "{done} of {total}",
+    "hear_again": "Hear again",
+    "done_title": "Great job!",
+    "seeds_earned": "You earned {count} seeds!",
+    "next_job": "Next job",
+    "again": "Play again",
+    "plant_seeds": "Plant seeds",
+    "animals": {
+      "firefly": "Firefly",
+      "toucan": "Toucan",
+      "bird": "Weaver bird",
+      "gaju": "Gaju",
+      "frog": "Frog",
+      "ant": "Ant",
+      "gorilla": "Gorilla",
+      "owl": "Owl",
+      "tiger": "Tiger",
+      "sloth": "Sloth",
+      "butterfly": "Butterfly",
+      "monkey": "Monkey"
+    },
+    "fruits": {
+      "banana": "banana",
+      "mango": "mango",
+      "berry": "berry",
+      "papaya": "papaya"
+    },
+    "learn_numbers": {
+      "mission": "Catch {count} fireflies. {word}.",
+      "close": "Close lantern",
+      "catch_one": "Catch a firefly",
+      "let_go": "Let one go",
+      "too_few": "Not enough yet. Catch more!",
+      "too_many": "Too many. Let one go.",
+      "praise": "You got {word}!",
+      "thanks": "The fireflies are safe in the lantern!"
+    },
+    "trace_numbers": {
+      "mission": "Help Gaju trace the number {word}.",
+      "gaju": "Gaju",
+      "next_part": "Now the next part!",
+      "off_trail": "Stay on the trail!",
+      "praise": "You traced {word}!",
+      "thanks": "Gaju made it!"
+    },
+    "count_objects": {
+      "mission": "Pack {order} in the basket.",
+      "serve": "Serve",
+      "pick": "Pick {fruit}",
+      "put_back": "Put back {fruit}",
+      "too_few": "Not enough {fruit}.",
+      "too_many": "Too many {fruit}.",
+      "not_ordered": "No {fruit} needed.",
+      "praise": "Perfect basket!",
+      "thanks": "Toucan loved the fruit!"
+    },
+    "find_correct_number": {
+      "mission": "Help the frog jump to {word}.",
+      "sunk": "That was {wrong}. Find {word}.",
+      "praise": "Yes, {word}!",
+      "thanks": "The frog crossed the river!"
+    },
+    "match_numbers": {
+      "mission": "Put each bird in the right nest.",
+      "pick_bird": "Pick a bird first.",
+      "wrong_nest": "That nest has a different number.",
+      "praise": "Good match!",
+      "thanks": "All birds are home!"
+    },
+    "mini_quiz": {
+      "mission": "How many {animal} can you find?",
+      "send": "Send",
+      "spot": "Dark spot",
+      "too_few": "There are more. Look again!",
+      "too_many": "That's too many. Count again.",
+      "praise": "You found them!",
+      "thanks": "The night safari is done!"
+    },
+    "addition": {
+      "mission": "Fill the gap of {gap}.",
+      "too_long": "Too long! It splashed out.",
+      "praise": "The bridge fits!",
+      "thanks": "The tiger crossed safely!",
+      "tiger": "Tiger"
+    },
+    "subtraction": {
+      "mission": "Sloth is at {start} and climbs down {steps} steps. Where will she stop?",
+      "try_again": "Try another branch.",
+      "hint_steps": "Count the steps down.",
+      "praise": "That's the right branch!",
+      "thanks": "Sloth found her branch!"
+    },
+    "multiplication": {
+      "mission": "Plant {rows} rows of {cols}.",
+      "plant": "Plant",
+      "mark_first": "Mark the rows and columns first.",
+      "try_again_count": "That's {rows} rows of {cols} = {total}. Try again.",
+      "drag_hint": "Drag over the soil to mark rows and columns.",
+      "selected": "{rows} rows × {cols} columns = {total}",
+      "praise": "Beautiful rows!",
+      "thanks": "The flowers are growing!"
+    },
+    "division": {
+      "mission": "Share {total} bananas among {friends} monkeys.",
+      "check": "Check",
+      "give": "Give a banana",
+      "take_back": "Take one back",
+      "bananas_left": "There are still {count} bananas left.",
+      "not_equal": "Not equal yet. Share fairly!",
+      "praise": "Everyone got the same!",
+      "thanks": "The monkeys are happy!"
+    },
+    "sequencing": {
+      "mission_up": "Put the ants in order from small to big.",
+      "mission_down": "Put the ants in order from big to small.",
+      "march": "March!",
+      "small_to_big": "Small to big",
+      "big_to_small": "Big to small",
+      "hint_up": "Start with the smallest.",
+      "hint_down": "Start with the biggest.",
+      "praise": "Perfect order!",
+      "thanks": "The ant parade is ready!"
+    },
+    "patterns": {
+      "mission": "Listen to the drum pattern and finish it.",
+      "play": "Play",
+      "undo": "Undo",
+      "try_again": "Listen again and try the pattern.",
+      "praise": "You finished the pattern!",
+      "thanks": "The drum circle sounds great!"
+    },
+    "count_in_order": {
+      "mission": "Tap the numbers in order from {from} to {to}.",
+      "praise": "Great counting!",
+      "thanks": "Gaju learned the numbers with you!",
+      "next_is": "Tap {number} next.",
+      "tap_next": "Next number: {number}",
+      "title_line": "Count in order"
+    }
   }
 }

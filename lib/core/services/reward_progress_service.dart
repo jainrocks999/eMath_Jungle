@@ -42,6 +42,7 @@ abstract final class RewardModuleIds {
   static const findNumber = 'find_correct_number';
   static const matchNumbers = 'match_numbers';
   static const miniQuiz = 'mini_quiz';
+  static const countInOrder = 'count_in_order';
 }
 
 class RewardProgressService {

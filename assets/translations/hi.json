@@ -4,8 +4,8 @@
     "native_language_name": "हिन्दी"
   },
   "app": {
-    "title": "eMath ऐप - eFlash apps द्वारा",
-    "name": "eMath ऐप"
+    "title": "eMath जंगल",
+    "subtitle": "जूनियर रेंजर गणित"
   },
   "common": {
     "skip": "स्किप",
@@ -31,154 +31,7 @@
     }
   },
   "splash": {
-    "skip": "स्किप",
-    "title": "मैथ मस्ती"
-  },
-  "onboarding": {
-    "hero_title": "मैथ मस्ती",
-    "hero_subtitle": "नंबरों के साथ गिनो, ट्रेस करो और खेलो!",
-    "sunny_badge": "FLASH APPS",
-    "swipe_hint": "नंबरों के साथ गिनो, ट्रेस करो और खेलो!",
-    "current_step": "अभी का स्टेप",
-    "go_to_step": "इस स्टेप पर जाएँ",
-    "magic_step": "कार्ड स्टेप {step}",
-    "skip_onboarding": "ऑनबोर्डिंग स्किप करें",
-    "cta": {
-      "start_learning": "चलो खेलें!",
-      "next_adventure": "अगला",
-      "start_subtitle": "हमारे साथ सीखना शुरू करो",
-      "next_subtitle": "अगला कार्ड पलटो"
-    },
-    "pages": {
-      "1": {
-        "title": "हाय बोलो और साथ में खोजें!",
-        "description": "तुम्हारा नंबर दोस्त तुम्हारे साथ सीखने और खेलने आया है।"
-      },
-      "2": {
-        "title": "पलटो, सुनो और सीखो",
-        "description": "फ़्लैश कार्ड टैप करो, नंबर सुनो और मज़ेदार चीज़ें गिनो।"
-      },
-      "3": {
-        "title": "स्टार कार्ड्स इकट्ठा करो",
-        "description": "नंबर ट्रेस करो, जोड़ो, घटाओ और मज़ेदार पहेलियाँ हल करो। स्टार्स कमाओ और अपना कार्ड कलेक्शन भरो!"
-      }
-    }
-  },
-  "home": {
-    "hero_title": "eMATH APP",
-    "hero_subtitle": "नंबरों के साथ गिनो, ट्रेस करो और खेलो!",
-    "sunny_badge": "FLASH APPS",
-    "start_learning_title": "सीखना शुरू करें!",
-    "start_learning_subtitle": "कार्ड पलटो और नंबर सीखो",
-    "choose_quest_title": "एक क्वेस्ट चुनें 🗺️",
-    "choose_quest_subtitle": "एक डेक चुनो और कार्ड पलटना शुरू करो!",
-    "coming_soon": "जल्द",
-    "featured_actions": {
-      "start_learning": {
-        "title": "सीखना शुरू करें",
-        "subtitle": "नंबर मैजिक और मज़ेदार काउंटिंग"
-      },
-      "kingdom_map": {
-        "title": "सफ़र मैप",
-        "subtitle": "हर लेवल आपको एक कदम आगे ले जाता है"
-      },
-      "sticker_album": {
-        "title": "स्टिकर एल्बम",
-        "subtitle": "स्टार्स, स्टिकर्स और चमकदार रिवॉर्ड्स"
-      },
-      "parent_zone": {
-        "title": "पैरेंट ज़ोन",
-        "subtitle": "सेटिंग्स, प्रोग्रेस और टूल्स"
-      }
-    },
-    "quests": {
-      "counting": {
-        "label": "काउंटिंग",
-        "description": "1-20 तक ऑब्जेक्ट्स और नंबर्स गिनो"
-      },
-      "tracing": {
-        "label": "ट्रेसिंग",
-        "description": "नंबर सुंदर तरीके से ट्रेस और लिखो"
-      },
-      "matching": {
-        "label": "मैचिंग",
-        "description": "नंबर को उसके सही ग्रुप से मिलाओ"
-      },
-      "math_operations": {
-        "label": "गणित क्रियाएँ",
-        "description": "जोड़, घटाव, गुणा और भाग का अभ्यास करो"
-      },
-      "sequencing": {
-        "label": "सीक्वेंसिंग",
-        "description": "नंबर सही क्रम में लगाओ"
-      },
-      "patterns": {
-        "label": "पैटर्न्स",
-        "description": "मैजिक पैटर्न पहचानो और पूरा करो"
-      }
-    },
-    "daily_challenges": {
-      "learn_numbers": {
-        "title": "नंबर सीखें",
-        "subtitle": "नंबर बेयर को जगाओ और आज के गिनती वाले शब्द सुनो।"
-      },
-      "count_objects": {
-        "title": "ऑब्जेक्ट्स गिनें",
-        "subtitle": "तस्वीर वाले दोस्तों को गिनो और सही जवाब चुनो।"
-      },
-      "find_number": {
-        "title": "सही नंबर खोजें",
-        "subtitle": "ध्यान से सुनो और वही जादुई नंबर चुनो जो सुनाई दे।"
-      },
-      "match_numbers": {
-        "title": "नंबर मिलाओ",
-        "subtitle": "नंबर को सही ऑब्जेक्ट ग्रुप से मिलाओ।"
-      },
-      "mini_quiz": {
-        "title": "मिनी क्विज़",
-        "subtitle": "मिक्स ब्रेन चैलेंज खेलो और अपनी स्ट्रीक चमकती रखो।"
-      },
-      "addition": {
-        "title": "जोड़",
-        "subtitle": "दो समूह मिलाओ और कटोरे को सही उत्तर से भरो।"
-      },
-      "sequencing": {
-        "title": "क्रम",
-        "subtitle": "आज की मिसिंग नंबर ट्रेल को सही क्रम में पूरा करो।"
-      },
-      "patterns": {
-        "title": "पैटर्न्स",
-        "subtitle": "दोहराए जाने वाले शेप पैटर्न पहचानो और पूरा करो।"
-      }
-    },
-    "error": {
-      "title": "ओह! होम को फिर से लोड करना होगा।",
-      "subtitle": "नीचे टैप करें, हम आपके लर्निंग कार्ड्स फिर से लोड करेंगे।",
-      "button": "फिर कोशिश करें"
-    },
-    "daily": {
-      "reward_earned": "डेली बोनस मिल गया!",
-      "challenge_complete": "{title} पूरा हुआ!",
-      "daily_challenge_complete": "डेली चैलेंज पूरा हुआ!",
-      "daily_goal_complete": "आज का गोल पूरा हुआ!",
-      "start_today_challenge": "आज का चैलेंज शुरू करें",
-      "play_challenge": "{title} खेलें",
-      "adventures_done": {
-        "one": "{} एक्टिविटी पूरी",
-        "other": "{} एक्टिविटीज़ पूरी"
-      },
-      "reward_added_today": "+{stars} स्टार्स आज के एडवेंचर में जुड़ गए हैं।",
-      "reward_added_for_challenge": "{title} के लिए +{stars} स्टार्स जुड़े।",
-      "challenge_bonus_today": "आपने आज का चैलेंज पूरा किया और बोनस अनलॉक किया।",
-      "challenge_bonus_named": "आपने {title} पूरा किया और डेली बोनस अनलॉक किया।",
-      "streak_glowing": "आपकी {days}-दिन की स्ट्रीक चमक रही है।",
-      "goal_complete_keep_going": "आज का गोल पूरा हो गया। ऐसे ही चलते रहो!",
-      "challenge_complete_keep_going": "आपने {title} पूरा किया। ऐसे ही चलते रहो!",
-      "remaining_to_crown": "आज का क्राउन पाने के लिए {count} और बाकी",
-      "remaining_to_goal": "{subtitle} आज का गोल पूरा करने के लिए {count} और बाकी।",
-      "badge_claimed": "⭐ +{stars} मिल गए",
-      "badge_daily": "{emoji} डेली चैलेंज"
-    }
+    "tagline": "जूनियर रेंजर गणित"
   },
   "settings": {
     "title": "सेटिंग्स",
@@ -242,8 +95,8 @@
     "activity_levels_title": "एक्टिविटी लेवल्स",
     "activity_levels_subtitle": "कोई स्कोर नहीं, सिर्फ छोटे बच्चों के लिए हल्के-फुल्के प्रोग्रेस लेबल्स।",
     "open_start_learning": "स्टार्ट लर्निंग खोलें",
-    "sessions_and_stars": "{sessions} सेशन • {stars} स्टार्स",
-    "summary_body": "इस हफ्ते का फोकस: {streak} को जारी रखें, आज {today} एडवेंचर सेलिब्रेट करें, और अब तक मिले {stars} स्टार्स पर आगे बढ़ें।",
+    "sessions_and_stars": "{sessions} सेशन • {seeds} स्टार्स",
+    "summary_body": "इस हफ्ते का फोकस: {streak} को जारी रखें, आज {today} एडवेंचर सेलिब्रेट करें, और अब तक मिले {seeds} स्टार्स पर आगे बढ़ें।",
     "streak_label": "{count}-दिन की स्ट्रीक",
     "mastery": {
       "exploring": "शुरुआत",
@@ -281,7 +134,8 @@
       "stars": "कमाए स्टार्स",
       "streak": "लगातार दिन",
       "rounds_week": "इस हफ़्ते राउंड",
-      "first_try": "पहली बार में सही"
+      "first_try": "पहली बार में सही",
+      "seeds": "बीज"
     },
     "week_title": "यह हफ़्ता",
     "week_subtitle": "पिछले 7 दिनों में {time} खेला",
@@ -329,7 +183,9 @@
       "dragMatch": "खींचें और मिलाएँ",
       "writeNumber": "नंबर लिखें",
       "missingNumber": "छूटा नंबर",
-      "compareGroups": "समूहों की तुलना"
+      "compareGroups": "समूहों की तुलना",
+      "one_kind": "एक तरह",
+      "two_kinds": "दो तरह"
     },
     "tips_intro": "बच्चे के असली खेल पर आधारित सुझाव। छोटा, मज़ेदार अभ्यास सबसे अच्छा है।",
     "tips": {
@@ -418,425 +274,59 @@
       "playing_now": "अभी खेल रहा है"
     }
   },
-  "learning": {
-    "loading_title": "लोड हो रहा है...",
-    "loading_subtitle": "आपकी अगली एक्टिविटी तैयार हो रही है।",
-    "round": "राउंड {current} / {total}",
-    "tap_to_hear": "फिर सुनने के लिए 🔊 दबाएँ",
-    "tap_objects_to_count": "गिनने के लिए तस्वीरें दबाएँ",
-    "try_again": "फिर से कोशिश करें!",
-    "try_again_count": "फिर से कोशिश करें। ध्यान से गिनें।",
-    "great_job": "बहुत बढ़िया!",
-    "finish": "खत्म",
-    "next": "आगे",
-    "previous": "पीछे",
-    "reset": "रीसेट",
-    "back_to_menu": "सीखने वाले मेनू पर वापस",
-    "next_module": "अगला: {title}",
-    "next_learning": "अगली सीख",
-    "collect": "इकट्ठा करें!",
-    "mastered": "माहिर",
-    "start_adventure": "एडवेंचर शुरू करें",
-    "start_practice": "प्रैक्टिस शुरू करें",
-    "wins": "{count} जीत",
-    "win_one": "1 जीत",
-    "unlock_at_stars": "{stars} स्टार पर अनलॉक",
-    "open_rewards": "रिवॉर्ड्स खोलें",
-    "claimed_rewards": "{count} रिवॉर्ड्स इकट्ठे",
-    "all_rounds_complete": "सभी {total} राउंड पूरे",
-    "activity_complete": "एक्टिविटी पूरी!",
-    "counting_complete": "काउंटिंग पूरी!",
-    "finish_every_challenge": "आप हर चैलेंज पूरा कर गए। अगले एडवेंचर पर चलें!",
-    "stars_earned": "+{stars} स्टार मिले",
-    "speaker": "फिर सुनें",
-    "listen": "सुनो!",
-    "wow": "वाह!",
-    "yay": "ये!",
-    "tap": "दबाएँ",
-    "drag_here": "यहाँ खींचें",
-    "drop_zone": "यहाँ छोड़ें",
-    "how_many": "कितने {label}?",
-    "count_prompt": "हर तस्वीर गिनें और सही नंबर दबाएँ।",
-    "count_the": "{label} गिनें। कितने दिखते हैं?",
-    "great_count": "बहुत बढ़िया! {count} {label}.",
-    "match_prompt": "नंबर को सही तस्वीर ग्रुप से मिलाएँ।",
-    "find_prompt": "सुनें और सही नंबर दबाएँ।",
-    "quiz_mode_tap": "नंबर दबाएँ",
-    "quiz_mode_drag": "मिलाने के लिए खींचें",
-    "quiz_mode_write": "नंबर लिखें",
-    "sequencing_prompt": "गायब नंबर सही जगह पर रखें।",
-    "compare_more_prompt": "जिस ग्रुप में ज़्यादा {label} हैं, उसे दबाएँ।",
-    "compare_less_prompt": "जिस ग्रुप में कम {label} हैं, उसे दबाएँ।",
-    "patterns_prompt": "पैटर्न पूरा करें।",
-    "addition_speak_prompt": "{a} और {b} मिलाकर कितना होता है?",
-    "addition_speak_success": "{a} और {b} मिलाकर {total} होते हैं।",
-    "subtraction_speak_prompt": "{total} में से {remove} हटाओ। कितने बचेंगे?",
-    "subtraction_speak_success": "{total} में से {remove} हटाने पर {remaining} बचते हैं।",
-    "multiplication_speak_prompt": "{groups} समूह हैं और हर समूह में {perGroup} चीज़ें हैं। कुल कितनी हुईं?",
-    "multiplication_speak_success": "{groups} समूहों में {perGroup} चीज़ें हैं। कुल {product} हुईं।",
-    "division_speak_prompt": "{total} चीज़ों को {groups} बराबर समूहों में बाँटो। हर समूह में कितनी आएँगी?",
-    "division_speak_success": "{total} चीज़ों को {groups} समूहों में बाँटने पर हर समूह में {quotient} आती हैं।",
-    "addition_complete": "जोड़ एडवेंचर पूरा!",
-    "subtraction_complete": "घटाव एडवेंचर पूरा!",
-    "multiplication_complete": "गुणा एडवेंचर पूरा!",
-    "division_complete": "भाग एडवेंचर पूरा!",
-    "sequencing_complete": "सीक्वेंसिंग पूरी!",
-    "patterns_complete": "पैटर्न पूरे!",
-    "new_adventure_unlocked": "नया एडवेंचर अनलॉक",
-    "unlocked_message": "आपने नया सीखने का एडवेंचर अनलॉक करने के लिए काफी स्टार्स कमाए।",
-    "later": "बाद में",
-    "open_now": "अभी खोलें",
-    "module_locked": "{title} लॉक है",
-    "stars_needed": "इस एडवेंचर को अनलॉक करने के लिए {count} और स्टार्स चाहिए।",
-    "keep_learning": "सीखना जारी रखें",
-    "choose_learner": "बच्चा चुनें",
-    "choose_learner_subtitle": "अभी कौन खेल रहा है, चुनें।",
-    "welcome_back": "वापसी पर स्वागत, {name}!",
-    "welcome_back_message": "चलो आज और स्टार्स कमाएँ और नए एडवेंचर्स अनलॉक करें।",
-    "playing_as": "{name} के रूप में खेल रहे हैं",
-    "choose_activity": "एक मज़ेदार एक्टिविटी चुनें और मैथ हीरो बनें!",
-    "today_mission": "आज का मिशन",
-    "stars_collected": "{count} स्टार्स इकट्ठे!",
-    "all_unlocked": "{count} एडवेंचर्स पूरे • सब अनलॉक",
-    "unlock_next": "{count} एडवेंचर्स पूरे • {title} {stars} स्टार पर अनलॉक",
-    "daily_goal_progress": "दैनिक लक्ष्य प्रोग्रेस",
-    "daily_goal_done": "दैनिक लक्ष्य पूरा! शानदार काम!",
-    "daily_goal_remaining": "दैनिक लक्ष्य पूरा करने के लिए {count} और एडवेंचर",
-    "daily_goal_remaining_other": "दैनिक लक्ष्य पूरा करने के लिए {count} और एडवेंचर्स",
-    "learning_adventures": "सीखने के एडवेंचर्स",
-    "tap_activity_hint": "कोई भी एक्टिविटी दबाएँ और जादुई सीख शुरू करें!",
-    "more_adventures": "और मैथ एडवेंचर्स",
-    "more_adventures_subtitle": "होम मैप से पैटर्न, सीक्वेंसिंग और ऑपरेशन क्वेस्ट्स।",
-    "streak_start": "अभी शुरू करें",
-    "streak_days": "{count} दिन",
-    "today_adventures": "{count}/3 एडवेंचर्स",
-    "rewards_banner_stars": "{count} स्टार्स मिले!",
-    "rewards_banner_claimed": "अब तक {count} रिवॉर्ड्स इकट्ठे",
-    "try_again_hear": "फिर से कोशिश करें। दोबारा सुनने के लिए स्पीकर दबाएँ।",
-    "amazing_number": "कमाल! यह {word} है।",
-    "trace_prompt": "अपनी उंगली से नंबर ट्रेस करें।",
-    "stroke_complete": "बहुत अच्छी ट्रेसिंग!",
-    "learn_swipe_hint": "नंबर देखने के लिए स्वाइप या टैप करें।",
-    "quiz_write_prompt": "जवाब देने के लिए नंबर दबाएँ।",
-    "sequencing_drag_hint": "गायब नंबर को जगह पर खींचें।",
-    "patterns_drag_hint": "पैटर्न पूरा करने के लिए आकृति खींचें।",
-    "addition_drag_hint": "हर चीज़ को खींचकर या टैप करके कटोरे में डालें।",
-    "subtraction_drag_hint": "जितनी चीज़ें हटानी हैं, उतनी बाहर खींचें।",
-    "multiplication_drag_hint": "हर समूह में बराबर चीज़ें रखें।",
-    "division_drag_hint": "चीज़ों को बराबर-बराबर कटोरियों में बाँटें।",
-    "need_help_move_all": "मदद चाहिए? सब रखने के लिए टैप करें",
-    "group_a": "ग्रुप A",
-    "group_b": "ग्रुप B",
-    "math_group_label": "समूह {index}",
-    "math_each_label": "हर समूह में {count}",
-    "division_left_to_share": "अभी {count} बाँटना बाकी है",
-    "division_summary": "कुल {total} • {groups} कटोरियाँ • हर एक में {each}",
-    "left_group": "बायाँ ग्रुप",
-    "right_group": "दायाँ ग्रुप",
-    "drop_here": "यहाँ छोड़ें",
-    "take_away_count": "{count} हटाएँ",
-    "left_here": "यहाँ {count} बचे",
-    "quiz_drag_card_hint": "नंबर कार्ड पकड़ें और चमकते बॉक्स में खींचें।",
-    "write_the_answer": "जवाब लिखें",
-    "check_answer": "जवाब जाँचें",
-    "write_answer": "जवाब लिखें",
-    "count_forward": "आगे गिनें",
-    "count_backward": "पीछे गिनें",
-    "fill_missing_number": "गायब नंबर भरें।",
-    "fill_missing_in_order": "क्रम में गायब नंबर भरें।",
-    "count_backward_fill_gap": "पीछे गिनें और जगह भरें।",
-    "count_by_twos_fill_gap": "2-2 करके गिनें और जगह भरें।",
-    "count_by_threes_fill_gap": "3-3 करके गिनें और जगह भरें।",
-    "count_by_fives_fill_gap": "5-5 करके गिनें और जगह भरें।",
-    "find_even_number": "गायब सम संख्या ढूँढें।",
-    "find_odd_number": "गायब विषम संख्या ढूँढें।",
-    "sequence_blank": "खाली",
-    "sequencing_forward": "आगे का क्रम",
-    "sequencing_backward": "पीछे का क्रम",
-    "sequencing_skip_two": "2-2 की गिनती",
-    "sequencing_skip_three": "3-3 की गिनती",
-    "sequencing_skip_five": "5-5 की गिनती",
-    "sequencing_even": "सम संख्याएँ",
-    "sequencing_odd": "विषम संख्याएँ",
-    "patterns_ab": "AB पैटर्न",
-    "patterns_abb": "ABB पैटर्न",
-    "trace_start_green_dot": "हरे बिंदु से शुरू करें।",
-    "trace_follow_path": "बहुत अच्छा! बिंदीदार रास्ते पर चलते रहें।",
-    "trace_almost_there": "लगभग हो गया, स्ट्रोक पूरा करें!",
-    "trace_try_again_stroke": "अच्छी कोशिश। चलो वही स्ट्रोक फिर से शुरू करें।",
-    "trace_start_from_dot": "{word} ट्रेस करने के लिए हरे बिंदु से शुरू करें।",
-    "trace_ghost_hint": "घोस्ट हिंट इस स्ट्रोक का रास्ता दिखा रहा है। चमकती लाइन पर ट्रेस करें।",
-    "trace_number_complete": "वाह! {display} पूरा हो गया।",
-    "trace_stroke_line": "स्ट्रोक {stroke}: {prompt} {hear_again}",
-    "trace_ghost_helper_on": "घोस्ट हेल्पर लाइन अब चालू है।"
-  },
   "modules": {
     "learn_numbers": {
-      "title": "नंबर सीखें",
-      "subtitle": "0 से 30 तक बड़े नंबर स्वाइप करके देखें"
+      "title": "जुगनू गिनो",
+      "subtitle": "1 से 20 तक नंबर"
     },
     "trace_numbers": {
-      "title": "नंबर ट्रेस करें",
-      "subtitle": "नंबर सुंदर तरीके से ट्रेस करें और लिखें"
+      "title": "गज्जू के साथ लिखो",
+      "subtitle": "नंबर लिखना"
     },
     "count_objects": {
-      "title": "चीज़ें गिनें",
-      "subtitle": "फल, स्टार और खिलौने गिनें"
+      "title": "टूकेन की टोकरी",
+      "subtitle": "चीज़ें गिनना"
     },
     "find_correct_number": {
-      "title": "सही नंबर ढूँढें",
-      "subtitle": "सही जादुई नंबर चुनें"
+      "title": "लिली पैड कूद",
+      "subtitle": "नंबर ढूँढो"
     },
     "match_numbers": {
-      "title": "नंबर मैच करें",
-      "subtitle": "नंबर को सही चीज़ों से मिलाएँ"
+      "title": "बुनकर घोंसले",
+      "subtitle": "नंबर मिलाओ"
     },
     "mini_quiz": {
-      "title": "मिनी क्विज़",
-      "subtitle": "मज़ेदार सवालों से दिमाग टेस्ट करें"
-    },
-    "rewards": {
-      "title": "रिवॉर्ड्स",
-      "subtitle": "स्टार्स इकट्ठे करें और ट्रॉफी अनलॉक करें"
-    },
-    "math_operations": {
-      "title": "गणित क्रियाएँ",
-      "subtitle": "जोड़, घटाव, गुणा और भाग का अभ्यास"
+      "title": "नाइट सफारी",
+      "subtitle": "गिनो और जवाब दो"
     },
     "addition": {
-      "title": "जोड़",
-      "subtitle": "दो समूह मिलाओ"
+      "title": "लकड़ी का पुल",
+      "subtitle": "जोड़"
     },
     "subtraction": {
-      "title": "घटाव",
-      "subtitle": "चीज़ें हटाओ"
+      "title": "स्लॉथ का पेड़",
+      "subtitle": "घटाना"
     },
     "multiplication": {
-      "title": "गुणा",
-      "subtitle": "बराबर-बराबर समूह बनाओ"
+      "title": "बीज की पंक्तियाँ",
+      "subtitle": "गुणा"
     },
     "division": {
-      "title": "भाग",
-      "subtitle": "चीज़ों को बराबर-बराबर बाँटो"
+      "title": "बराबर पिकनिक",
+      "subtitle": "भाग"
     },
     "sequencing": {
-      "title": "सीक्वेंसिंग",
-      "subtitle": "नंबर सही क्रम में रखें"
+      "title": "चींटी परेड",
+      "subtitle": "नंबर क्रम"
     },
     "patterns": {
-      "title": "पैटर्न",
-      "subtitle": "जादुई पैटर्न पहचानें और पूरे करें"
+      "title": "ड्रम सर्कल",
+      "subtitle": "पैटर्न"
     },
-    "kingdom_map": {
-      "title": "सफ़र मैप",
-      "subtitle": "अपना रास्ता, एक्टिविटीज़ और बैज देखें"
-    },
-    "start_learning": {
-      "title": "सीखना शुरू करें",
-      "subtitle": "नंबर मैजिक और मज़ेदार काउंटिंग"
+    "count_in_order": {
+      "title": "क्रम में गिनो",
+      "subtitle": "0 से 30 तक गिनती"
     }
-  },
-  "objects": {
-    "apple": {
-      "singular": "सेब",
-      "plural": "सेब"
-    },
-    "candy": {
-      "singular": "कैंडी",
-      "plural": "कैंडी"
-    },
-    "car": {
-      "singular": "कार",
-      "plural": "कार"
-    },
-    "balloon": {
-      "singular": "गुब्बारा",
-      "plural": "गुब्बारे"
-    },
-    "star": {
-      "singular": "स्टार",
-      "plural": "स्टार"
-    }
-  },
-  "math_operations": {
-    "title": "गणित क्रियाएँ",
-    "hero_title": "क्रियाओं का एडवेंचर",
-    "hero_subtitle": "चारों क्रियाओं की दुनिया में अभ्यास करो और अपना स्टार बैंक बढ़ाते रहो।",
-    "math_stars": "गणित सितारे",
-    "played": "खेले गए",
-    "all_progress": "चारों क्रियाओं में प्रगति हुई है। कमाल का काम!",
-    "next_milestone": "अगला लक्ष्य: {total} में से {current} गणित क्रियाएँ पूरी करें।",
-    "intro": "एक ही जगह जोड़, घटाव, गुणा और भाग का अभ्यास करें।"
-  },
-  "start_learning": {
-    "title": "सीखना शुरू करें",
-    "title_with_name": "{name} का क्वेस्ट",
-    "quest_emoji": "🎮"
-  },
-  "kingdom": {
-    "title": "मेरा सफ़र मैप",
-    "subtitle": "हर एक्टिविटी आपको एक कदम आगे ले जाती है!",
-    "reset_map": "मैप रीसेट",
-    "find_me": "मुझे ढूँढें",
-    "loading": "आपका सफ़र मैप लोड हो रहा है...",
-    "new_place_unlocked": "आपके सफ़र में नई जगह अनलॉक",
-    "new_place_message": "आपकी सीख ने मैप पर एक नई जादुई जगह खोली।",
-    "explore_map": "मैप एक्सप्लोर करें",
-    "zone_locked_clouds": "यह जगह अभी बादलों के पीछे छिपी है।",
-    "next_best_quest": "अगली बेस्ट क्वेस्ट",
-    "today_completed": "आज पूरा: {count} क्वेस्ट",
-    "today_completed_other": "आज पूरा: {count} क्वेस्ट्स",
-    "unlock_grow_zones": "पहले ज़ोन बढ़ाएँ तो यह जगह अनलॉक होगी।",
-    "unlock_grow_zones_short": "पहले ज़ोन बढ़ाएँ तो अनलॉक होगा।",
-    "zones": {
-      "garden": {
-        "title": "नंबर गार्डन",
-        "subtitle": "नंबर लेसन पूरे होने पर फूल खिलते हैं।",
-        "hint": "नंबर पहचान प्रैक्टिस करें और फूल उगाएँ।",
-        "cta": "नंबर क्वेस्ट खेलें"
-      },
-      "path": {
-        "title": "पैटर्न पथ",
-        "subtitle": "पैटर्न क्वेस्ट्स रास्ते पर टाइल्स जोड़ते हैं।",
-        "hint": "पैटर्न एडवेंचर्स पूरे करें और रास्ता सजाएँ।",
-        "cta": "पैटर्न खेलें"
-      },
-      "castle": {
-        "title": "शेप कैसल",
-        "subtitle": "ध्यान से ट्रेस करें और कैसल ऊँचा होता है।",
-        "hint": "नंबर ट्रेस करने से मजबूत दीवारें बनती हैं।",
-        "cta": "ट्रेसिंग क्वेस्ट खेलें"
-      },
-      "meadow": {
-        "title": "काउंटिंग मैदान",
-        "subtitle": "काउंटिंग के बाद यहाँ जानवर इकट्ठे होते हैं।",
-        "hint": "चीज़ें गिनें और मैदान के दोस्त बुलाएँ।",
-        "cta": "काउंटिंग क्वेस्ट खेलें"
-      },
-      "bridge": {
-        "title": "मैथ ब्रिज",
-        "subtitle": "जोड़ और घटाव से पुल के पत्थर बढ़ते हैं।",
-        "hint": "यहाँ जोड़ और घटाव खेलें।",
-        "cta": "मैथ ऑप्स खेलें"
-      },
-      "stairs": {
-        "title": "सीक्वेंस सीढ़ियाँ",
-        "subtitle": "सीक्वेंसिंग एडवेंचर्स चमकदार सीढ़ियाँ बढ़ाते हैं।",
-        "hint": "नंबर सही क्रम में रखें और ऊपर चढ़ें।",
-        "cta": "सीक्वेंसिंग खोलें"
-      }
-    },
-    "rewards_progress": "{progress}/{goal} सफ़र पुरस्कार",
-    "stat_stars": "स्टार्स",
-    "stat_activities": "एक्टिविटीज़",
-    "stat_badges": "बैज",
-    "stat_streak": "दिन लगातार",
-    "continue_journey": "सफ़र जारी रखें",
-    "you_are_here": "आप यहाँ हैं",
-    "path_title": "मेरा रास्ता",
-    "places_done": "{done}/{total} जगहें पूरी",
-    "start": "शुरू",
-    "finish": "शाही मंज़िल",
-    "finish_locked": "ताज तक पहुँचने के लिए हर जगह पूरी करें!",
-    "journey_complete": "आपने पूरा सफ़र पूरा कर लिया! 🎉",
-    "status_done": "पूरा!",
-    "status_current": "अगला",
-    "status_open": "खुला",
-    "status_locked": "लॉक",
-    "badges_title": "मेरे बैज",
-    "see_all": "सब देखें",
-    "next_badge": "{name} अनलॉक करने के लिए {count} और स्टार्स",
-    "all_badges": "आपने हर बैज अनलॉक कर लिया!",
-    "activities_title": "मेरी एक्टिविटीज़",
-    "played_count": "{count} बार खेला",
-    "not_played": "अभी नहीं खेला",
-    "stars_earned": "+{count} स्टार्स",
-    "play": "खेलें",
-    "close": "बंद करें"
-  },
-  "rewards": {
-    "title": "स्टिकर एल्बम",
-    "loading": "आपके रिवॉर्ड्स लोड हो रहे हैं...",
-    "categories": {
-      "stickers": "स्टिकर्स",
-      "badges": "बैज",
-      "trophies": "ट्रॉफी"
-    },
-    "stars_header": "{count} स्टार्स",
-    "next_reward": "अगले रिवॉर्ड के लिए {count} स्टार्स",
-    "all_claimed": "सभी रिवॉर्ड्स इकट्ठे!",
-    "locked": "लॉक",
-    "unlocked": "अनलॉक",
-    "claim": "इकट्ठा करें!",
-    "claimed": "इकट्ठा हो गया",
-    "need_stars": "{count} स्टार्स चाहिए",
-    "items": {
-      "sticker-sun": {
-        "title": "सनी स्टार",
-        "subtitle": "खुशहाल सुबह का स्टिकर",
-        "description": "खुशनुमा सीखने के दिनों के लिए चमकदार सुनहरा स्टिकर।"
-      },
-      "sticker-rainbow": {
-        "title": "रेनबो पॉप",
-        "subtitle": "रंगों का स्टिकर",
-        "description": "कुछ जीत के बाद कलेक्शन सजाने के लिए।"
-      },
-      "sticker-balloon": {
-        "title": "बलून बडी",
-        "subtitle": "उड़ता हुआ मज़ा स्टिकर",
-        "description": "नियमित प्रैक्टिस के लिए पार्टी बलून स्टिकर।"
-      },
-      "sticker-crown": {
-        "title": "मिनी क्राउन",
-        "subtitle": "रॉयल स्टिकर रिवॉर्ड",
-        "description": "जो बच्चे रोज़ आते हैं उनके लिए छोटा ताज।"
-      },
-      "badge-counter": {
-        "title": "काउंटिंग चैंप",
-        "subtitle": "नंबर आत्मविश्वास बैज",
-        "description": "इस मिंट बैज के साथ मज़बूत काउंटिंग प्रोग्रेस का जश्न मनाओ।"
-      },
-      "badge-tracer": {
-        "title": "ट्रेसिंग प्रो",
-        "subtitle": "ध्यान से लिखने का बैज",
-        "description": "धैर्य से ट्रेस करने वालों के लिए।"
-      },
-      "badge-matcher": {
-        "title": "मैचिंग मास्टर",
-        "subtitle": "तेज़ सोच का बैज",
-        "description": "मजबूत विज़ुअल मैचिंग के लिए स्मार्ट बैज।"
-      },
-      "badge-quiz": {
-        "title": "क्विज़ विज़ार्ड",
-        "subtitle": "मिक्स चैलेंज बैज",
-        "description": "टैप, ड्रैग और लिखने वाले टास्क्स के लिए।"
-      },
-      "trophy-bronze": {
-        "title": "ब्रॉन्ज़ कैसल कप",
-        "subtitle": "सफ़र की पहली ट्रॉफी",
-        "description": "शुरुआती माइलस्टोन के लिए छोटी लेकिन गर्व की ट्रॉफी।"
-      },
-      "trophy-silver": {
-        "title": "सिल्वर मून कप",
-        "subtitle": "मध्य माइलस्टोन ट्रॉफी",
-        "description": "नियमित सीखने के सत्रों के लिए सिल्वर रिवॉर्ड।"
-      },
-      "trophy-gold": {
-        "title": "गोल्डन मैथ कप",
-        "subtitle": "बड़ा जश्न ट्रॉफी",
-        "description": "मज़बूत मैथ स्टार बनने के लिए गोल्डन कप।"
-      },
-      "trophy-royal": {
-        "title": "रॉयल हीरो क्राउन",
-        "subtitle": "बड़ा कलेक्शन रिवॉर्ड",
-        "description": "जो कई एडवेंचर्स पूरे करते हैं उनके लिए भव्य रिवॉर्ड।"
-      }
-    }
-  },
-  "placeholder": {
-    "coming_soon": "जल्द ही eMath ऐप में",
-    "try_start_learning": "सीखना शुरू करें ट्राई करें",
-    "back_to_home": "होम पर वापस"
   },
   "numbers": {
     "0": "शून्य",
@@ -870,33 +360,6 @@
     "28": "अट्ठाईस",
     "29": "उनतीस",
     "30": "तीस"
-  },
-  "trace_strokes": {
-    "round_loop": "एक गोल लूप बनाएँ।",
-    "slide_down": "ऊपर से शुरू करें और नीचे खिसकाएँ।",
-    "curve_top_swoop": "ऊपर से मोड़ बनाएँ, फिर नीचे आएँ और दाईं ओर खिसकाएँ।",
-    "two_belly_curves": "दो नरम गोल मोड़ बनाएँ।",
-    "roof_line": "बीच में छत की लाइन बनाएँ।",
-    "standing_line": "अब लंबी सीधी लाइन ट्रेस करें।",
-    "across_tummy": "आगे, नीचे और पेट के आसपास जाएँ।",
-    "loop_tuck": "लूप बनाएँ और बीच में लाएँ।",
-    "slide_slant": "ऊपर खिसकाएँ, फिर तिरछा नीचे।",
-    "top_loop": "ऊपरी लूप ट्रेस करें।",
-    "bottom_loop": "नीचे का लूप ट्रेस करें।",
-    "round_head": "गोल सिर बनाएँ।",
-    "tall_tail": "लंबी पूँछ से खत्म करें।",
-    "trace_one_first": "पहले एक ट्रेस करें।",
-    "zero_loop": "अब शून्य का लूप बनाएँ।"
-  },
-  "pattern_prompts": {
-    "ab_next": "आगे क्या आएगा, ढूँढें।",
-    "ab_turns": "टुकड़े बारी-बारी आते हैं। अगला कौन है?",
-    "ab_repeating": "दोहराने वाला पैटर्न ढूँढें।",
-    "ab_repeating_piece": "अगला दोहराने वाला टुकड़ा ढूँढें।",
-    "abb_two_same": "एक टुकड़ा, फिर दो एक जैसे। आगे क्या?",
-    "abb_group_three": "तीन के ग्रुप को देखें और पूरा करें।",
-    "abb_repeat_three": "तीन-टुकड़े का पैटर्न दोहराएँ।",
-    "abb_complete_group": "आखिरी ग्रुप पूरा करें।"
   },
   "play_break": {
     "time_up_title": "आराम का समय! 🌙",
@@ -941,5 +404,208 @@
     "message": "आगे बढ़ने से पहले किसी बड़े को यह जवाब देना होगा:",
     "cancel": "रद्द करें",
     "wrong": "यह सही नहीं है। कृपया किसी बड़े से पूछें।"
+  },
+  "join_rangers": {
+    "page1_title": "नमस्ते, जूनियर रेंजर!",
+    "page1_body": "मैं गज्जू हाथी हूँ। जंगल में मुझे तुम्हारी मदद चाहिए।",
+    "page2_title": "जंगल के दोस्तों की मदद करो",
+    "page2_body": "जानवरों की मदद के लिए गिनो, मिलाओ और छोटे गणित के काम करो।",
+    "page3_title": "अपना जंगल उगाओ",
+    "page3_body": "काम पूरे करो, बीज कमाओ और उन्हें अपने जंगल में लगाओ।",
+    "next": "आगे",
+    "start": "चलो चलें!"
+  },
+  "camp": {
+    "greeting": "नमस्ते, रेंजर!",
+    "greeting_name": "नमस्ते, {name}!",
+    "today_job": "आज {animal} को मदद चाहिए: {job}",
+    "daily_rescue": "आज का बचाव",
+    "help_now": "अभी मदद करो",
+    "done_today": "आज का हो गया",
+    "streak": "लगातार दिन",
+    "seeds_left": "बीज",
+    "trails": "रास्ते",
+    "build_camp": "कैंप बनाओ",
+    "my_jungle": "मेरा जंगल",
+    "journal": "फील्ड जर्नल",
+    "settings": "सेटिंग्स",
+    "parent_zone": "पैरेंट ज़ोन"
+  },
+  "trails": {
+    "title": "रास्ते",
+    "counting_creek": "गिनती की धारा",
+    "number_path": "नंबर रास्ता",
+    "thinking_hill": "सोच की पहाड़ी",
+    "learning": "सीखने का रास्ता"
+  },
+  "build_camp": {
+    "title": "कैंप बनाओ",
+    "subtitle": "गणित से कैंप बनाने में मदद करो!"
+  },
+  "my_jungle": {
+    "title": "मेरा जंगल",
+    "hint": "एक चीज़ चुनो, फिर खाली जगह पर लगाओ। हटाने के लिए पौधे पर टैप करो।"
+  },
+  "journal": {
+    "title": "फील्ड जर्नल",
+    "times_helped": "कितनी बार मदद की: {count}",
+    "next": "आगे",
+    "default_fact": "जब तुम मदद करते हो तो यह जंगल का दोस्त खुश होता है!",
+    "facts": {
+      "firefly": "जुगनू अपनी रोशनी खुद बनाते हैं।",
+      "toucan": "टूकेन अपनी बड़ी चोंच से फल चुनते हैं।",
+      "bird": "बुनकर चिड़िया घास से घोंसला बनाती है।",
+      "gaju": "हाथी जगहों को बहुत समय तक याद रख सकते हैं।",
+      "frog": "मेंढक पानी में टैडपोल बनकर बड़े होते हैं।",
+      "ant": "चींटियाँ अपने से बहुत भारी चीज़ उठा सकती हैं।",
+      "gorilla": "गोरिल्ला अपनी छाती पर ढोल बजाना पसंद करते हैं।",
+      "owl": "उल्लू अंधेरे में अच्छी तरह देख सकते हैं।",
+      "tiger": "हर बाघ की धारियाँ अलग होती हैं।",
+      "sloth": "स्लॉथ पेड़ों पर बहुत धीरे चलते हैं।",
+      "butterfly": "तितलियाँ अपने पैरों से स्वाद लेती हैं।",
+      "monkey": "बंदर दोस्तों के साथ खाना बाँटना पसंद करते हैं।"
+    }
+  },
+  "jobs": {
+    "back": "वापस",
+    "progress": "{total} में से {done}",
+    "hear_again": "फिर सुनो",
+    "done_title": "शाबाश!",
+    "seeds_earned": "तुमने {count} बीज कमाए!",
+    "next_job": "अगला काम",
+    "again": "फिर खेलो",
+    "plant_seeds": "बीज लगाओ",
+    "animals": {
+      "firefly": "जुगनू",
+      "toucan": "टूकेन",
+      "bird": "बुनकर चिड़िया",
+      "gaju": "गज्जू",
+      "frog": "मेंढक",
+      "ant": "चींटी",
+      "gorilla": "गोरिल्ला",
+      "owl": "उल्लू",
+      "tiger": "बाघ",
+      "sloth": "स्लॉथ",
+      "butterfly": "तितली",
+      "monkey": "बंदर"
+    },
+    "fruits": {
+      "banana": "केला",
+      "mango": "आम",
+      "berry": "बेरी",
+      "papaya": "पपीता"
+    },
+    "learn_numbers": {
+      "mission": "{count} जुगनू पकड़ो। {word}।",
+      "close": "लालटेन बंद करो",
+      "catch_one": "एक जुगनू पकड़ो",
+      "let_go": "एक छोड़ दो",
+      "too_few": "अभी कम हैं। और पकड़ो!",
+      "too_many": "ज़्यादा हो गए। एक छोड़ दो।",
+      "praise": "तुमने {word} पकड़े!",
+      "thanks": "जुगनू लालटेन में सुरक्षित हैं!"
+    },
+    "trace_numbers": {
+      "mission": "गज्जू की मदद करो, नंबर {word} बनाओ।",
+      "gaju": "गज्जू",
+      "next_part": "अब अगला हिस्सा!",
+      "off_trail": "रास्ते पर रहो!",
+      "praise": "तुमने {word} बना दिया!",
+      "thanks": "गज्जू पहुँच गया!"
+    },
+    "count_objects": {
+      "mission": "टोकरी में {order} रखो।",
+      "serve": "दे दो",
+      "pick": "{fruit} उठाओ",
+      "put_back": "{fruit} वापस रखो",
+      "too_few": "{fruit} कम हैं।",
+      "too_many": "{fruit} ज़्यादा हैं।",
+      "not_ordered": "{fruit} नहीं चाहिए।",
+      "praise": "बिल्कुल सही टोकरी!",
+      "thanks": "टूकेन को फल बहुत पसंद आए!"
+    },
+    "find_correct_number": {
+      "mission": "मेंढक को {word} तक कुदाओ।",
+      "sunk": "वह {wrong} था। {word} ढूँढो।",
+      "praise": "हाँ, {word}!",
+      "thanks": "मेंढक नदी पार कर गया!"
+    },
+    "match_numbers": {
+      "mission": "हर चिड़िया को सही घोंसले में रखो।",
+      "pick_bird": "पहले एक चिड़िया चुनो।",
+      "wrong_nest": "इस घोंसले का नंबर अलग है।",
+      "praise": "सही मिलान!",
+      "thanks": "सारी चिड़ियाँ घर पहुँच गईं!"
+    },
+    "mini_quiz": {
+      "mission": "तुम कितने {animal} ढूँढ सकते हो?",
+      "send": "भेजो",
+      "spot": "अंधेरी जगह",
+      "too_few": "और हैं। फिर देखो!",
+      "too_many": "यह ज़्यादा है। फिर गिनो।",
+      "praise": "तुमने ढूँढ लिए!",
+      "thanks": "नाइट सफारी पूरी हुई!"
+    },
+    "addition": {
+      "mission": "{gap} का खाली हिस्सा भरो।",
+      "too_long": "बहुत लंबा! वह पानी में गिर गया।",
+      "praise": "पुल ठीक बैठ गया!",
+      "thanks": "बाघ सुरक्षित पार हो गया!",
+      "tiger": "बाघ"
+    },
+    "subtraction": {
+      "mission": "स्लॉथ {start} पर है और {steps} कदम नीचे जाती है। वह कहाँ रुकेगी?",
+      "try_again": "दूसरी डाली चुनो।",
+      "hint_steps": "नीचे कदम गिनो।",
+      "praise": "यही सही डाली है!",
+      "thanks": "स्लॉथ को अपनी डाली मिल गई!"
+    },
+    "multiplication": {
+      "mission": "{rows} पंक्तियों में {cols} लगाओ।",
+      "plant": "लगाओ",
+      "mark_first": "पहले पंक्तियाँ और कॉलम चुनो।",
+      "try_again_count": "यह {rows} पंक्तियाँ और {cols} कॉलम = {total} है। फिर कोशिश करो।",
+      "drag_hint": "पंक्तियाँ और कॉलम चुनने के लिए मिट्टी पर खींचो।",
+      "selected": "{rows} पंक्तियाँ × {cols} कॉलम = {total}",
+      "praise": "सुंदर पंक्तियाँ!",
+      "thanks": "फूल उग रहे हैं!"
+    },
+    "division": {
+      "mission": "{friends} बंदरों में {total} केले बाँटो।",
+      "check": "जाँचो",
+      "give": "एक केला दो",
+      "take_back": "एक वापस लो",
+      "bananas_left": "अभी {count} केले बाकी हैं।",
+      "not_equal": "अभी बराबर नहीं हैं। बराबर बाँटो!",
+      "praise": "सबको बराबर मिले!",
+      "thanks": "बंदर खुश हैं!"
+    },
+    "sequencing": {
+      "mission_up": "चींटियों को छोटे से बड़े क्रम में लगाओ।",
+      "mission_down": "चींटियों को बड़े से छोटे क्रम में लगाओ।",
+      "march": "मार्च!",
+      "small_to_big": "छोटे से बड़ा",
+      "big_to_small": "बड़े से छोटा",
+      "hint_up": "सबसे छोटे से शुरू करो।",
+      "hint_down": "सबसे बड़े से शुरू करो।",
+      "praise": "बिल्कुल सही क्रम!",
+      "thanks": "चींटियों की परेड तैयार है!"
+    },
+    "patterns": {
+      "mission": "ढोल का पैटर्न सुनो और उसे पूरा करो।",
+      "play": "चलाओ",
+      "undo": "वापस",
+      "try_again": "फिर सुनो और पैटर्न दोहराओ।",
+      "praise": "तुमने पैटर्न पूरा कर लिया!",
+      "thanks": "ड्रम सर्कल बहुत अच्छा लग रहा है!"
+    },
+    "count_in_order": {
+      "mission": "{from} से {to} तक नंबर क्रम में टैप करो।",
+      "praise": "बहुत बढ़िया गिनती!",
+      "thanks": "गज्जू ने तुम्हारे साथ नंबर सीखे!",
+      "next_is": "अब {number} टैप करो।",
+      "tap_next": "अगला नंबर: {number}",
+      "title_line": "क्रम में गिनो"
+    }
   }
 }

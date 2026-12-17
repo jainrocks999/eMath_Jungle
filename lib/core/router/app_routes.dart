@@ -15,6 +15,7 @@ class AppRoutes {
   static const journal = '/field-journal';
 
   // Ranger jobs
+  static const countInOrder = '/jobs/count-in-order';
   static const lantern = '/jobs/firefly-lantern';
   static const elephantTrail = '/jobs/elephant-trail';
   static const basket = '/jobs/toucan-basket';

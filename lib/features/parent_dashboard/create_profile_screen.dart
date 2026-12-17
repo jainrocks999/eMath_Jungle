@@ -7,7 +7,7 @@ import '../../core/constants/app_typography.dart';
 import '../../core/router/app_router.dart';
 import '../../core/services/child_profile_service.dart';
 import '../../shared/widgets/adaptive_hub_scaffold.dart';
-import '../../shared/widgets/celebration_bear.dart';
+import '../../shared/jungle/jungle_art.dart';
 import '../../shared/widgets/top_snackbar.dart';
 import 'widgets/child_profile_sheet.dart';
 
@@ -64,13 +64,13 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
               constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 children: [
-                  const CelebrationBear(size: 104),
+                  const Gaju(size: 104),
                   const SizedBox(height: 8),
                   Text(
                     context.tr('create_profile.title'),
                     textAlign: TextAlign.center,
                     style: AppTypography.h2.copyWith(
-                      color: const Color(0xFF1A1060),
+                      color: AppColors.textPrimary,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -79,7 +79,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                     context.tr('create_profile.subtitle'),
                     textAlign: TextAlign.center,
                     style: AppTypography.body.copyWith(
-                      color: const Color(0xFF1A1060),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 16),

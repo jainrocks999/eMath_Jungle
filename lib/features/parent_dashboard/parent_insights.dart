@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 
 import '../../core/services/performance_service.dart';
 import '../../core/services/reward_progress_service.dart';
-import '../kingdom/journey_activity_data.dart';
+import '../jobs/job_catalog.dart';
 
 enum MasteryLevel { notStarted, exploring, practicing, confident }
 
 /// Rounds needed before a module is judged; fewer is too little to say.
 const int _minRoundsToJudge = 3;
 
-JourneyActivity? activityFor(String moduleId) {
-  for (final activity in journeyActivities) {
+JungleJob? activityFor(String moduleId) {
+  for (final activity in jungleJobs) {
     if (activity.moduleId == moduleId) return activity;
   }
   return null;
@@ -192,7 +192,7 @@ List<ParentTip> buildParentTips(
   }
 
   // 5. Activities never tried (skip view-only Learn Numbers).
-  final untried = journeyActivities
+  final untried = jungleJobs
       .where(
         (activity) =>
             activity.moduleId != RewardModuleIds.learnNumbers &&

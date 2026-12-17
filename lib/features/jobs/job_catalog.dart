@@ -14,10 +14,11 @@ import 'night_safari/night_safari_screen.dart';
 import 'seed_rows/seed_rows_screen.dart';
 import 'sloth_tree/sloth_tree_screen.dart';
 import 'toucan_basket/toucan_basket_screen.dart';
+import 'count_in_order/count_in_order_screen.dart';
 import 'weaver_nests/weaver_nests_screen.dart';
 
 /// Where a job is found on the map.
-enum JobTrail { countingCreek, numberPath, thinkingHill, buildCamp }
+enum JobTrail { learning, countingCreek, numberPath, thinkingHill, buildCamp }
 
 /// One hands-on maths job and the animal who needs help with it.
 class JungleJob {
@@ -46,6 +47,15 @@ class JungleJob {
 }
 
 const List<JungleJob> jungleJobs = [
+  JungleJob(
+    moduleId: RewardModuleIds.countInOrder,
+    route: AppRoutes.countInOrder,
+    animal: 'gaju',
+    emoji: '🔢',
+    color: AppColors.info,
+    trail: JobTrail.learning,
+    screen: CountInOrderScreen.new,
+  ),
   JungleJob(
     moduleId: RewardModuleIds.learnNumbers,
     route: AppRoutes.lantern,

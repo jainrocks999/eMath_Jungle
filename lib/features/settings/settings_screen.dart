@@ -15,6 +15,7 @@ import '../../core/utils/tts_voice_helper.dart';
 import '../../shared/widgets/game_back_button.dart';
 import '../../shared/widgets/kid_loading_view.dart';
 import '../../shared/widgets/bottom_banner_layout.dart';
+import '../../shared/jungle/jungle_sound.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -87,7 +88,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _updateMusicEnabled(bool enabled) async {
     await AudioSettingsService.instance.setMusicEnabled(enabled);
-    AudioService().setMusicEnabled(enabled);
     if (!enabled) {
       await AppAudioService.instance.stopBackgroundMusic();
     }
@@ -116,7 +116,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _updateSpeechRateMode(String mode) async {
     await AudioSettingsService.instance.setSpeechRateMode(mode);
-    AudioService().setSpeechRate(mode);
     if (!mounted) return;
     setState(() {
       _audioSettings = AudioSettingsSnapshot(
@@ -175,7 +174,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _playSuccessPreview() async {
-    await AudioService().playSfx('sfx/correct.mp3');
+    JungleSound.right.play();
   }
 
   Future<void> _resetDefaults() async {
@@ -185,9 +184,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await AudioSettingsService.instance.setMusicEnabled(true);
     await AudioSettingsService.instance.setSfxEnabled(true);
     await AudioSettingsService.instance.setSpeechRateMode('normal');
-    AudioService().setMusicEnabled(true);
     AudioService().setSfxEnabled(true);
-    AudioService().setSpeechRate('normal');
 
     if (!mounted) return;
     setState(() {
@@ -217,7 +214,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: context.tr('settings.title'),
                     subtitle: context.tr('settings.loading_subtitle'),
                     color: AppColors.parentAccent,
-                    compact: true,
                   )
                 : SingleChildScrollView(
                     padding:
@@ -235,7 +231,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               child: Text(
                                 context.tr('settings.title'),
                                 style: AppTypography.h2.copyWith(
-                                  color: const Color(0xFF1E1060),
+                                  color: AppColors.textPrimary,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
@@ -316,8 +312,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 14),
           Text(
             context.tr('settings.hero_title'),
-            style: AppTypography.cardTitle.copyWith(
-              color: const Color(0xFF1E1060),
+            style: AppTypography.h3.copyWith(
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -352,7 +348,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onSelected: (_) => _changeLocale(option.locale),
             selectedColor: AppColors.secondary.withValues(alpha: 0.18),
             labelStyle: AppTypography.bodySmall.copyWith(
-              color: const Color(0xFF1E1060),
+              color: AppColors.textPrimary,
               fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
             ),
             shape: RoundedRectangleBorder(
@@ -386,7 +382,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onSelected: (_) => _switchProfile(index),
             selectedColor: AppColors.parentAccent.withValues(alpha: 0.18),
             labelStyle: AppTypography.bodySmall.copyWith(
-              color: const Color(0xFF1E1060),
+              color: AppColors.textPrimary,
               fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
             ),
             shape: RoundedRectangleBorder(
@@ -425,7 +421,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Text(
               context.tr('common.speech_rate'),
               style: AppTypography.bodyStrong.copyWith(
-                color: const Color(0xFF1E1060),
+                color: AppColors.textPrimary,
               ),
             ),
           ),
@@ -484,7 +480,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: const Icon(Icons.music_note_rounded),
               label: Text(context.tr('settings.success_sound_preview')),
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF1E1060),
+                foregroundColor: AppColors.textPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
             ),
@@ -518,7 +514,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       children: [
         Text(
           title,
-          style: AppTypography.h3.copyWith(color: const Color(0xFF1E1060)),
+          style: AppTypography.h3.copyWith(color: AppColors.textPrimary),
         ),
         const SizedBox(height: 4),
         Text(

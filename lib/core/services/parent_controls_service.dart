@@ -26,6 +26,7 @@ class ParentControlsService {
 
   /// Activity routes a parent can switch off, keyed by module id.
   static const Map<String, String> moduleRoutes = {
+    RewardModuleIds.countInOrder: AppRoutes.countInOrder,
     RewardModuleIds.learnNumbers: AppRoutes.lantern,
     RewardModuleIds.findNumber: AppRoutes.lilyPads,
     RewardModuleIds.countObjects: AppRoutes.basket,
