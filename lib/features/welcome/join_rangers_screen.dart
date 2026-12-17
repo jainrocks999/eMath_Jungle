@@ -23,7 +23,7 @@ class _JoinRangersScreenState extends State<JoinRangersScreen> {
   int _page = 0;
 
   static const _pages = [
-    ('join_rangers.page1_title', 'join_rangers.page1_body', 'gaju'),
+    ('join_rangers.page1_title', 'join_rangers.page1_body', 'buddy'),
     ('join_rangers.page2_title', 'join_rangers.page2_body', 'ranger_hat'),
     ('join_rangers.page3_title', 'join_rangers.page3_body', 'seed'),
   ];

@@ -14,7 +14,7 @@ import '../job_math.dart';
 import '../job_session.dart';
 import 'digit_trails.dart';
 
-/// Writing numbers: walk Gaju along a trail shaped like a digit to reach the
+/// Writing numbers: walk Laal along a trail shaped like a digit to reach the
 /// banana at the end.
 class ElephantTrailScreen extends StatefulWidget {
   const ElephantTrailScreen({super.key});
@@ -187,8 +187,8 @@ class _ElephantTrailScreenState extends State<ElephantTrailScreen>
             height: 76,
             child: IgnorePointer(
               child: JungleArt(
-                done ? 'gaju_cheer' : 'gaju',
-                label: jobText('gaju'),
+                done ? 'buddy_cheer' : 'buddy',
+                label: jobText('buddy'),
               ),
             ),
           ),

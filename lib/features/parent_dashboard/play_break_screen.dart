@@ -54,7 +54,7 @@ class PlayBreakScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Gaju(size: 120),
+                  const Laal(size: 120),
                   const SizedBox(height: 12),
                   Text(
                     context.tr(

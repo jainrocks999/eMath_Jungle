@@ -280,7 +280,7 @@
       "subtitle": "Learn numbers 1 to 20"
     },
     "trace_numbers": {
-      "title": "Trace with Gaju",
+      "title": "Trace with Elo",
       "subtitle": "Write numbers"
     },
     "count_objects": {
@@ -324,8 +324,8 @@
       "subtitle": "Patterns"
     },
     "count_in_order": {
-      "title": "Count in Order",
-      "subtitle": "Count numbers 0 to 30"
+      "title": "Number Cards",
+      "subtitle": "Recognize numbers 0 to 30"
     }
   },
   "numbers": {
@@ -407,7 +407,7 @@
   },
   "join_rangers": {
     "page1_title": "Hi, Junior Ranger!",
-    "page1_body": "I am Gaju the elephant. I need your help in the jungle.",
+    "page1_body": "I am Elo. I need your help in the jungle.",
     "page2_title": "Help jungle friends",
     "page2_body": "Count, match, and solve little maths jobs to help animals.",
     "page3_title": "Grow your jungle",
@@ -455,7 +455,7 @@
       "firefly": "Fireflies make their own light.",
       "toucan": "Toucans use their big beaks to pick fruit.",
       "bird": "Weaver birds build nests from grass.",
-      "gaju": "Elephants can remember places for a long time.",
+      "buddy": "Elo loves exploring the jungle and helping friends.",
       "frog": "Frogs start life as tadpoles in water.",
       "ant": "Ants can carry things much heavier than themselves.",
       "gorilla": "Gorillas love to drum on their chests.",
@@ -479,7 +479,7 @@
       "firefly": "Firefly",
       "toucan": "Toucan",
       "bird": "Weaver bird",
-      "gaju": "Gaju",
+      "buddy": "Elo",
       "frog": "Frog",
       "ant": "Ant",
       "gorilla": "Gorilla",
@@ -506,12 +506,12 @@
       "thanks": "The fireflies are safe in the lantern!"
     },
     "trace_numbers": {
-      "mission": "Help Gaju trace the number {word}.",
-      "gaju": "Gaju",
+      "mission": "Help Elo trace the number {word}.",
+      "buddy": "Elo",
       "next_part": "Now the next part!",
       "off_trail": "Stay on the trail!",
       "praise": "You traced {word}!",
-      "thanks": "Gaju made it!"
+      "thanks": "Elo made it!"
     },
     "count_objects": {
       "mission": "Pack {order} in the basket.",
@@ -600,12 +600,22 @@
       "thanks": "The drum circle sounds great!"
     },
     "count_in_order": {
-      "mission": "Tap the numbers in order from {from} to {to}.",
-      "praise": "Great counting!",
-      "thanks": "Gaju learned the numbers with you!",
-      "next_is": "Tap {number} next.",
-      "tap_next": "Next number: {number}",
-      "title_line": "Count in order"
+      "mission": "Round {round}: learn numbers {from} to {to}.",
+      "quiz_prompt": "How many?",
+      "quiz_spoken": "How many do you see? Tap the right number.",
+      "intro": "{word}! This is number {number}. Tap each item and count with me.",
+      "intro_zero": "Zero! This is number 0. Zero means nothing is here.",
+      "praise": "Yes! {number}. {word}.",
+      "try_again": "Not {number}. Count again.",
+      "find_number": "Find the number",
+      "hear": "Hear again",
+      "zero_nothing": "nothing",
+      "round_done": "Great! Round {round} complete. Now round {next}, numbers {from} to {to}.",
+      "thanks": "Elo learned the numbers with you!",
+      "round_label": "Round {round} of {total}  •  {from} to {to}",
+      "all_done": "Great! All rounds complete. You learned numbers from 0 to 30!",
+      "round_start_first": "Let's learn numbers! Great, start with round {round}. Numbers {from} to {to}.",
+      "round_start": "Round {round}. Numbers {from} to {to}."
     }
   }
 }

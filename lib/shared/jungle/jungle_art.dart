@@ -59,47 +59,44 @@ class JungleBackdrop extends StatelessWidget {
   }
 }
 
-/// Gaju the elephant ranger, breathing gently, or hopping when [cheering].
-class Gaju extends StatefulWidget {
-  const Gaju({super.key, this.size = 120, this.cheering = false});
+/// Momo, the jungle buddy, breathing gently, or hopping when [cheering].
+class Laal extends StatefulWidget {
+  const Laal({super.key, this.size = 120, this.cheering = false});
 
   final double size;
   final bool cheering;
 
   @override
-  State<Gaju> createState() => _GajuState();
+  State<Laal> createState() => _LaalState();
 }
 
-class _GajuState extends State<Gaju> with SingleTickerProviderStateMixin {
-  late final AnimationController _beat = AnimationController(
+class _LaalState extends State<Laal> with SingleTickerProviderStateMixin {
+  late final AnimationController _motion = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1100),
+    duration: const Duration(milliseconds: 1800),
   )..repeat(reverse: true);
 
   @override
   void dispose() {
-    _beat.dispose();
+    _motion.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: _beat,
+      animation: _motion,
       builder: (context, child) {
-        final t = Curves.easeInOut.transform(_beat.value);
-        final lift = widget.cheering ? t * widget.size * 0.10 : 0.0;
+        final t = _motion.value;
+        final dy = widget.cheering ? -6 * t : -3 * t;
+        final angle = widget.cheering ? 0.04 * (t - 0.5) : 0.015 * (t - 0.5);
         return Transform.translate(
-          offset: Offset(0, -lift),
-          child: Transform.scale(
-            alignment: Alignment.bottomCenter,
-            scaleY: 1 + t * 0.025,
-            child: child,
-          ),
+          offset: Offset(0, dy),
+          child: Transform.rotate(angle: angle, child: child),
         );
       },
       child: JungleArt(
-        widget.cheering ? 'gaju_cheer' : 'gaju',
+        widget.cheering ? 'buddy_cheer' : 'buddy',
         width: widget.size,
         height: widget.size,
       ),

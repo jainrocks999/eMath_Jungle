@@ -4,7 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_typography.dart';
 import '../jungle/jungle_art.dart';
 
-/// Gaju waiting while a screen loads.
+/// Laal waiting while a screen loads.
 class KidLoadingView extends StatelessWidget {
   const KidLoadingView({
     super.key,
@@ -23,7 +23,7 @@ class KidLoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Gaju(size: 96),
+          const Laal(size: 96),
           const SizedBox(height: 12),
           Text(title, style: AppTypography.h3, textAlign: TextAlign.center),
           Text(

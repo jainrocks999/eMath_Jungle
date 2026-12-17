@@ -62,12 +62,13 @@ class JungleGardenService {
     JungleItem(id: 'owl', art: 'owl', price: 6, friendOf: 'mini_quiz'),
     JungleItem(id: 'tiger', art: 'tiger', price: 8, friendOf: 'addition'),
     JungleItem(id: 'gorilla', art: 'gorilla', price: 8, friendOf: 'patterns'),
-    JungleItem(id: 'gaju', art: 'gaju', price: 10, friendOf: 'trace_numbers'),
+    JungleItem(id: 'buddy', art: 'buddy', price: 10, friendOf: 'trace_numbers'),
   ];
 
   static JungleItem? itemById(String id) {
+    final lookup = id == 'gaju' ? 'buddy' : id;
     for (final item in catalog) {
-      if (item.id == id) return item;
+      if (item.id == lookup) return item;
     }
     return null;
   }

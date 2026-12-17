@@ -87,7 +87,7 @@ class _FieldJournalScreenState extends State<FieldJournalScreen> {
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        JungleArt(job.animal == 'gaju' ? 'gaju' : job.animal, width: 160, height: 160),
+                                        JungleArt(job.animal == 'buddy' ? 'buddy' : job.animal, width: 160, height: 160),
                                         const SizedBox(height: 12),
                                         Text(context.tr('jobs.animals.${job.animal}'), style: AppTypography.h1),
                                         const SizedBox(height: 8),

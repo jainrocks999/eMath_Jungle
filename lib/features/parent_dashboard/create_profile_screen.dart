@@ -64,7 +64,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
               constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 children: [
-                  const Gaju(size: 104),
+                  const Laal(size: 104),
                   const SizedBox(height: 8),
                   Text(
                     context.tr('create_profile.title'),

@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Gaju(size: 180, cheering: true),
+                  const Laal(size: 180, cheering: true),
                   const SizedBox(height: 16),
                   Text(
                     context.tr('app.title'),

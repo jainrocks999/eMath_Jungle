@@ -105,7 +105,7 @@ class _CampScreenState extends State<CampScreen> {
                       children: [
                         Row(
                           children: [
-                            const Gaju(size: 84),
+                            const Laal(size: 84),
                             const SizedBox(width: 10),
                             Expanded(
                               child: PaperCard(
@@ -133,7 +133,7 @@ class _CampScreenState extends State<CampScreen> {
                                 const SizedBox(height: 6),
                                 Row(
                                   children: [
-                                    JungleArt(dailyJob.animal == 'gaju' ? 'gaju' : dailyJob.animal, width: 56, height: 56),
+                                    JungleArt(dailyJob.animal == 'buddy' ? 'buddy' : dailyJob.animal, width: 56, height: 56),
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Text(

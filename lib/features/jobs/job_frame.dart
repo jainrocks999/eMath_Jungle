@@ -15,7 +15,7 @@ import '../../shared/widgets/bottom_banner_layout.dart';
 import 'job_catalog.dart';
 import 'job_session.dart';
 
-/// The look shared by all jobs: backdrop, progress leaves, Gaju's speech
+/// The look shared by all jobs: backdrop, progress leaves, Laal's speech
 /// bubble, the stage, and the buttons underneath.
 class JobFrame extends StatelessWidget {
   const JobFrame({
@@ -141,7 +141,7 @@ class _SpeechRow extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 720),
           child: Row(
             children: [
-              Gaju(size: 68, cheering: session.busy),
+              Laal(size: 68, cheering: session.busy),
               const SizedBox(width: 8),
               Expanded(
                 child: Container(
@@ -226,10 +226,10 @@ class JobDonePanel extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Gaju(size: 108, cheering: true),
+                        const Laal(size: 108, cheering: true),
                         const SizedBox(width: 8),
                         JungleArt(
-                          job.animal == 'gaju' ? 'ranger_hat' : job.animal,
+                          job.animal == 'buddy' ? 'ranger_hat' : job.animal,
                           width: 104,
                           height: 104,
                         ),

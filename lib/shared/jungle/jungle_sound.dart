@@ -26,7 +26,7 @@ enum JungleSound {
   void play() => unawaited(AudioService().playSfx('jungle/$_file.wav'));
 }
 
-/// Gaju's speaking voice, in the app's language.
+/// Elo's speaking voice, in the app's language.
 ///
 /// Speech is a helper, not a requirement: on a device without a voice the job
 /// carries on silently.
@@ -39,6 +39,9 @@ class RangerVoice {
   Future<void> say(BuildContext context, String text) async {
     final turn = ++_turn;
     final locale = context.locale;
+    final spoken = locale.languageCode == 'en'
+        ? text.replaceAll('Elo', 'Eelo')
+        : text;
     try {
       if (_readyFor != locale) {
         await AppLocalization.configureTts(_tts, context);
@@ -47,7 +50,7 @@ class RangerVoice {
       if (turn != _turn) return;
       await _tts.stop();
       if (turn != _turn) return;
-      await _tts.speak(text);
+      await _tts.speak(spoken);
     } catch (error) {
       debugPrint('Voice unavailable: $error');
     }

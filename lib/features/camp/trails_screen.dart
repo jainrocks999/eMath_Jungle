@@ -84,7 +84,7 @@ class _TrailSection extends StatelessWidget {
                 onTap: () => context.push(job.route),
                 child: Row(
                   children: [
-                    JungleArt(job.animal == 'gaju' ? 'gaju' : job.animal, width: 52, height: 52),
+                    JungleArt(job.animal == 'buddy' ? 'buddy' : job.animal, width: 52, height: 52),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

@@ -50,7 +50,7 @@ const List<JungleJob> jungleJobs = [
   JungleJob(
     moduleId: RewardModuleIds.countInOrder,
     route: AppRoutes.countInOrder,
-    animal: 'gaju',
+    animal: 'buddy',
     emoji: '🔢',
     color: AppColors.info,
     trail: JobTrail.learning,
@@ -86,7 +86,7 @@ const List<JungleJob> jungleJobs = [
   JungleJob(
     moduleId: RewardModuleIds.traceNumbers,
     route: AppRoutes.elephantTrail,
-    animal: 'gaju',
+    animal: 'buddy',
     emoji: '🐘',
     color: AppColors.info,
     trail: JobTrail.numberPath,
