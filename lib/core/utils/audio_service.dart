@@ -19,7 +19,14 @@ class AudioService {
   bool _sfxEnabled = true;
 
   /// [file] is relative to `assets/audio`, e.g. `jungle/pop.wav`.
-  Future<void> playSfx(String file) async {
+  ///
+  /// [volume] and [rate] let gentle effects (like seed pops) stay soft without
+  /// adding extra audio files. Defaults keep every existing call unchanged.
+  Future<void> playSfx(
+    String file, {
+    double volume = 1.0,
+    double rate = 1.0,
+  }) async {
     if (!_sfxEnabled) return;
     try {
       if (!await AudioSettingsService.instance.isSfxEnabled()) return;
@@ -27,6 +34,8 @@ class AudioService {
       final player = _players[_next];
       _next = (_next + 1) % _players.length;
       await player.stop();
+      await player.setVolume(volume.clamp(0.0, 1.0));
+      await player.setPlaybackRate(rate);
       await player.play(AssetSource('audio/$file'));
     } catch (error) {
       debugPrint('Could not play $file: $error');

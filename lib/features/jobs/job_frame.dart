@@ -12,6 +12,7 @@ import '../../shared/jungle/jungle_art.dart';
 import '../../shared/jungle/jungle_controls.dart';
 import '../../shared/jungle/jungle_stage.dart';
 import '../../shared/widgets/bottom_banner_layout.dart';
+import 'celebration/celebration_panel.dart';
 import 'job_catalog.dart';
 import 'job_session.dart';
 
@@ -210,115 +211,51 @@ class JobDonePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final job = jobFor(session.moduleId);
     final next = nextJobAfter(session.moduleId);
-    return ColoredBox(
-      color: const Color(0x99102A1C),
-      child: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: PaperCard(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Laal(size: 108, cheering: true),
-                        const SizedBox(width: 8),
-                        JungleArt(
-                          job.animal == 'buddy' ? 'ranger_hat' : job.animal,
-                          width: 104,
-                          height: 104,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      context.tr('jobs.done_title'),
-                      style: AppTypography.h1,
-                      textAlign: TextAlign.center,
-                    ),
-                    Text(
-                      context.tr('jobs.${session.moduleId}.thanks'),
-                      style: AppTypography.body,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0;
-                            i < RewardProgressService.seedsPerJob;
-                            i++)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 3),
-                            child: JungleArt('seed', width: 30, height: 30),
-                          ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            context.tr(
-                              'jobs.seeds_earned',
-                              namedArgs: {
-                                'count': '${RewardProgressService.seedsPerJob}',
-                              },
-                            ),
-                            style: AppTypography.bodyStrong,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    if (next != null)
-                      SizedBox(
-                        width: double.infinity,
-                        child: PlankButton(
-                          big: true,
-                          icon: Icons.arrow_forward_rounded,
-                          label: context.tr('jobs.next_job'),
-                          onTap: () => _moveOn(
-                            context,
-                            () => context.pushReplacement(next.route),
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: PlankButton(
-                            label: context.tr('jobs.again'),
-                            color: AppColors.plank,
-                            edge: AppColors.plankDark,
-                            ink: AppColors.textPrimary,
-                            onTap: session.playAgain,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: PlankButton(
-                            label: context.tr('jobs.plant_seeds'),
-                            color: AppColors.plank,
-                            edge: AppColors.plankDark,
-                            ink: AppColors.textPrimary,
-                            onTap: () => _moveOn(
-                              context,
-                              () => context.pushReplacement(AppRoutes.myJungle),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
+    final heroName = session.moduleId == RewardModuleIds.learnNumbers
+        ? 'firefly'
+        : (job.animal == 'buddy' ? 'ranger_hat' : job.animal);
+
+    final buttons = <Widget>[
+      if (next != null)
+        PlankButton(
+          big: true,
+          icon: Icons.arrow_forward_rounded,
+          label: context.tr('jobs.next_job'),
+          onTap: () => _moveOn(
+            context,
+            () => context.pushReplacement(next.route),
           ),
         ),
+      PlankButton(
+        label: context.tr('jobs.again'),
+        color: AppColors.plank,
+        edge: AppColors.plankDark,
+        ink: AppColors.textPrimary,
+        onTap: session.playAgain,
       ),
+      PlankButton(
+        label: context.tr('jobs.plant_seeds'),
+        color: AppColors.plank,
+        edge: AppColors.plankDark,
+        ink: AppColors.textPrimary,
+        onTap: () => _moveOn(
+          context,
+          () => context.pushReplacement(AppRoutes.myJungle),
+        ),
+      ),
+    ];
+
+    return CelebrationPanel(
+      title: context.tr('jobs.done_title'),
+      subtitle: context.tr('jobs.${session.moduleId}.thanks'),
+      seedsEarned: RewardProgressService.seedsPerJob,
+      hero: JungleArt(heroName, width: 104, height: 104),
+      buttons: buttons,
+      primaryButtonIsFullWidth: next != null,
+      mascotLabel: context.tr('jobs.celebrate_mascot'),
+      backdrop: session.moduleId == RewardModuleIds.learnNumbers
+          ? CelebrationBackdrop.lantern
+          : CelebrationBackdrop.none,
     );
   }
 

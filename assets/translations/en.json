@@ -507,7 +507,9 @@
       "too_few": "Not enough yet. Catch more!",
       "too_many": "Too many. Let one go.",
       "praise": "You got {word}!",
-      "thanks": "The fireflies are safe in the lantern!"
+      "thanks": "The fireflies are safe in the lantern!",
+      "drag_hint": "Drag the fireflies into the lantern",
+      "encourage": "Great! Good job! Keep it up!"
     },
     "trace_numbers": {
       "mission": "Help Elo trace the number {word}.",
@@ -620,7 +622,8 @@
       "all_done": "Great! All rounds complete. You learned numbers from 0 to 30!",
       "round_start_first": "Let's learn numbers! Great, start with round {round}. Numbers {from} to {to}.",
       "round_start": "Round {round}. Numbers {from} to {to}."
-    }
+    },
+    "celebrate_mascot": "Cheer for me"
   },
   "home_greeting": "Hi, {name}!",
   "home_parents": "Parents",

@@ -23,7 +23,13 @@ enum JungleSound {
 
   final String _file;
 
-  void play() => unawaited(AudioService().playSfx('jungle/$_file.wav'));
+  void play({double volume = 1.0, double rate = 1.0}) => unawaited(
+        AudioService().playSfx(
+          'jungle/$_file.wav',
+          volume: volume,
+          rate: rate,
+        ),
+      );
 }
 
 /// Elo's speaking voice, in the app's language.
@@ -39,9 +45,8 @@ class RangerVoice {
   Future<void> say(BuildContext context, String text) async {
     final turn = ++_turn;
     final locale = context.locale;
-    final spoken = locale.languageCode == 'en'
-        ? text.replaceAll('Elo', 'Eelo')
-        : text;
+    final spoken =
+        locale.languageCode == 'en' ? text.replaceAll('Elo', 'Eelo') : text;
     try {
       if (_readyFor != locale) {
         await AppLocalization.configureTts(_tts, context);

@@ -176,7 +176,6 @@ class CampHomeView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _TopBar(
-                    name: name,
                     avatar: avatar,
                     seeds: seeds,
                     onParents: onParents,
@@ -306,13 +305,11 @@ class _PressableState extends State<_Pressable> {
 
 class _TopBar extends StatelessWidget {
   const _TopBar({
-    required this.name,
     required this.avatar,
     required this.seeds,
     required this.onParents,
     required this.onSettings,
   });
-  final String name;
   final String avatar;
   final int seeds;
   final VoidCallback onParents;
@@ -326,7 +323,7 @@ class _TopBar extends StatelessWidget {
         Expanded(
           child: Row(
             children: [
-              Flexible(child: _ProfileChip(name: name, avatar: avatar)),
+              Flexible(child: _ProfileChip(avatar: avatar)),
               const SizedBox(width: 8),
               Semantics(
                 label: '${context.tr('camp.seeds_left')}: $seeds',
@@ -384,68 +381,43 @@ class _TopBar extends StatelessWidget {
   }
 }
 
-/// The active child's avatar and name. Shown only, not a button.
 class _ProfileChip extends StatelessWidget {
-  const _ProfileChip({required this.name, required this.avatar});
-  final String name;
+  const _ProfileChip({required this.avatar});
+
   final String avatar;
 
   @override
   Widget build(BuildContext context) {
-    final shownName = name.trim();
     final shownAvatar = avatar.trim().isEmpty ? '🙂' : avatar.trim();
-    return LayoutBuilder(builder: (context, constraints) {
-      // On a narrow bar only the avatar is shown.
-      final showName = constraints.maxWidth >= 100;
-      return Semantics(
-        label: shownName,
-        excludeSemantics: true,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: EdgeInsets.fromLTRB(4, 4, showName ? 12 : 4, 4),
-          decoration: _T.pill(_T.cream),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox.square(
-                dimension: 36,
-                child: DecoratedBox(
-                  decoration: const BoxDecoration(
-                    color: _T.speakerBg,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: MediaQuery.withNoTextScaling(
-                      child: Text(
-                        shownAvatar,
-                        style: const TextStyle(fontSize: 22),
-                      ),
-                    ),
-                  ),
+
+    return Semantics(
+      excludeSemantics: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.all(4),
+        decoration: _T.pill(_T.cream),
+        child: SizedBox.square(
+          dimension: 36,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: _T.speakerBg,
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: MediaQuery.withNoTextScaling(
+                child: Text(
+                  shownAvatar,
+                  style: const TextStyle(fontSize: 22),
                 ),
               ),
-              if (shownName.isNotEmpty && showName) ...[
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    shownName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.bodyStrong.copyWith(
-                      color: _T.textMain,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ],
-            ],
+            ),
           ),
         ),
-      );
-    });
+      ),
+    );
   }
 }
+
 
 // ---------------------------------------------------------------------------
 // Wordmark
