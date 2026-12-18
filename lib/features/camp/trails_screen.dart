@@ -118,7 +118,7 @@ abstract final class _MapTokens {
   static const Color cream = Color(0xFFFFF8E7);
   static const Color borderBrown = Color(0xFFB98B45);
   static const Color textDark = Color(0xFF33241A);
-  static const Color checkGreen = Color(0xFF287D45);
+  // static const Color checkGreen = Color(0xFF287D45);
 
   static const Color meadowBg = Color(0xFF93D36C);
   static const Color creekBg = Color(0xFF63C3DC);
@@ -382,8 +382,19 @@ class _TrailsMapViewState extends State<TrailsMapView> {
       children: [
         // Scrollable map filling behind the transparent top header and top leaves.
         Positioned.fill(
-          child: ColoredBox(
-            color: _MapTokens.deepNight,
+          child: Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  _MapTokens.meadowBg,
+                  _MapTokens.meadowBg,
+                  _MapTokens.deepNight,
+                  _MapTokens.deepNight,
+                ],
+              ),
+            ),
             child: SingleChildScrollView(
               controller: _scrollController,
               padding: EdgeInsets.zero,
@@ -462,6 +473,18 @@ class _TrailsMapViewState extends State<TrailsMapView> {
             scale: scale,
             seedsLeft: widget.seedsLeft,
             onBack: widget.onBack,
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: Container(
+            color: _MapTokens.meadowBg,
+            child: SafeArea(
+              bottom: false,
+              child: const SizedBox.shrink(),
+            ),
           ),
         ),
       ],
@@ -574,7 +597,7 @@ class _MapHeader extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-         ExcludeSemantics(
+        ExcludeSemantics(
           child: SvgPicture.asset(
             JungleArt.pathOf('map_header_leaves'),
             width: screenWidth,
@@ -637,7 +660,6 @@ class _MapHeader extends StatelessWidget {
           ),
         ),
         // Jungle leaves hanging just below the header row.
-       
       ],
     );
   }
@@ -956,7 +978,7 @@ class _MapStopWidgetState extends State<_MapStopWidget>
               // Upper fixed-coordinate visual stack up to the name pill top (dy = 70).
               SizedBox(
                 width: 140 * s,
-                height: (70 - topOffset) * s,
+                height: (55 - topOffset) * s,
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: [
@@ -1034,56 +1056,6 @@ class _MapStopWidgetState extends State<_MapStopWidget>
                         scale: s,
                       ),
                     ),
-                    // 6. Seed tray (cream pill 86 x 32 centred at (0, 48)).
-                    Positioned(
-                      left: lx(-43),
-                      top: ty(48 - 16),
-                      width: 86 * s,
-                      height: 32 * s,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: _MapTokens.cream,
-                          borderRadius: BorderRadius.circular(16 * s),
-                          border: Border.all(
-                            color: widget.spec.ringColor,
-                            width: 4 * s,
-                          ),
-                        ),
-                      ),
-                    ),
-                    // 7. Completion check or 3 empty seeds inside the seed tray.
-                    if (widget.completed)
-                      Positioned(
-                        left: lx(-12),
-                        top: ty(48 - 12),
-                        width: 24 * s,
-                        height: 24 * s,
-                        child: ScaleTransition(
-                          scale: CurvedAnimation(
-                            parent: _checkPop,
-                            curve: Curves.elasticOut,
-                          ),
-                          child: Icon(
-                            Icons.check_circle_rounded,
-                            color: _MapTokens.checkGreen,
-                            size: 24 * s,
-                          ),
-                        ),
-                      )
-                    else
-                      for (final dx in const [-24.0, 0.0, 24.0])
-                        Positioned(
-                          left: lx(dx - 12),
-                          top: ty(48 - 12),
-                          width: 24 * s,
-                          height: 24 * s,
-                          child: SvgPicture.asset(
-                            JungleArt.pathOf('seed_empty'),
-                            fit: BoxFit.contain,
-                            excludeFromSemantics: true,
-                          ),
-                        ),
-                    // Play marker (88 x 58 at (-44, -102)) for the recommended stop.
                     if (widget.isRecommended)
                       Positioned(
                         left: lx(-44),
