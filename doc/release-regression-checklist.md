@@ -1,6 +1,6 @@
 # Release Regression Checklist
 
-Focused public-release regression pass for `math_kingdom_builder`.
+Focused public-release regression pass for `eMath Jungle`.
 
 ## Automated baseline
 

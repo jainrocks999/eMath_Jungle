@@ -1,17 +1,20 @@
-# math_kingdom_builder
+# eMath Jungle
 
-A new Flutter project.
+A playful math learning app for kids, built with Flutter.
+
+## Overview
+
+eMath Jungle helps children practice numbers, counting, and tracing through interactive jungle-themed activities.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Development
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter SDK: `>=3.2.0 <4.0.0`
+- Run tests: `flutter test`
+- Analyze: `flutter analyze`
