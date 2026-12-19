@@ -30,6 +30,7 @@ class JobFrame extends StatelessWidget {
     this.actions = const [],
     this.ambient = true,
     this.hideAmbient = const {},
+    this.showSpeechRow = true,
   });
 
   final JobSession session;
@@ -38,6 +39,7 @@ class JobFrame extends StatelessWidget {
   final List<Widget> actions;
   final bool ambient;
   final Set<AmbientKind> hideAmbient;
+  final bool showSpeechRow;
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +57,8 @@ class JobFrame extends StatelessWidget {
               bottom: false,
               child: Column(
                 children: [
-                  _TopRow(session: session),
-                  _SpeechRow(session: session),
+                  JobTopRow(session: session),
+                  if (showSpeechRow) _SpeechRow(session: session),
                   Expanded(
                     child: Wobble(
                       count: session.wobbles,
@@ -132,16 +134,17 @@ class JobFrame extends StatelessWidget {
   }
 }
 
-class _TopRow extends StatefulWidget {
-  const _TopRow({required this.session});
+class JobTopRow extends StatefulWidget {
+  const JobTopRow({super.key, required this.session});
 
   final JobSession session;
 
   @override
-  State<_TopRow> createState() => _TopRowState();
+  State<JobTopRow> createState() => _JobTopRowState();
 }
 
-class _TopRowState extends State<_TopRow> with SingleTickerProviderStateMixin {
+class _JobTopRowState extends State<JobTopRow>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _speaker = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 750));
   bool _speaking = false;
