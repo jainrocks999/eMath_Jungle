@@ -7,6 +7,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/services/reward_progress_service.dart';
 import '../../../shared/jungle/jungle_art.dart';
+import '../../../shared/jungle/jungle_ambient.dart';
 import '../../../shared/jungle/jungle_controls.dart';
 import '../../../shared/jungle/jungle_sound.dart';
 import '../../../shared/jungle/jungle_stage.dart';
@@ -23,8 +24,7 @@ class NightSafariScreen extends StatefulWidget {
   State<NightSafariScreen> createState() => _NightSafariScreenState();
 }
 
-class _NightSafariScreenState extends State<NightSafariScreen>
-    with JobSession {
+class _NightSafariScreenState extends State<NightSafariScreen> with JobSession {
   late SafariRound _roundData;
   final Set<int> _lit = {};
   int _answer = 0;
@@ -41,7 +41,9 @@ class _NightSafariScreenState extends State<NightSafariScreen>
 
   @override
   String mission(BuildContext context) {
-    final names = _roundData.lookFor.map((a) => context.tr('jobs.animals.$a')).join(' + ');
+    final names = _roundData.lookFor
+        .map((a) => context.tr('jobs.animals.$a'))
+        .join(' + ');
     return jobText('mission', {'animal': names});
   }
 
@@ -76,7 +78,9 @@ class _NightSafariScreenState extends State<NightSafariScreen>
       });
       solve(item: _item, praise: jobText('praise'));
     } else {
-      miss(_answer < _roundData.answer ? jobText('too_few') : jobText('too_many'));
+      miss(_answer < _roundData.answer
+          ? jobText('too_few')
+          : jobText('too_many'));
     }
   }
 
@@ -85,6 +89,7 @@ class _NightSafariScreenState extends State<NightSafariScreen>
     return JobFrame(
       session: this,
       scene: JungleScene.night,
+      hideAmbient: const {AmbientKind.firefly},
       stage: _buildStage,
       actions: [
         RoundButton(
@@ -185,22 +190,32 @@ class _NightSafariScreenState extends State<NightSafariScreen>
                         decoration: BoxDecoration(
                           color: isLit
                               ? const Color(0xFF264D3A)
-                              : (glowing ? const Color(0xFF3A6A50) : const Color(0xFF132B22)),
+                              : (glowing
+                                  ? const Color(0xFF3A6A50)
+                                  : const Color(0xFF132B22)),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: isLit ? const Color(0xFFF6D66A) : const Color(0xFF2E5A45),
+                            color: isLit
+                                ? const Color(0xFFF6D66A)
+                                : const Color(0xFF2E5A45),
                             width: isLit ? 2.5 : 1.5,
                           ),
                           boxShadow: isLit
-                              ? [const BoxShadow(color: Color(0x66F6D66A), blurRadius: 12)]
+                              ? [
+                                  const BoxShadow(
+                                      color: Color(0x66F6D66A), blurRadius: 12)
+                                ]
                               : null,
                         ),
                         child: Center(
                           child: isLit
                               ? (animal == null
-                                  ? const Text('🌿', style: TextStyle(fontSize: 28))
+                                  ? const Text('🌿',
+                                      style: TextStyle(fontSize: 28))
                                   : JungleArt(animal, width: 52, height: 52))
-                              : const Text('?', style: TextStyle(fontSize: 28, color: Color(0x88FFFFFF))),
+                              : const Text('?',
+                                  style: TextStyle(
+                                      fontSize: 28, color: Color(0x88FFFFFF))),
                         ),
                       ),
                     );

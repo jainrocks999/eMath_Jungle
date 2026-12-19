@@ -10,6 +10,7 @@ import '../../core/router/app_routes.dart';
 import '../../core/services/parent_controls_service.dart';
 import '../../core/services/reward_progress_service.dart';
 import '../../shared/jungle/jungle_art.dart';
+import '../../shared/jungle/jungle_ambient.dart';
 import '../../shared/jungle/jungle_controls.dart';
 import '../../shared/jungle/jungle_motion.dart';
 import '../../shared/jungle/jungle_stage.dart';
@@ -27,12 +28,16 @@ class JobFrame extends StatelessWidget {
     required this.scene,
     required this.stage,
     this.actions = const [],
+    this.ambient = true,
+    this.hideAmbient = const {},
   });
 
   final JobSession session;
   final JungleScene scene;
   final Widget Function(BuildContext context, Size size) stage;
   final List<Widget> actions;
+  final bool ambient;
+  final Set<AmbientKind> hideAmbient;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +45,11 @@ class JobFrame extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          JungleBackdrop(scene),
+          JungleBackdrop(
+            scene,
+            ambient: ambient,
+            hideAmbient: hideAmbient,
+          ),
           ScreenBannerHost(
             child: SafeArea(
               bottom: false,

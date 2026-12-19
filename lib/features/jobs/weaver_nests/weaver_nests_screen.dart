@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/services/reward_progress_service.dart';
 import '../../../shared/jungle/jungle_art.dart';
+import '../../../shared/jungle/jungle_ambient.dart';
 import '../../../shared/jungle/jungle_sound.dart';
 import '../../../shared/jungle/jungle_stage.dart';
 import '../job_frame.dart';
@@ -19,8 +20,7 @@ class WeaverNestsScreen extends StatefulWidget {
   State<WeaverNestsScreen> createState() => _WeaverNestsScreenState();
 }
 
-class _WeaverNestsScreenState extends State<WeaverNestsScreen>
-    with JobSession {
+class _WeaverNestsScreenState extends State<WeaverNestsScreen> with JobSession {
   late List<int> _numbers;
   final Set<int> _placed = {};
   int? _selected;
@@ -93,6 +93,7 @@ class _WeaverNestsScreenState extends State<WeaverNestsScreen>
     return JobFrame(
       session: this,
       scene: JungleScene.canopy,
+      hideAmbient: const {AmbientKind.bird},
       stage: _buildStage,
     );
   }
@@ -157,14 +158,17 @@ class _BirdCard extends StatelessWidget {
       duration: const Duration(milliseconds: 150),
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xFFFFF3C4) : Colors.white.withValues(alpha: 0.9),
+        color: selected
+            ? const Color(0xFFFFF3C4)
+            : Colors.white.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: selected ? const Color(0xFFF2A93B) : const Color(0xFF8B5A2B),
           width: selected ? 3 : 2,
         ),
         boxShadow: const [
-          BoxShadow(color: Color(0x22000000), blurRadius: 6, offset: Offset(0, 3)),
+          BoxShadow(
+              color: Color(0x22000000), blurRadius: 6, offset: Offset(0, 3)),
         ],
       ),
       child: Column(
@@ -179,7 +183,9 @@ class _BirdCard extends StatelessWidget {
 
     return Draggable<int>(
       data: number,
-      feedback: Material(color: Colors.transparent, child: SizedBox(width: 96, height: 110, child: card)),
+      feedback: Material(
+          color: Colors.transparent,
+          child: SizedBox(width: 96, height: 110, child: card)),
       childWhenDragging: Opacity(opacity: 0.3, child: card),
       child: TapSpot(label: '$number', onTap: onTap, child: card),
     );
@@ -238,8 +244,7 @@ class _NestTarget extends StatelessWidget {
     final content = Stack(
       alignment: Alignment.center,
       children: [
-        JungleArt('nest', width: 100, height: 90,
-            label: null),
+        JungleArt('nest', width: 100, height: 90, label: null),
         Positioned(
           bottom: 18,
           child: Container(
@@ -262,14 +267,16 @@ class _NestTarget extends StatelessWidget {
           ),
         ),
         if (filled)
-          const Positioned(top: 0, child: JungleArt('bird', width: 44, height: 38)),
+          const Positioned(
+              top: 0, child: JungleArt('bird', width: 44, height: 38)),
       ],
     );
 
     final wrapped = AnimatedScale(
       scale: highlighted ? 1.05 : 1.0,
       duration: const Duration(milliseconds: 150),
-      child: TapSpot(label: '$number', onTap: filled ? null : onTap, child: content),
+      child: TapSpot(
+          label: '$number', onTap: filled ? null : onTap, child: content),
     );
 
     return DragTarget<int>(
@@ -280,7 +287,9 @@ class _NestTarget extends StatelessWidget {
           duration: const Duration(milliseconds: 120),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            color: candidate.isNotEmpty ? const Color(0x335AAE3A) : Colors.transparent,
+            color: candidate.isNotEmpty
+                ? const Color(0x335AAE3A)
+                : Colors.transparent,
           ),
           child: wrapped,
         );

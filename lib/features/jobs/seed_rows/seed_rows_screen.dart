@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/services/reward_progress_service.dart';
 import '../../../shared/jungle/jungle_art.dart';
+import '../../../shared/jungle/jungle_ambient.dart';
 import '../../../shared/jungle/jungle_controls.dart';
 import '../../../shared/jungle/jungle_sound.dart';
 import '../job_frame.dart';
@@ -37,8 +38,8 @@ class _SeedRowsScreenState extends State<SeedRowsScreen> with JobSession {
   }
 
   @override
-  String mission(BuildContext context) =>
-      jobText('mission', {'rows': '${_roundData.rows}', 'cols': '${_roundData.columns}'});
+  String mission(BuildContext context) => jobText('mission',
+      {'rows': '${_roundData.rows}', 'cols': '${_roundData.columns}'});
 
   void _setSelection(int rows, int cols) {
     if (!open || _planting) return;
@@ -98,6 +99,7 @@ class _SeedRowsScreenState extends State<SeedRowsScreen> with JobSession {
     return JobFrame(
       session: this,
       scene: JungleScene.garden,
+      hideAmbient: const {AmbientKind.butterfly},
       stage: _buildStage,
       actions: [
         PlankButton(
@@ -154,7 +156,9 @@ class _SeedRowsScreenState extends State<SeedRowsScreen> with JobSession {
             width: cellW,
             height: 24,
             child: Center(
-              child: Text('${c + 1}', style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700)),
+              child: Text('${c + 1}',
+                  style: AppTypography.bodySmall
+                      .copyWith(fontWeight: FontWeight.w700)),
             ),
           ),
         // left labels (rows)
@@ -165,7 +169,9 @@ class _SeedRowsScreenState extends State<SeedRowsScreen> with JobSession {
             width: 24,
             height: cellH,
             child: Center(
-              child: Text('${r + 1}', style: AppTypography.bodySmall.copyWith(fontWeight: FontWeight.w700)),
+              child: Text('${r + 1}',
+                  style: AppTypography.bodySmall
+                      .copyWith(fontWeight: FontWeight.w700)),
             ),
           ),
         // flowers
@@ -176,7 +182,8 @@ class _SeedRowsScreenState extends State<SeedRowsScreen> with JobSession {
               top: gridTop + r * cellH + cellH * 0.1,
               width: cellW * 0.7,
               height: cellH * 0.8,
-              child: const FittedBox(child: Text('🌸', style: TextStyle(fontSize: 32))),
+              child: const FittedBox(
+                  child: Text('🌸', style: TextStyle(fontSize: 32))),
             ),
         // selection info
         Positioned(
@@ -189,7 +196,11 @@ class _SeedRowsScreenState extends State<SeedRowsScreen> with JobSession {
               child: Text(
                 _selRows == 0 && _selCols == 0
                     ? jobText('drag_hint')
-                    : jobText('selected', {'rows': '$_selRows', 'cols': '$_selCols', 'total': '${_selRows * _selCols}'}),
+                    : jobText('selected', {
+                        'rows': '$_selRows',
+                        'cols': '$_selCols',
+                        'total': '${_selRows * _selCols}'
+                      }),
                 style: AppTypography.bodyStrong,
               ),
             ),
@@ -220,8 +231,10 @@ class _SoilGridPainter extends CustomPainter {
     final cellH = size.height / rows;
     final soil = Paint()..color = const Color(0xFF8B5A2B);
     final soilLight = Paint()..color = const Color(0xFFA06A3A);
-    final selected = Paint()..color = const Color(0xFFB7E07A).withValues(alpha: 0.75);
-    final grown = Paint()..color = const Color(0xFF7AC45A).withValues(alpha: 0.55);
+    final selected = Paint()
+      ..color = const Color(0xFFB7E07A).withValues(alpha: 0.75);
+    final grown = Paint()
+      ..color = const Color(0xFF7AC45A).withValues(alpha: 0.55);
     final border = Paint()
       ..color = const Color(0xFF5B3A1A)
       ..style = PaintingStyle.stroke
@@ -229,7 +242,8 @@ class _SoilGridPainter extends CustomPainter {
 
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
-        final rect = Rect.fromLTWH(c * cellW + 2, r * cellH + 2, cellW - 4, cellH - 4);
+        final rect =
+            Rect.fromLTWH(c * cellW + 2, r * cellH + 2, cellW - 4, cellH - 4);
         final rr = RRect.fromRectAndRadius(rect, const Radius.circular(8));
         canvas.drawRRect(rr, (r + c).isEven ? soil : soilLight);
         if (r < selRows && c < selCols) {
@@ -242,5 +256,9 @@ class _SoilGridPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SoilGridPainter old) =>
-      old.rows != rows || old.cols != cols || old.selRows != selRows || old.selCols != selCols || old.grownRows != grownRows;
+      old.rows != rows ||
+      old.cols != cols ||
+      old.selRows != selRows ||
+      old.selCols != selCols ||
+      old.grownRows != grownRows;
 }

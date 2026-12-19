@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/localization/app_localization.dart';
 import '../../../core/services/reward_progress_service.dart';
 import '../../../shared/jungle/jungle_art.dart';
+import '../../../shared/jungle/jungle_ambient.dart';
 import '../../../shared/jungle/jungle_sound.dart';
 import '../../../shared/jungle/jungle_stage.dart';
 import '../job_frame.dart';
@@ -90,6 +91,7 @@ class _FireflyLanternScreenState extends State<FireflyLanternScreen>
     return JobFrame(
       session: this,
       scene: JungleScene.night,
+      hideAmbient: const {AmbientKind.firefly},
       stage: _buildStage,
       actions: [
         LanternCloseButton(
