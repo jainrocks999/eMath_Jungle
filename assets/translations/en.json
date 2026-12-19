@@ -613,7 +613,7 @@
       "intro_zero": "Zero! This is number 0. Zero means nothing is here.",
       "praise": "Yes! {number}. {word}.",
       "try_again": "Not {number}. Count again.",
-      "find_number": "Find the number",
+      "find_number": "Next",
       "hear": "Hear again",
       "zero_nothing": "nothing",
       "round_done": "Great! Round {round} complete. Now round {next}, numbers {from} to {to}.",

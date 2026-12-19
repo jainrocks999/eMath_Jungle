@@ -101,4 +101,12 @@ class AppTypography {
     color: AppColors.textPrimary,
     height: 1.05,
   );
+  
+   static const TextStyle extraBold = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 18,
+    fontWeight: FontWeight.w900,
+    color: AppColors.surface,
+    height: 1.2,
+  );
 }

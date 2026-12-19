@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -6,11 +8,11 @@ import '../../../core/localization/app_localization.dart';
 import '../../../core/services/reward_progress_service.dart';
 import '../../../shared/jungle/jungle_art.dart';
 import '../../../shared/jungle/jungle_controls.dart';
+import '../../../shared/jungle/jungle_motion.dart';
 import '../../../shared/jungle/jungle_sound.dart';
 import '../../../shared/jungle/jungle_stage.dart';
 import '../job_frame.dart';
 import '../job_session.dart';
-import '../stage_bits.dart';
 
 /// Learning: meet each number 0 to 30 with real-life things to count, then
 /// find the number that matches the quantity.
@@ -74,6 +76,9 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
   bool _inIntro = true;
   bool _solved = false;
   int _revealed = 0;
+  int _numberToken = 0;
+  int _wrongChoice = -1;
+  int _wrongTick = 0;
 
   @override
   String get moduleId => RewardModuleIds.countInOrder;
@@ -91,26 +96,48 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
   }
 
   void _prepareNumber() {
+    _numberToken++;
     _inIntro = true;
     _solved = false;
     _revealed = 0;
+    _wrongChoice = -1;
     _itemEmoji = _itemEmojis[(_target * 3 + round) % _itemEmojis.length];
     _makeChoices();
+    _scheduleRevealPops();
   }
+
+  void _scheduleRevealPops() {
+    if (_target <= 0) return;
+    final token = _numberToken;
+    // Soft, gently rising pops as the objects pop in, one at a time.
+    // Kept sparse so it stays calm even for the big quantities.
+    final pops = _target < 8 ? _target : 8;
+    for (var i = 0; i < pops; i++) {
+      final delay = Duration(milliseconds: 140 + i * 150);
+      final rate = 1.0 + (i / (pops > 1 ? pops - 1 : 1)) * 0.3;
+      after(delay, () {
+        if (!mounted || token != _numberToken || !_inIntro) return;
+        JungleSound.pop.play(volume: 0.3, rate: rate);
+      });
+    }
+  }
+
+  double _popRate(int count) =>
+      1.0 + ((count - 1) / (_target > 1 ? _target - 1 : 1)) * 0.3;
 
   void _countItem(int index) {
     if (!open || _target == 0) return;
     final count = index + 1;
+    // The tap says the count number, with a pop that rises with the count.
+    JungleSound.pop.play(rate: _popRate(count));
     if (count <= _revealed) {
       // Already counted: repeat this number.
-      JungleSound.pop.play();
       say(_word(count));
       return;
     }
     // Tap any uncounted item to count the next one in order.
     final next = _revealed + 1;
     setState(() => _revealed = next);
-    JungleSound.pop.play();
     say(_word(next));
   }
 
@@ -201,6 +228,7 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
       final praise = jobText('praise', {'number': '$_target', 'word': word});
       setState(() {
         _solved = true;
+        _wrongChoice = -1;
         note = praise;
         noteKind = JobNoteKind.praise;
       });
@@ -210,7 +238,17 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
         _nextNumber();
       });
     } else {
+      setState(() {
+        _wrongChoice = number;
+        _wrongTick++;
+      });
       miss(jobText('try_again', {'number': '$number'}));
+      final token = _numberToken;
+      final tick = _wrongTick;
+      after(const Duration(milliseconds: 1000), () {
+        if (!mounted || token != _numberToken || tick != _wrongTick) return;
+        setState(() => _wrongChoice = -1);
+      });
     }
   }
 
@@ -244,11 +282,6 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
       scene: JungleScene.garden,
       stage: _buildStage,
       actions: [
-        PlankButton(
-          icon: Icons.volume_up_rounded,
-          label: jobText('hear'),
-          onTap: open ? _hear : null,
-        ),
         if (_inIntro)
           PlankButton(
             icon: Icons.arrow_forward_rounded,
@@ -293,48 +326,83 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
           center: Offset(mid, 52 + headerH / 2),
           width: mathMin(300, size.width - 30),
           height: headerH,
-          child: showNumber
-              ? PaperCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '$_target',
-                        style: AppTypography.hero.copyWith(
-                          fontSize: 58,
-                          color: AppColors.primary,
+          child: AnimatedSwitcher(
+            duration: JungleMotion.pop,
+            switchInCurve: Curves.easeOut,
+            switchOutCurve: Curves.easeIn,
+            transitionBuilder: (child, animation) {
+              if (JungleMotion.still(context)) return child;
+              return ScaleTransition(
+                scale: Tween<double>(begin: 0.96, end: 1.0).animate(animation),
+                child: FadeTransition(opacity: animation, child: child),
+              );
+            },
+            child: showNumber
+                ? PaperCard(
+                    key: ValueKey('number-$_numberToken-$_solved'),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        TweenAnimationBuilder<double>(
+                          key: ValueKey('num-$_numberToken'),
+                          tween: Tween(begin: 1.0, end: 0.0),
+                          duration: const Duration(milliseconds: 420),
+                          curve: Curves.easeOutBack,
+                          builder: (context, value, child) {
+                            final angle = JungleMotion.still(context)
+                                ? 0.0
+                                : value * (math.pi / 2);
+                            return Transform(
+                              alignment: Alignment.center,
+                              transform: Matrix4.identity()
+                                ..setEntry(3, 2, 0.001)
+                                ..rotateY(angle),
+                              child: child,
+                            );
+                          },
+                          child: Text(
+                            '$_target',
+                            style: AppTypography.hero.copyWith(
+                              fontSize: 58,
+                              color: AppColors.primary,
+                            ),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Flexible(
-                        child: Text(
-                          _word(_target),
-                          style: AppTypography.h2,
-                          textAlign: TextAlign.center,
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            _word(_target),
+                            style: AppTypography.h2,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
-                      ),
-                      if (_solved) ...[
-                        const SizedBox(width: 8),
-                        const Icon(
-                          Icons.check_circle_rounded,
-                          color: Color(0xFF5A9A2A),
-                          size: 32,
-                        ),
+                        if (_solved) ...[
+                          const SizedBox(width: 8),
+                          PopIn(
+                            key: ValueKey('ok-$_numberToken'),
+                            child: const Icon(
+                              Icons.check_circle_rounded,
+                              color: Color(0xFF5A9A2A),
+                              size: 32,
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
-                  ),
-                )
-              : PaperCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  child: Center(
-                    child: Text(
-                      jobText('quiz_prompt'),
-                      style: AppTypography.h2,
-                      textAlign: TextAlign.center,
+                    ),
+                  )
+                : PaperCard(
+                    key: const ValueKey('quiz-prompt'),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: Center(
+                      child: Text(
+                        jobText('quiz_prompt'),
+                        style: AppTypography.h2,
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
-                ),
+          ),
         ),
         StageItem(
           center: Offset(mid, (qTop + qBottom) / 2),
@@ -353,9 +421,18 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
               ),
               width: mathMin(88.0, (size.width - 16) / 4) - 10,
               height: mathMin(88.0, (size.width - 16) / 4) - 10,
-              child: _ChoiceCard(
-                number: _choices[i],
-                onTap: () => _pick(_choices[i]),
+              child: PopIn(
+                delay: Duration(milliseconds: 70 * i),
+                child: _ChoiceCard(
+                  number: _choices[i],
+                  onTap: () => _pick(_choices[i]),
+                  state: _solved && _choices[i] == _target
+                      ? _ChoiceState.right
+                      : (_wrongChoice == _choices[i]
+                          ? _ChoiceState.wrong
+                          : _ChoiceState.idle),
+                  wrongTick: _wrongTick,
+                ),
               ),
             ),
       ],
@@ -365,23 +442,26 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
   Widget _buildQuantity() {
     if (_target == 0) {
       return Center(
-        child: Container(
-          width: 150,
-          height: 110,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: AppColors.plankDark.withValues(alpha: 0.45),
-              width: 2.5,
+        child: PopIn(
+          key: ValueKey('zero-$_numberToken'),
+          child: Container(
+            width: 150,
+            height: 110,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: AppColors.plankDark.withValues(alpha: 0.45),
+                width: 2.5,
+              ),
             ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Text('🧺', style: TextStyle(fontSize: 42)),
-              const SizedBox(height: 2),
-              Text(jobText('zero_nothing'), style: AppTypography.bodyStrong),
-            ],
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('🧺', style: TextStyle(fontSize: 42)),
+                const SizedBox(height: 2),
+                Text(jobText('zero_nothing'), style: AppTypography.bodyStrong),
+              ],
+            ),
           ),
         ),
       );
@@ -411,20 +491,29 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
                 top: top + (i ~/ cols) * cellH + (cellH - iconSize) / 2,
                 width: iconSize,
                 height: iconSize,
-                child: TapSpot(
-                  label: '${i + 1}',
-                  onTap: () => _countItem(i),
-                  child: AnimatedOpacity(
-                    opacity: i < _revealed ? 1 : 0.28,
-                    duration: const Duration(milliseconds: 180),
-                    child: AnimatedScale(
-                      scale: i < _revealed ? 1 : 0.9,
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOutBack,
-                      child: Center(
-                        child: Text(
-                          _itemEmoji,
-                          style: TextStyle(fontSize: iconSize * 0.82),
+                child: PopIn(
+                  key: ValueKey('q-$_numberToken-$i'),
+                  delay: Duration(milliseconds: 80 * i),
+                  child: Semantics(
+                    button: true,
+                    label: '${i + 1}',
+                    excludeSemantics: true,
+                    onTap: () => _countItem(i),
+                    child: HopOnTap(
+                      onTap: () => _countItem(i),
+                      child: AnimatedOpacity(
+                        opacity: i < _revealed ? 1 : 0.28,
+                        duration: const Duration(milliseconds: 180),
+                        child: AnimatedScale(
+                          scale: i < _revealed ? 1 : 0.9,
+                          duration: const Duration(milliseconds: 180),
+                          curve: Curves.easeOutBack,
+                          child: Center(
+                            child: Text(
+                              _itemEmoji,
+                              style: TextStyle(fontSize: iconSize * 0.82),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -440,33 +529,121 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
   double mathMin(double a, double b) => a < b ? a : b;
 }
 
-class _ChoiceCard extends StatelessWidget {
-  const _ChoiceCard({required this.number, required this.onTap});
+enum _ChoiceState { idle, right, wrong }
+
+class _ChoiceCard extends StatefulWidget {
+  const _ChoiceCard({
+    required this.number,
+    required this.onTap,
+    required this.state,
+    required this.wrongTick,
+  });
   final int number;
   final VoidCallback onTap;
+  final _ChoiceState state;
+  final int wrongTick;
+
+  @override
+  State<_ChoiceCard> createState() => _ChoiceCardState();
+}
+
+class _ChoiceCardState extends State<_ChoiceCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _wobble = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 420),
+  );
+
+  @override
+  void didUpdateWidget(covariant _ChoiceCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.state == _ChoiceState.wrong &&
+        widget.wrongTick != oldWidget.wrongTick &&
+        !JungleMotion.still(context)) {
+      _wobble.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _wobble.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return TapSpot(
-      label: '$number',
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.paper,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.plankDark, width: 2.5),
-          boxShadow: const [
-            BoxShadow(
-                color: Color(0x14000000), blurRadius: 4, offset: Offset(0, 2)),
-          ],
-        ),
-        child: Center(
-          child: FittedBox(
-            child: Padding(
-              padding: const EdgeInsets.all(4),
-              child: Text(
-                '$number',
-                style: AppTypography.numeral.copyWith(fontSize: 34),
+    final right = widget.state == _ChoiceState.right;
+    final wrong = widget.state == _ChoiceState.wrong;
+    final still = JungleMotion.still(context);
+
+    return AnimatedBuilder(
+      animation: _wobble,
+      builder: (context, child) {
+        final t = _wobble.value;
+        final shake =
+            wrong && !still ? math.sin(t * math.pi * 6) * (1 - t) * 6 : 0.0;
+        return Transform.translate(
+          offset: Offset(shake, 0),
+          child: child,
+        );
+      },
+      child: AnimatedScale(
+        scale: right && !still ? 1.12 : 1.0,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutBack,
+        child: AnimatedOpacity(
+          opacity: wrong ? 0.55 : 1.0,
+          duration: const Duration(milliseconds: 180),
+          child: Semantics(
+            button: true,
+            label: '${widget.number}',
+            excludeSemantics: true,
+            onTap: widget.onTap,
+            child: Squishy(
+              onTap: widget.onTap,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    decoration: BoxDecoration(
+                      color: right ? const Color(0xFFF3FBEA) : AppColors.paper,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: right
+                            ? const Color(0xFF5A9A2A)
+                            : AppColors.plankDark,
+                        width: 2.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: right
+                              ? const Color(0x665A9A2A)
+                              : const Color(0x14000000),
+                          blurRadius: right ? 14 : 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: FittedBox(
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: Text(
+                            '${widget.number}',
+                            style: AppTypography.numeral.copyWith(fontSize: 34),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (right)
+                    const Positioned(
+                      right: -8,
+                      top: -10,
+                      child: SparkleBurst(size: 44, particleCount: 6),
+                    ),
+                ],
               ),
             ),
           ),

@@ -329,3 +329,471 @@ Use these pieces (`PopIn`, `Squishy`, `SparkleBurst`, `HopOnTap`, `CountUp`) ins
 8. Back on Trails: stop 1 shows its completion pop, Play marker moves to stop 2, seed total +4.
 9. Leave mid-job with Back: no crash, voice stops, no seeds added.
 10. Repeat in Hindi, with reduced motion on, and with sound effects off in Settings.
+
+
+# TASK: Number Cards, interactive animations (must match the approved preview)
+
+**Project:** eMath Jungle (`emath_app`, Flutter/Dart, sdk >=3.2.0 <4.0.0)
+**Screen:** `lib/features/jobs/count_in_order/count_in_order_screen.dart` (`CountInOrderScreen`, `_CountInOrderScreenState with JobSession`)
+**Context file:** `number_cards_context.md` (the full description of how this activity works today). Read it first.
+**Preview reference:** Appendix A at the end of this file (full source of the approved interactive preview).
+**Related doc:** `doc/ui-animation-tasks.md` (Task 10 is about this screen). This task is the approved, detailed version of Task 10 for Number Cards. If the two disagree, **this task wins**; list the differences in your report.
+
+---
+
+## ⚠️ THE MOST IMPORTANT RULE
+
+**The animations must be the same as the approved preview.** The owner has approved it ("sab sahi hai") and expects the Flutter app to **look and feel the same**.
+
+**You cannot open the preview, so this file contains everything you need:** the exact numbers in sections 4 and 5, and **Appendix A at the end of this file, the full source code of the preview** (one HTML file with CSS and JavaScript). Save Appendix A as `number_cards_preview.html` and open it in a browser if you can. If you cannot, read its JavaScript: the functions `hop`, `popEl`, `shake`, `burst`, `floatNum`, `flip`, `slide`, `tap`, `quiz`, `pick`, `next` and the CSS `@keyframes`/`transition` values are the ground truth for motion, timing and order. Section 4 and 5 are the same values written as a table.
+
+That means:
+- Same effects, same order, same durations, same motion shapes (how far, how big, which direction), same easing feel.
+- The numbers in section 4 are taken straight from the preview. Use them as given. Do not "improve", shorten, speed up, or add extra effects.
+- If something in Flutter cannot match exactly, pick the closest option, and **list every deviation** in the final report (what, why, how close).
+- Before you finish, play the preview and the Flutter screen **side by side** and compare every row of the checklist in section 9.
+
+Animations here are for **young kids (about 4-7)**: soft, bouncy, never scary, never flashing.
+
+---
+
+## 1. What this task is (and is not)
+
+**Is:** add the animations and the small number trail shown in the preview to the Number Cards screen.
+
+**Is NOT:** a change to the learning logic. Keep exactly as today (see context file section 10):
+- chunks, the order 0 to 30, the choices rule (target plus numbers within ±3, clamped to 0 to 30, shuffled)
+- counting in order (any dim item lights the **next** one)
+- the 1300 ms hold after a correct answer and the 2200 ms hold at the end of a round
+- `tracker.finish` once per number, `solve(item: null)` at the end of a chunk
+- `moduleId`, route, catalog entry, map stop, seeds (4), daily rescue, the done panel (`CelebrationPanel`)
+- all existing sounds and spoken lines. The known issues in context file section 8 (for example Elo's tap speaking the quiz line, `right` playing twice) are **not** part of this task. Do not fix them. Mention them in the report only if your change touches that code.
+
+Do **not** revert the uncommitted work from Tasks 1 to 3 (context file section 9).
+
+## 2. Read first
+
+1. `number_cards_context.md` (all of it) and `doc/ui-animation-tasks.md` (Task 10 and the shared rules).
+2. `count_in_order_screen.dart`, `job_session.dart`, `job_frame.dart`.
+3. `lib/shared/jungle/jungle_motion.dart`: `JungleMotion`, `Squishy`, `PopIn`, `IdleBob`, `HopOnTap`, `ArcFlight`, `SparkleBurst`, `CountUp`. **Use and extend these** instead of writing new animation helpers. Where a helper's current look differs from section 4, add optional parameters whose defaults keep today's behaviour, so no other screen changes.
+4. How `JungleSound` plays sounds (`play(rate: ...)`) and how `RangerVoice` speaks.
+
+Send a short plan (which helper covers which row of section 4, what needs new code) before editing.
+
+## 3. Rules that always apply
+
+- **No new packages. No new audio files.** Change pitch of existing sounds with `JungleSound.x.play(rate: ...)`.
+- Every visible string in both `en.json` and `hi.json`. Do not rename or remove keys. (One new key is needed, see section 6.)
+- **Kid safety:** nothing flashes faster than about once per second; soft sounds only; wrong answers are gentle (orange, never red; no buzzer).
+- **Reduced motion** (`MediaQuery.disableAnimationsOf` / `JungleMotion.still`): see section 7.
+- Do not change other jobs. If a shared widget (for example the progress leaf in `JobFrame`) must change, do it only with defaults that keep other jobs identical, or leave it and report the gap.
+- Touch targets stay at least 48x48 (choice cards are larger today; keep them).
+- Animations must **never block input**. Transforms must not shift hit areas in a way that makes a tap miss. A child must be able to tap the next item, a choice, "Hear again", or Back at any time.
+- Only one animation per element at a time: re-triggering **restarts** it, it never stacks. Cancel all timers and controllers on `dispose()` and whenever the number or round changes.
+- No jank: use `RepaintBoundary` on the stage and card, avoid `setState` of the whole screen per frame, keep particle counts as given.
+
+## 4. EXACT animation spec (taken from the preview)
+
+All durations in milliseconds. "Easing" gives the CSS curve used in the preview and the Flutter equivalent. Use `Cubic(a, b, c, d)` for the custom curves (Flutter's `Cubic` accepts control values above 1, so the overshoot is the same).
+
+| CSS in preview | Flutter |
+|---|---|
+| `ease-out` | `Curves.easeOut` |
+| `ease-in-out` | `Curves.easeInOut` |
+| `cubic-bezier(.3,1.6,.5,1)` | `Cubic(0.3, 1.6, 0.5, 1.0)` ("bouncy") |
+| `cubic-bezier(.3,1.5,.5,1)` | `Cubic(0.3, 1.5, 0.5, 1.0)` |
+| `cubic-bezier(.3,1.4,.5,1)` | `Cubic(0.3, 1.4, 0.5, 1.0)` |
+
+### 4.1 Reusable motions (used in many places below)
+
+| Name | Motion | Time / easing |
+|---|---|---|
+| **Pop** (an item or a leaf gets "caught") | scale 0.9 and rotate 0° → scale 1.38 and rotate -8° (at 45%) → scale 0.96 and rotate +3° (at 75%) → scale 1 and rotate 0° | 420 ms, ease-out |
+| **Hop** (Elo, items) | translateY 0, scale 1 → translateY -24 px, scale x 0.94 / y 1.10 (at 40%) → translateY 0, scale x 1.08 / y 0.92 (at 75%) → rest | 520 ms, ease-out. Pivot at the bottom centre. |
+| **Shake** (wrong choice) | translateX 0 → -9 → +8 → -5 → 0 (equal steps) | 380 ms |
+| **Sparkle burst** | 7 small "✦" stars start at the centre of the target (scale 0.4, opacity 1) and fly outwards at equal angles (360° / 7) by a random 34 to 52 px, ending at scale 1.1 and opacity 0 | 650 ms, ease-out. Star size about 16 px. Colour **#FFD23F** (gold) for items and choices, **#6FD08C** for the leaf, **#FFFFFF** for the basket. |
+| **Floating number** | a number label (bold, about 28 px, green `#2A8049` with a white 2 px shadow below) centred 52 px above the item centre: translateY +8, scale 0.5, opacity 0 → translateY -6, scale 1.2, opacity 1 (at 30%) → translateY -34, scale 1, opacity 0 | 900 ms, ease-out. Not interactive (`IgnorePointer`). |
+| **Card flip** | the number card rotates around the X axis (with perspective 0.0014 or about 700 px equivalent): 0° → 90° over 150 ms, the content is swapped at 90°, then -90° → 0° | 150 ms (out), then 260 ms with `Cubic(0.3, 1.5, 0.5, 1)` (in) |
+| **Slide to next number or round** | the whole stage (card plus items): translateX 0 → -40 px and opacity 1 → 0 over 180 ms; then the content is swapped; then translateX +50 px → 0 and opacity 0 → 1 | 180 ms (out); 320 ms `Cubic(0.3, 1.4, 0.5, 1)` (in) |
+| **Pitch ladder** (for counting sounds) | play the existing `pop` sound with rate steps matching these notes: 523, 587, 659, 784, 880, 988, 1047 Hz, repeating from the start after the 7th. Rate = note / 523 (1.00, 1.12, 1.26, 1.50, 1.68, 1.89, 2.00). Item number `k` (0-based) uses step `k mod 7`. | If a rate is not supported on a platform, clamp to the supported range and report it. |
+
+### 4.2 Elo (mascot)
+
+| When | Motion |
+|---|---|
+| Always (existing idle) | gentle breathing: scale Y 1 → 1.025 → 1 over 3200 ms, loop, ease-in-out. Keep the existing idle if it is close; otherwise match this. |
+| Tap on Elo | **Hop** + a tiny two-note chirp: `pop` at rate 1.26, then 110 ms later `pop` at rate 1.68. Existing spoken line behaviour stays as is. |
+| Correct answer, all items counted, end of round | **Hop** |
+| Wrong answer | **Tilt**: rotate 0° → -8° → +5° → 0° over 420 ms |
+
+### 4.3 Speech bubble
+
+Whenever the text or the kind changes (mission, hint, praise): scale 0.94 and opacity 0.6 → scale 1 and opacity 1 over 260 ms with `Cubic(0.3, 1.6, 0.5, 1)`. Background colour changes by kind with a 300 ms fade. **Keep the app's existing colours** (paper, warm hint, green praise); the preview's approximations are `#FFF7E6`, `#FFE2B8`, `#D2EBBF`.
+
+### 4.4 Intro: meet the number
+
+| Part | Exact behaviour |
+|---|---|
+| Items (not yet counted) | opacity 0.28, scale 0.9 (as today). When lit: opacity 1, scale 1, transition 180 ms. |
+| **Invite** (the next item to count) | Only the item that will light next (the first dim one) bobs: 1800 ms loop, ease-in-out: at 50% translateY -6 px, scale 0.98, opacity 0.5; at 0% and 100% at rest. It moves to the next item after each count. Removed when all are counted and when the quiz begins. Not shown for zero. |
+| Tap a dim item | lights the **next** item in order (existing rule), then on that item: **Pop**, **gold sparkle burst**, **floating number** (its count, 1-based), **pitch ladder** sound for that count, and the existing spoken count word. |
+| Tap an already lit item | **Pop** on it, pitch ladder sound for its number, existing spoken word. No burst, no floating number. |
+| All items counted (when the last one lights) | After **450 ms**: **wave** (every item does a **Hop**, one after another, start delay between items = `min(70, 1200 / target)` ms), Elo **Hop**, a soft chime (`pop` at rate 2.00, longest tail the sound has), the **Find the number** button starts a slow **pulse**: 2200 ms loop, scale stays 1 until 75%, goes to 1.04 at 88%, back to 1 at 100% (ease-in-out). The bubble changes to the "counted" line (section 6) as **praise** kind. The bubble line is not spoken. |
+| Zero basket (🧺 "nothing") | Tap: basket rotates 0° → -14° → +12° → -6° → 0° over 520 ms, **white sparkle burst**, `pop` at rate 0.75, and the existing spoken word for "nothing" (`zero_nothing`). |
+
+### 4.5 Starting the quiz ("Find the number")
+
+1. Items that are still dim light up one by one: each does a **Pop**, start delay between items = `min(60, 900 / target)` ms.
+2. The number card does a **Card flip** to the "How many?" face.
+3. The "Find the number" button disappears (as today). The bubble returns to the mission text (existing behaviour clears `note`). The invite stops.
+4. The 4 choice cards enter one after another. Card `i` (0 to 3), start delay **260 + i x 90** ms, duration **480 ms**, ease-out, hidden before it starts: translateY +70 px, scale 0.7, opacity 0 → translateY -8 px, scale 1.05, opacity 1 (at 70%) → rest.
+5. The existing spoken `quiz_spoken` line plays as today.
+
+### 4.6 Quiz: correct answer
+
+All at once, at the tap:
+- The tapped card turns **green** (fill about `#BFE8B0`, border `AppColors` green, about `#2A8049`; use existing tokens where they exist), jumps with: translateY 0 → -26 px and scale 1 → 1.18 (at 40%) → translateY 0 and scale 1.05; 520 ms ease-out. **Gold sparkle burst** on it. Existing `right` sound and existing praise line/voice.
+- The other three cards: opacity 1 → 0.35 and scale 1 → 0.9 over 300 ms, then stay that way until the next number.
+- The number card does a **Card flip** back to the numeral face (numeral plus word, as the app already shows after a correct answer).
+- **320 ms** later the green ✓ badge on the card pops: scale 0 and rotate -40° → scale 1.3 and rotate +8° (at 60%) → scale 1 and rotate 0°; 450 ms.
+- The items do the **wave** (same spacing rule as in 4.4). Elo **Hop**.
+- The number trail marks the current number as done (section 5).
+- After the existing 1300 ms: **Slide to next number**.
+
+### 4.7 Quiz: wrong answer
+
+At the tap:
+- The tapped card turns **warm orange** (fill about `#FFD7A8`, border about `#E08A2A`), does a **Shake**, and returns to normal after **700 ms**. Never red.
+- Existing `tryAgain` sound, existing hint bubble and voice, existing stage wobble (keep it gentle; do not make it stronger).
+- Elo **Tilt**.
+- **Counting helper** (new): starting **700 ms** after the tap, every item does a **Hop** and shows a **floating number** (1, 2, 3 ... up to the target), one after another, with a pitch ladder sound for each. Start delay between items = `min(260, 2400 / target)` ms. No spoken words for the helper. Not shown when the target is 0.
+- The helper must **never block anything**: the child can pick another card while it plays. If the child answers correctly, the helper is cancelled immediately. If the child answers wrong again, the helper restarts from the first item (no overlapping runs).
+
+### 4.8 End of a chunk (round complete)
+
+- The leaf for this round **fills**: from the faint small state (about opacity 0.45, scale 0.45) to full (opacity 1, scale 1, colour about `#3F9F55`) over 300 ms, together with a **leaf pop**: scale 1 → 1.9 (at 40%) → 1 over 600 ms, plus a **green sparkle burst**.
+- If `JobFrame`'s existing leaf pop already looks the same, keep it. If it differs, do not change it for all jobs. Add parameters (default = today) and use the exact values only here, or report the gap.
+- Existing `round_done` / `all_done` line and sound (do not add new sounds). Elo **Hop**.
+- After the existing 2200 ms: **Slide to next number** (this is the slide into the next round, including the new round label and a reset number trail). After the last round, the existing done panel appears as today.
+
+## 5. New UI element: number trail
+
+A small row of circles directly under the round label pill ("Round 1 of 5 • 0 to 5"), showing the numbers of the current round (6 or 7 circles). Purpose: the child sees progress inside the round (the progress leaves only move every 6 to 7 numbers).
+
+| Part | Exact behaviour |
+|---|---|
+| Size and spacing | circle 30 px (minimum), gap 7 px, centred, numeral bold about 15 px. Must fit 7 circles at 360 px width (also at text scale 1.3: cap the text scale inside the circles). Top margin about 8 px under the pill. |
+| States | **upcoming:** white at about 45% opacity, text `#6D8A6A`. **current:** cream (`AppColors` paper), green text, 2 px green border, scale 1.25. **done:** green fill (about `#3F9F55`), white text. |
+| Change animation | 300 ms with `Cubic(0.3, 1.6, 0.5, 1)` between states (colour, scale). When a new number becomes current, that circle does a **Pop**. |
+| Rules | The current number becomes **done** at the moment of the correct answer (4.6), not before. Resets for every new round. Zero is shown as "0" like the others. |
+| Semantics | decorative, wrap in `ExcludeSemantics`. Not tappable. |
+| Space | Adds about 42 px of height. The stage must still fit at 360x640 (see section 8). If it does not fit, reduce the stage's own top padding, not the trail or the item sizes. |
+
+Make it easy to switch off (a single boolean or constant), because it is the only new UI element and the owner may want to toggle it.
+
+## 6. Text
+
+One new key in **both** `assets/translations/en.json` and `hi.json` under `jobs.count_in_order`:
+
+| Key | en | hi |
+|---|---|---|
+| `counted` | Yes! {number}. Now find the number! | हाँ! {number}। अब नंबर ढूँढो! |
+
+Used only for the bubble after all items are counted (4.4), as **praise** kind. It is **not spoken**. `{number}` follows the same placeholder style as the other keys in this group.
+
+## 7. Reduced motion
+
+With reduced motion on, nothing moves:
+- no Hop, Pop, Shake, Tilt, wave, flip, slide, invite bob, button pulse, sparkle burst, floating numbers, leaf pop, ✓ pop
+- states change **instantly** (lit items, card face, green or orange card colour, trail states, leaf fill)
+- the counting helper (4.7) does not move anything. The audio steps may still play, and a plain, non-moving brief highlight of each item is allowed
+- sounds and voice follow the app's settings as always
+
+## 8. Layout and quality checks
+
+- 360x640, 390x844, 430x932 and a tablet; English and Hindi; text scale 1.3.
+- Number card with long Hindi number words; the 6-column grid with 25 to 30 items. Items must not overlap the trail, the card, or the choices.
+- No overflow stripes. Transforms must not be clipped by parents (use `Clip.none` where a hop needs space above an item or the card).
+- Smooth in profile mode on a mid-range Android phone. If frames drop, reduce nothing in the timings first; optimise painting (`RepaintBoundary`, avoid rebuilding all items per frame, drive items with one controller per effect, not one per item where possible).
+- `dart format`, `flutter analyze` (no new warnings), `flutter test`.
+
+## 9. Conformance checklist (do this before finishing)
+
+If you can run Appendix A in a browser, play it and the Flutter screen side by side and tick each row. If you cannot, check each row against the tables in sections 4 and 5 and against the code in Appendix A, line by line (screen recordings of the Flutter screen are a bonus). Record any deviation.
+
+- [ ] Item invite bob moves to the next item after every count; none for zero
+- [ ] Tap a dim item: Pop + gold burst + floating number + rising note + spoken word
+- [ ] Tap a lit item: Pop + note + word only
+- [ ] All counted: wave, Elo hop, chime, Find button pulse, "counted" bubble (not spoken)
+- [ ] Zero basket wobble + white burst
+- [ ] Find the number: items light in stagger, card flips to "How many?", choices fly up one by one (260 ms + 90 ms steps)
+- [ ] Correct: card turns green and jumps, others fade to 35%, card flips back, ✓ pops after 320 ms, items wave, Elo hops, trail marks done, 1300 ms then slide
+- [ ] Wrong: orange, shake, Elo tilt, gentle wobble, helper counts 1 to N after 700 ms, never blocks input, cancelled on correct
+- [ ] Round end: leaf fills and pops with green burst, Elo hop, 2200 ms then slide into the next round with a reset trail
+- [ ] Number trail states and animation match (section 5)
+- [ ] Speech bubble pops on every change
+- [ ] Tap on Elo: Hop plus two-note chirp
+- [ ] Reduced motion: all static
+- [ ] Durations feel the same as the preview (record both screens and compare clips if you can)
+
+## 10. Tests
+
+- Widget: tapping any dim item lights the next one in order; only the next one has the invite state; after the last one, the Find button's pulse state and the "counted" bubble are set.
+- Widget: tapping an already lit item does not change the count or trigger burst/floating-number.
+- Widget: correct pick marks the trail circle as done and shows the ✓ after the delay; wrong pick shows the orange state and clears it after 700 ms.
+- Widget: wrong pick starts the counting helper; a correct pick afterwards cancels it (no calls after cancel); two wrong picks in a row restart, not overlap.
+- Widget: with `disableAnimations: true`, states change immediately and no movement widgets are running.
+- Unit: stagger helpers (`min(70, 1200/n)`, `min(60, 900/n)`, `min(260, 2400/n)`) for n = 1, 6, 30; pitch ladder rate mapping for k = 0 to 14.
+- Existing tests still pass; `test/job_frame_test.dart` and `test/jungle_motion_test.dart` are not broken.
+
+## 11. Out of scope
+
+- Learning logic, content, difficulty, rewards, routing, ads, premium.
+- Fixing the known issues in context file section 8.
+- The done panel (`CelebrationPanel`), other jobs, new sounds, new packages.
+
+## 12. Deliverable and process
+
+1. Short plan: mapping of each row in section 4 and 5 to existing helpers or new code.
+2. Implement in steps: (a) shared helper parameters, (b) intro animations, (c) quiz animations, (d) round end and slide, (e) number trail, (f) text key, (g) reduced motion, (h) tests.
+3. Final report: files changed, the filled conformance checklist from section 9, every deviation from the preview with a reason, how to test by hand (context file section 11 plus these animations), and anything not verified on a real device.
+
+If the real code makes part of this impossible, **do not silently change the animation**. Choose the closest safe option, keep the logic unchanged, and list it in the report.
+
+
+---
+
+## Appendix A: source of the approved preview (`number_cards_preview.html`)
+
+This is a browser mock, not Flutter. Use it only as the reference for **what moves, how far, how long, and in which order**. Layout sizes, fonts, emoji and the mascot drawing in it are approximations; in the app keep the existing art, sizes and colours (except the values given in sections 4 and 5). Web Audio tones and `speechSynthesis` in it stand for the app's existing `JungleSound` and `RangerVoice`.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Number Cards animation preview</title>
+<meta name="claude:search" content="Playable preview of a kids number learning screen with numbers 0 to 30. Tap items to count in order, then pick the right number card. Shows bouncy, gentle animations for counting, correct and wrong answers, a number trail and round changes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1d14;--paper:#fff7e6;--wood:#b98b4a;--wood-d:#8a6532;--green:#2a8049;--green-d:#1b5a33;--bg:#0c1228;--text:#f3ecd9}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:"Baloo 2",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:100vh;padding:8px 8px max(8px,env(safe-area-inset-bottom,0px));padding-top:max(8px,env(safe-area-inset-top,0px));color-scheme:dark}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:430px}
+.chip{background:#243257;color:var(--text);border:2px solid transparent;border-radius:16px;padding:3px 10px;font:800 13px "Baloo 2",system-ui;cursor:pointer}
+.chip.on{border-color:#ffe066}.chip.m{background:#2a8049}
+.phone{position:relative;width:min(390px,100%);height:min(800px,calc(100dvh - 92px));min-height:660px;overflow:hidden;border-radius:28px;background:linear-gradient(#a8e4ef,#c8eedd 32%,#8fd07c 50%,#7bc050);display:flex;flex-direction:column;color:var(--ink);user-select:none;touch-action:manipulation}
+.bg{position:absolute;inset:0;pointer-events:none}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px 14px 0}
+.round{width:46px;height:46px;border-radius:50%;background:var(--paper);border:3px solid var(--wood);display:grid;place-items:center;font-size:21px;color:var(--wood-d);cursor:pointer}
+.leaves{display:flex;gap:16px}
+.leaf{width:34px;height:18px;border-radius:0 100% 0 100%;background:#6fd08c;opacity:.45;transform:scale(.45);transition:opacity .3s,transform .3s}
+.leaf.on{opacity:1;transform:scale(1);background:#3f9f55}
+.mission{position:relative;display:flex;gap:10px;align-items:center;padding:6px 14px 0}
+.elo{width:62px;flex:none;cursor:pointer;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.elo svg{width:100%;overflow:visible}
+@keyframes breathe{50%{transform:scaleY(1.025)}}
+.bubble{flex:1;background:var(--paper);border:3px solid var(--wood);border-radius:22px;padding:10px 14px;font-weight:800;font-size:18px;line-height:1.2;min-height:62px;display:flex;align-items:center;transition:background .3s}
+.bubble.hint{background:#ffe2b8}.bubble.praise{background:#d2ebbf}
+.pill{position:relative;align-self:center;margin-top:8px;background:var(--paper);border:3px solid var(--wood);border-radius:24px;padding:3px 24px;font-weight:800;font-size:19px;color:var(--green);box-shadow:0 6px 12px rgba(0,0,0,.12)}
+.trail{position:relative;display:flex;justify-content:center;gap:7px;margin-top:8px;min-height:34px}
+.trail.off{display:none}
+.st{min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(255,255,255,.45);color:#6d8a6a;border:2px solid transparent;transition:all .3s cubic-bezier(.3,1.6,.5,1)}
+.st.done{background:#3f9f55;color:#fff}
+.st.cur{background:var(--paper);color:var(--green);border-color:var(--green);transform:scale(1.25)}
+.main{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 12px 0;perspective:700px;min-height:0}
+.card{position:relative;width:100%;height:118px;background:var(--paper);border:5px solid var(--wood);border-radius:36px;display:flex;align-items:center;justify-content:center;gap:18px;box-shadow:0 10px 18px rgba(0,0,0,.14)}
+.num{font-size:84px;font-weight:800;color:var(--green);line-height:1}
+.word{font-size:36px;font-weight:800}
+.how{font-size:40px;font-weight:800}
+.tick{position:absolute;right:-6px;top:-10px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;border:3px solid var(--paper);display:grid;place-items:center;font-weight:800;font-size:22px;transform:scale(0)}
+.field{flex:1;display:grid;place-content:center;gap:8px;width:100%;min-height:0}
+.item{display:grid;place-items:center;cursor:pointer;opacity:.28;transform:scale(.9);transition:opacity .18s,transform .18s}
+.item.lit{opacity:1;transform:scale(1)}
+.item.invite{animation:inv 1.8s ease-in-out infinite}
+@keyframes inv{50%{transform:translateY(-6px) scale(.98);opacity:.5}}
+.zero{width:240px;height:170px;border:4px dashed rgba(185,139,74,.7);border-radius:44px;background:rgba(255,255,255,.12);display:grid;place-items:center;align-content:center;cursor:pointer;font-size:56px;margin:auto}
+.zero b{font-size:22px}
+.choices{display:flex;gap:8px;padding:0 10px;height:94px;align-items:center;visibility:hidden;position:relative}
+.choices.show{visibility:visible}
+.ch{flex:1;height:88px;background:var(--paper);border:4px solid var(--wood);border-radius:24px;font:800 40px "Baloo 2",system-ui;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--wood-d);transition:background .2s,border-color .2s}
+.ch:active{transform:translateY(3px);box-shadow:0 2px 0 var(--wood-d)}
+.ch.good{background:#bfe8b0;border-color:var(--green)}
+.ch.bad{background:#ffd7a8;border-color:#e08a2a}
+.acts{position:relative;display:flex;justify-content:center;gap:12px;padding:8px 14px max(16px,env(safe-area-inset-bottom,0px))}
+.btn{height:60px;padding:0 24px;border:0;border-radius:30px;background:var(--green);color:#fff;font:800 22px "Baloo 2",system-ui;box-shadow:0 6px 0 var(--green-d);cursor:pointer;display:flex;align-items:center;gap:10px;flex:1;justify-content:center;white-space:nowrap}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-d)}
+.btn.pulse{animation:pls 2.2s ease-in-out infinite}
+@keyframes pls{0%,75%,100%{transform:scale(1)}88%{transform:scale(1.04)}}
+.spk{position:absolute;pointer-events:none;z-index:9;font-size:16px;line-height:1}
+.fl{position:absolute;pointer-events:none;z-index:9;font-weight:800;font-size:28px;color:var(--green);text-shadow:0 2px 0 #fff}
+.over{position:absolute;inset:0;background:rgba(10,30,20,.6);display:none;place-items:center;z-index:20;text-align:center;padding:24px}
+.over.show{display:grid}
+.over div{background:var(--paper);border:5px solid var(--wood);border-radius:30px;padding:22px;font-weight:800;font-size:22px}
+.rm *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.item.invite,.btn.pulse,.elo{animation:none}}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <button class="chip m" id="restart">↺ Restart</button>
+  <span id="rchips" class="ctl" style="gap:4px"></span>
+  <button class="chip on" id="snd">🔊 Awaaz</button>
+  <button class="chip on" id="trl">Number trail (naya)</button>
+  <button class="chip" id="rmb">Reduced motion</button>
+</div>
+
+<div class="phone" id="phone">
+  <svg class="bg" viewBox="0 0 390 800" preserveAspectRatio="none"><circle cx="10" cy="140" r="70" fill="#ffe066" opacity=".8"/><g fill="#fff" opacity=".85"><ellipse cx="320" cy="120" rx="80" ry="34"/><ellipse cx="350" cy="100" rx="40" ry="30"/><ellipse cx="260" cy="320" rx="46" ry="20" opacity=".6"/></g><path d="M0 560 Q100 500 200 540 T390 520 V800 H0Z" fill="#a3d561" opacity=".9"/><path d="M0 700 Q120 660 240 690 T390 680 V800 H0Z" fill="#6fb347" opacity=".9"/></svg>
+  <div class="top"><div class="round" id="back">←</div><div class="leaves" id="leaves"></div><div class="round" id="spk">🔊</div></div>
+  <div class="mission"><div class="elo" id="elo"></div><div class="bubble" id="bubble"></div></div>
+  <div class="pill" id="pill"></div>
+  <div class="trail" id="trail"></div>
+  <div class="main" id="main">
+    <div class="card" id="card"><div id="face" style="display:flex;align-items:center;gap:18px"></div><div class="tick" id="tick">✓</div></div>
+    <div class="field" id="field"></div>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="acts"><button class="btn" id="hear">🔊 Hear again</button><button class="btn" id="find">→ Find the number</button></div>
+  <div class="over" id="over"><div>🎉 Yahan celebration panel aayega<br><small style="font-weight:600">(alag celebration task)</small><br><br><button class="chip m" id="again">↺ Play again</button></div></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var W=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three","Twenty-four","Twenty-five","Twenty-six","Twenty-seven","Twenty-eight","Twenty-nine","Thirty"];
+var EM=["🍎","🍌","🐟","⭐","🍪","🎈","🌸","🐞","🍓","🦋","🍇","🐥","🌻","🍒","🐸","🍊","🐝","🍋","🐢","🎁","🍉","🐠","🌼","🍩","🐞","🥕","🍄","🐰","🍍","🧸","⚽"];
+var CH=[],n=0;[6,6,6,6,7].forEach(function(c){var a=[];for(var i=0;i<c;i++)a.push(n++);CH.push(a)});
+var S={round:0,idx:0,t:0,intro:true,rev:0,solved:false,busy:false,snd:true,rm:false,first:true,done:[]};
+var timers=[],phone=$("phone");
+function at(ms,f){timers.push(setTimeout(f,ms))}
+function an(el,kf,o){if(S.rm||!el||!el.animate)return{finished:Promise.resolve()};return el.animate(kf,o)}
+
+/* audio */
+var ac=null;
+function tone(f,d,v,ty){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(v||.14,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function say(t){if(!S.snd)return;try{var u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.15;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+var PENT=[523,587,659,784,880,988,1047];
+function sPop(k){tone(PENT[k%PENT.length],.25,.14)}
+function sRight(){tone(523,.2,.14);setTimeout(function(){tone(659,.2,.14)},110);setTimeout(function(){tone(784,.35,.14)},220)}
+function sTry(){tone(330,.25,.09);setTimeout(function(){tone(262,.3,.08)},160)}
+
+/* mascot */
+var ELO='<svg viewBox="0 0 150 170"><ellipse cx="75" cy="160" rx="40" ry="6" fill="#000" fill-opacity=".12"/><rect x="54" y="136" width="9" height="14" fill="#fff"/><rect x="88" y="136" width="9" height="14" fill="#fff"/><ellipse cx="58" cy="152" rx="17" ry="8" fill="#d93a2c"/><ellipse cx="94" cy="152" rx="17" ry="8" fill="#d93a2c"/><path d="M46 100 Q28 112 30 128" fill="none" stroke="#e84a3c" stroke-width="8" stroke-linecap="round"/><circle cx="30" cy="132" r="9" fill="#fff"/><path d="M106 98 Q124 110 122 126" fill="none" stroke="#e84a3c" stroke-width="8" stroke-linecap="round"/><circle cx="122" cy="130" r="9" fill="#fff"/><ellipse cx="76" cy="84" rx="37" ry="52" transform="rotate(-8 76 84)" fill="#e84a3c"/><path d="M42 100 Q76 132 112 96 L106 86 Q76 114 48 90Z" fill="#f2b632"/><ellipse cx="64" cy="62" rx="9" ry="11" fill="#fff"/><ellipse cx="88" cy="60" rx="9" ry="11" fill="#fff"/><circle cx="66" cy="64" r="4.5" fill="#1a1a1a"/><circle cx="90" cy="62" r="4.5" fill="#1a1a1a"/><path d="M60 80 Q78 104 98 78Z" fill="#7b1d14"/><ellipse cx="76" cy="36" rx="30" ry="7" fill="#d9a455"/><path d="M55 34 C57 12 96 12 98 34Z" fill="#e6b868"/><circle cx="76" cy="22" r="4" fill="#3aa35a"/></svg>';
+$("elo").innerHTML=ELO;
+function hop(el){an(el,[{transform:"translateY(0) scale(1)"},{transform:"translateY(-24px) scale(.94,1.1)",offset:.4},{transform:"translateY(0) scale(1.08,.92)",offset:.75},{transform:"none"}],{duration:520,easing:"ease-out"})}
+
+/* effects */
+function pos(el){var a=el.getBoundingClientRect(),p=phone.getBoundingClientRect();return{x:a.left-p.left+a.width/2,y:a.top-p.top+a.height/2}}
+function burst(el,col){if(S.rm)return;var c=pos(el);for(var i=0;i<7;i++){var s=document.createElement("div");s.className="spk";s.textContent="✦";s.style.left=c.x-8+"px";s.style.top=c.y-8+"px";s.style.color=col||"#ffd23f";phone.appendChild(s);var a=i/7*6.283,d=34+Math.random()*18;s.animate([{transform:"translate(0,0) scale(.4)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+Math.sin(a)*d+"px) scale(1.1)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=function(){this.effect.target.remove()}}}
+function floatNum(el,txt){if(S.rm)return;var c=pos(el),d=document.createElement("div");d.className="fl";d.textContent=txt;d.style.left=c.x-8+"px";d.style.top=c.y-52+"px";phone.appendChild(d);d.animate([{transform:"translateY(8px) scale(.5)",opacity:0},{transform:"translateY(-6px) scale(1.2)",opacity:1,offset:.3},{transform:"translateY(-34px) scale(1)",opacity:0}],{duration:900,easing:"ease-out"}).onfinish=function(){d.remove()}}
+function popEl(el){an(el,[{transform:"scale(.9) rotate(0)"},{transform:"scale(1.38) rotate(-8deg)",offset:.45},{transform:"scale(.96) rotate(3deg)",offset:.75},{transform:"scale(1) rotate(0)"}],{duration:420,easing:"ease-out"})}
+function shake(el){an(el,[{transform:"translateX(0)"},{transform:"translateX(-9px)"},{transform:"translateX(8px)"},{transform:"translateX(-5px)"},{transform:"translateX(0)"}],{duration:380})}
+
+/* ui pieces */
+function bubble(txt,kind){var b=$("bubble");b.textContent=txt;b.className="bubble"+(kind?" "+kind:"");an(b,[{transform:"scale(.94)",opacity:.6},{transform:"scale(1)",opacity:1}],{duration:260,easing:"cubic-bezier(.3,1.6,.5,1)"})}
+function mission(){var c=CH[S.round];return"Round "+(S.round+1)+": learn numbers "+c[0]+" to "+c[c.length-1]+"."}
+function leaves(){var l=$("leaves");l.innerHTML="";for(var i=0;i<5;i++){var d=document.createElement("i");d.className="leaf"+(S.done[i]?" on":"");l.appendChild(d)}}
+function trail(){var t=$("trail");t.innerHTML="";CH[S.round].forEach(function(v,i){var d=document.createElement("div");d.className="st"+(i<S.idx||(i===S.idx&&S.solved)?" done":i===S.idx?" cur":"");d.textContent=v;t.appendChild(d)})}
+function numFace(){return'<b class="num">'+S.t+'</b><span class="word">'+W[S.t]+'</span>'}
+function flip(html){var c=$("card");if(S.rm){$("face").innerHTML=html;return}an(c,[{transform:"rotateX(0)"},{transform:"rotateX(90deg)"}],{duration:150}).finished.then(function(){$("face").innerHTML=html;an(c,[{transform:"rotateX(-90deg)"},{transform:"rotateX(0)"}],{duration:260,easing:"cubic-bezier(.3,1.5,.5,1)"})})}
+function items(){return[].slice.call($("field").querySelectorAll(".item"))}
+function invite(){items().forEach(function(e){e.classList.remove("invite")});if(S.intro&&S.t>0&&S.rev<S.t)items()[S.rev].classList.add("invite")}
+function wave(done){items().forEach(function(e,i){setTimeout(function(){hop(e)},i*Math.min(70,1200/S.t))});if(done)done()}
+
+function buildField(){
+  var f=$("field");f.innerHTML="";var t=S.t;
+  if(t===0){f.innerHTML='<div class="zero" id="zero"><span id="bk">🧺</span><b>nothing</b></div>';$("zero").onclick=function(){an($("bk"),[{transform:"rotate(0)"},{transform:"rotate(-14deg)"},{transform:"rotate(12deg)"},{transform:"rotate(-6deg)"},{transform:"rotate(0)"}],{duration:520});burst($("bk"),"#fff");tone(392,.25,.1);say("Nothing")};return}
+  var cols=t<=3?t:t<=12?4:6,size=t<=3?76:t<=12?62:46,em=EM[(t*3+S.round)%31];
+  f.style.gridTemplateColumns="repeat("+cols+","+size+"px)";
+  for(var i=0;i<t;i++){(function(i){var d=document.createElement("div");d.className="item";d.style.cssText="width:"+size+"px;height:"+size+"px;font-size:"+size*.7+"px";d.textContent=em;d.onclick=function(){tap(i)};f.appendChild(d)})(i)}
+}
+function setQuiz(on){$("choices").classList.toggle("show",on);$("find").style.display=on?"none":"flex";$("find").classList.remove("pulse")}
+
+/* flow */
+function start(){
+  S.intro=true;S.solved=false;S.rev=0;S.t=CH[S.round][S.idx];
+  $("pill").textContent="Round "+(S.round+1)+" of 5  •  "+CH[S.round][0]+" to "+CH[S.round][CH[S.round].length-1];
+  $("face").innerHTML=numFace();$("tick").style.transform="scale(0)";
+  buildField();setQuiz(false);trail();leaves();invite();
+  var cur=$("trail").querySelector(".cur");if(cur)popEl(cur);
+  bubble(mission());
+  var intro=S.t>0?W[S.t]+"! This is number "+S.t+". Tap each item and count with me.":"Zero! This is number 0. Zero means nothing is here.";
+  if(S.first){intro="Let's learn numbers! Round 1. Numbers 0 to 5. "+intro;S.first=false}
+  S.speech=intro;at(350,function(){say(intro)});
+}
+function slide(fn){var m=$("main");an(m,[{transform:"translateX(0)",opacity:1},{transform:"translateX(-40px)",opacity:0}],{duration:180}).finished.then(function(){fn();an(m,[{transform:"translateX(50px)",opacity:0},{transform:"translateX(0)",opacity:1}],{duration:320,easing:"cubic-bezier(.3,1.4,.5,1)"})})}
+
+function tap(i){
+  if(S.busy||!S.intro)return;var its=items();
+  if(i<S.rev){popEl(its[i]);sPop(i);say(W[i+1]);return}
+  var k=S.rev;S.rev++;var e=its[k];e.classList.add("lit");popEl(e);burst(e);floatNum(e,k+1);sPop(k);say(W[k+1]);
+  invite();
+  if(S.rev===S.t){at(450,function(){wave();hop($("elo"));tone(1047,.4,.1);$("find").classList.add("pulse");bubble("Yes! "+S.t+". Now find the number!","praise")})}
+}
+function quiz(){
+  if(!S.intro||S.busy)return;S.intro=false;
+  items().forEach(function(e,i){setTimeout(function(){if(!e.classList.contains("lit")){e.classList.add("lit");popEl(e)}},i*Math.min(60,900/S.t))});
+  flip('<span class="how">How many?</span>');setQuiz(true);bubble(mission());invite();
+  var c=$("choices");c.innerHTML="";var set=[S.t],cand=[];
+  for(var d=-3;d<=3;d++){var v=S.t+d;if(d&&v>=0&&v<=30)cand.push(v)}
+  cand.sort(function(){return Math.random()-.5});set=set.concat(cand.slice(0,3));
+  for(var z=0;set.length<4;z++)if(set.indexOf(z)<0)set.push(z);
+  set.sort(function(){return Math.random()-.5});
+  set.forEach(function(v,i){var b=document.createElement("button");b.className="ch";b.textContent=v;b.onclick=function(){pick(v,b)};c.appendChild(b);an(b,[{transform:"translateY(70px) scale(.7)",opacity:0},{transform:"translateY(-8px) scale(1.05)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:480,delay:260+i*90,easing:"ease-out",fill:"backwards"})});
+  S.speech="How many do you see? Tap the right number.";at(300,function(){say(S.speech)});
+}
+function pick(v,b){
+  if(S.intro||S.solved||S.busy)return;
+  if(v===S.t){
+    S.solved=true;b.classList.add("good");sRight();burst(b,"#ffd23f");
+    an(b,[{transform:"translateY(0) scale(1)"},{transform:"translateY(-26px) scale(1.18)",offset:.4},{transform:"translateY(0) scale(1.05)"}],{duration:520,easing:"ease-out"});
+    [].forEach.call($("choices").children,function(o){if(o!==b)an(o,[{opacity:1,transform:"scale(1)"},{opacity:.35,transform:"scale(.9)"}],{duration:300,fill:"forwards"})});
+    flip(numFace());at(320,function(){an($("tick"),[{transform:"scale(0) rotate(-40deg)"},{transform:"scale(1.3) rotate(8deg)",offset:.6},{transform:"scale(1) rotate(0)"}],{duration:450,fill:"forwards"});$("tick").style.transform="scale(1)"});
+    wave();hop($("elo"));trail();bubble("Yes! "+S.t+". "+W[S.t]+".","praise");say("Yes! "+S.t+". "+W[S.t]);
+    at(1300,next);
+  }else{
+    b.classList.add("bad");shake(b);sTry();at(700,function(){b.classList.remove("bad")});
+    an($("elo"),[{transform:"rotate(0)"},{transform:"rotate(-8deg)"},{transform:"rotate(5deg)"},{transform:"rotate(0)"}],{duration:420});
+    an($("field"),[{transform:"translateX(0)"},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"translateX(0)"}],{duration:300});
+    bubble("Not "+v+". Count again.","hint");say("Not "+v+". Count again.");
+    // gentle helper: count the items one by one
+    if(S.t>0)items().forEach(function(e,i){setTimeout(function(){hop(e);floatNum(e,i+1);sPop(i)},700+i*Math.min(260,2400/S.t))});
+  }
+}
+function next(){
+  S.idx++;
+  if(S.idx<CH[S.round].length){slide(function(){$("choices").innerHTML="";start()});return}
+  // round complete
+  S.busy=true;S.done[S.round]=true;var lf=$("leaves").children[S.round];lf.classList.add("on");popEl(lf);an(lf,[{transform:"scale(1)"},{transform:"scale(1.9)",offset:.4},{transform:"scale(1)"}],{duration:600});burst(lf,"#6fd08c");
+  var last=S.round===4;sRight();
+  bubble(last?"Great! All rounds complete. You learned numbers from 0 to 30!":"Great! Round "+(S.round+1)+" complete. Now round "+(S.round+2)+".","praise");say(last?"Great! All rounds complete!":"Great! Round "+(S.round+1)+" complete.");
+  hop($("elo"));
+  at(2200,function(){
+    if(last){$("over").classList.add("show");return}
+    slide(function(){S.round++;S.idx=0;S.busy=false;$("choices").innerHTML="";start()});
+  });
+}
+function reset(r){
+  timers.forEach(clearTimeout);timers=[];$("over").classList.remove("show");
+  S.round=r||0;S.idx=0;S.busy=false;S.first=(r||0)===0;S.done=[];for(var i=0;i<(r||0);i++)S.done[i]=true;
+  $("choices").innerHTML="";start();
+}
+
+/* controls */
+for(var k=1;k<=5;k++)(function(k){var b=document.createElement("button");b.className="chip";b.textContent="R"+k;b.onclick=function(){reset(k-1)};$("rchips").appendChild(b)})(k);
+$("restart").onclick=function(){reset(0)};$("again").onclick=function(){reset(0)};
+$("snd").onclick=function(){S.snd=!S.snd;this.classList.toggle("on",S.snd);this.textContent=(S.snd?"🔊":"🔈")+" Awaaz";if(!S.snd)try{speechSynthesis.cancel()}catch(e){}};
+$("trl").onclick=function(){this.classList.toggle("on");$("trail").classList.toggle("off")};
+$("rmb").onclick=function(){S.rm=!S.rm;this.classList.toggle("on",S.rm);phone.classList.toggle("rm",S.rm)};
+$("hear").onclick=$("spk").onclick=function(){say(S.speech);an($("spk"),[{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:350})};
+$("find").onclick=quiz;
+$("elo").onclick=function(){hop(this);tone(659,.15,.1);setTimeout(function(){tone(880,.2,.1)},110)};
+reset(0);
+})();
+</script>
+</body>
+</html>
+
+```

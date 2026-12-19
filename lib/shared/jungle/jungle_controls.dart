@@ -38,7 +38,7 @@ class _PlankButtonState extends State<PlankButton> {
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
     final ink = enabled ? widget.ink : AppColors.textSecondary;
-    final size = widget.big ? 22.0 : 18.0;
+    final size = widget.big ? 22.0 : 22.0;
     return Semantics(
       button: true,
       enabled: enabled,
@@ -69,24 +69,39 @@ class _PlankButtonState extends State<PlankButton> {
             ],
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              if (widget.icon != null) ...[
-                Icon(widget.icon, color: ink, size: size + 4),
-                const SizedBox(width: 8),
-              ],
               Flexible(
                 child: Text(
                   widget.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.button.copyWith(
+                  style: AppTypography.extraBold.copyWith(
                     color: ink,
                     fontSize: size,
                   ),
                 ),
               ),
+              if (widget.icon != null) ...[
+                const SizedBox(width: 8),
+                // Icon(widget.icon, color: ink, size: size + 4),
+                Container(
+                  width: size + 16,
+                  height: size + 16,
+                  decoration: const BoxDecoration(
+                    color: Colors.white30,
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    widget.icon,
+                    color: Colors.white,
+                    size: size + 4,
+                    weight: 900, 
+                  ),
+                ),
+              ],
             ],
           ),
         ),
