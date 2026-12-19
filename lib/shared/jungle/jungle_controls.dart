@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_typography.dart';
+import 'jungle_motion.dart';
 
 /// A chunky wooden or leafy button that presses down when tapped.
 class PlankButton extends StatefulWidget {
@@ -32,11 +33,6 @@ class PlankButton extends StatefulWidget {
 
 class _PlankButtonState extends State<PlankButton> {
   static const double _depth = 5;
-  bool _down = false;
-
-  void _press(bool down) {
-    if (widget.onTap != null) setState(() => _down = down);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,17 +45,14 @@ class _PlankButtonState extends State<PlankButton> {
       label: widget.label,
       excludeSemantics: true,
       onTap: widget.onTap,
-      child: GestureDetector(
-        onTapDown: (_) => _press(true),
-        onTapUp: (_) => _press(false),
-        onTapCancel: () => _press(false),
+      child: Squishy(
         onTap: widget.onTap,
+        pressDown: true,
+        tapSound: true,
+        haptic: true,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 70),
-          margin: EdgeInsets.only(
-            top: _down ? _depth : 0,
-            bottom: _down ? 0 : _depth,
-          ),
+          margin: const EdgeInsets.only(bottom: _depth),
           padding: EdgeInsets.symmetric(
             horizontal: widget.big ? 28 : 20,
             vertical: widget.big ? 13 : 10,
@@ -71,7 +64,7 @@ class _PlankButtonState extends State<PlankButton> {
             boxShadow: [
               BoxShadow(
                 color: enabled ? widget.edge : AppColors.disabled,
-                offset: Offset(0, _down ? 0 : _depth),
+                offset: const Offset(0, _depth),
               ),
             ],
           ),
@@ -128,15 +121,16 @@ class RoundButton extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       onTap: onTap,
-      child: Material(
-        color: color,
-        shape: const CircleBorder(
-          side: BorderSide(color: AppColors.plankDark, width: 2.5),
-        ),
-        elevation: 2,
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
+      child: Squishy(
+        onTap: onTap,
+        tapSound: true,
+        haptic: true,
+        child: Material(
+          color: color,
+          shape: const CircleBorder(
+            side: BorderSide(color: AppColors.plankDark, width: 2.5),
+          ),
+          elevation: 2,
           child: SizedBox.square(
             dimension: 48,
             child: Icon(icon, color: ink, size: 26),

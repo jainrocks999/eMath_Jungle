@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,6 +11,7 @@ import '../../core/services/parent_controls_service.dart';
 import '../../core/services/reward_progress_service.dart';
 import '../../shared/jungle/jungle_art.dart';
 import '../../shared/jungle/jungle_controls.dart';
+import '../../shared/jungle/jungle_motion.dart';
 import '../../shared/jungle/jungle_stage.dart';
 import '../../shared/widgets/bottom_banner_layout.dart';
 import 'celebration/celebration_panel.dart';
@@ -49,7 +51,47 @@ class JobFrame extends StatelessWidget {
                   Expanded(
                     child: Wobble(
                       count: session.wobbles,
-                      child: JungleStage(builder: stage),
+                      child: JungleStage(
+                        builder: (context, size) => AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 250),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          layoutBuilder: (current, previous) => Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              for (final child in previous) child,
+                              if (current != null) current,
+                            ],
+                          ),
+                          transitionBuilder: (child, animation) {
+                            final isIncoming =
+                                child.key == ValueKey(session.round);
+                            if (JungleMotion.still(context)) {
+                              return child;
+                            }
+                            final offset = isIncoming
+                                ? Tween<Offset>(
+                                    begin: const Offset(0.12, 0),
+                                    end: Offset.zero,
+                                  ).animate(animation)
+                                : Tween<Offset>(
+                                    begin: Offset.zero,
+                                    end: const Offset(-0.12, 0),
+                                  ).animate(animation);
+                            return SlideTransition(
+                              position: offset,
+                              child: FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: KeyedSubtree(
+                            key: ValueKey(session.round),
+                            child: stage(context, size),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   if (actions.isNotEmpty)
@@ -60,7 +102,12 @@ class JobFrame extends StatelessWidget {
                         children: [
                           for (var i = 0; i < actions.length; i++) ...[
                             if (i > 0) const SizedBox(width: 12),
-                            Flexible(child: actions[i]),
+                            Flexible(
+                              child: PopIn(
+                                delay: Duration(milliseconds: i * 60),
+                                child: actions[i],
+                              ),
+                            ),
                           ],
                         ],
                       ),
@@ -76,13 +123,41 @@ class JobFrame extends StatelessWidget {
   }
 }
 
-class _TopRow extends StatelessWidget {
+class _TopRow extends StatefulWidget {
   const _TopRow({required this.session});
 
   final JobSession session;
 
   @override
+  State<_TopRow> createState() => _TopRowState();
+}
+
+class _TopRowState extends State<_TopRow> with SingleTickerProviderStateMixin {
+  late final AnimationController _speaker = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 750));
+  bool _speaking = false;
+
+  @override
+  void dispose() {
+    _speaker.dispose();
+    super.dispose();
+  }
+
+  void _announce() {
+    widget.session.announce();
+    if (JungleMotion.still(context)) return;
+    setState(() => _speaking = true);
+    _speaker.forward(from: 0).then((_) {
+      if (!mounted) return;
+      Future<void>.delayed(const Duration(milliseconds: 750), () {
+        if (mounted) setState(() => _speaking = false);
+      });
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final session = widget.session;
     final done = session.finished
         ? session.rounds
         : session.round + (session.busy ? 1 : 0);
@@ -105,22 +180,56 @@ class _TopRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var i = 0; i < session.rounds; i++)
-                    AnimatedOpacity(
-                      duration: const Duration(milliseconds: 300),
-                      opacity: i < done ? 1 : 0.32,
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 3),
-                        child: JungleArt('leaf', width: 32, height: 26),
+                    TweenAnimationBuilder<double>(
+                      key: ValueKey('leaf-$i-${i < done}'),
+                      tween: Tween(
+                        begin: i < done ? 0.6 : 0.32,
+                        end: i < done ? 1 : 0.32,
+                      ),
+                      duration: JungleMotion.pop,
+                      curve: JungleMotion.popCurve,
+                      builder: (context, scale, child) => Transform.scale(
+                        scale: scale,
+                        child: Opacity(
+                          opacity: i < done ? 1 : 0.32,
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              const Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 3),
+                                child: JungleArt('leaf', width: 32, height: 26),
+                              ),
+                              if (i == done - 1 && i < session.rounds)
+                                Positioned(
+                                  left: 10,
+                                  top: -8,
+                                  child: SparkleBurst(
+                                    size: 36,
+                                    particleCount: 3,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                 ],
               ),
             ),
           ),
-          RoundButton(
-            icon: Icons.volume_up_rounded,
-            label: context.tr('jobs.hear_again'),
-            onTap: session.announce,
+          AnimatedBuilder(
+            animation: _speaker,
+            builder: (context, child) {
+              final pulse = _speaking
+                  ? 1 + 0.08 * (1 - (_speaker.value - 0.5).abs() * 2)
+                  : 1.0;
+              return Transform.scale(scale: pulse, child: child);
+            },
+            child: RoundButton(
+              icon: Icons.volume_up_rounded,
+              label: context.tr('jobs.hear_again'),
+              onTap: _announce,
+            ),
           ),
         ],
       ),
@@ -128,13 +237,55 @@ class _TopRow extends StatelessWidget {
   }
 }
 
-class _SpeechRow extends StatelessWidget {
+class _SpeechRow extends StatefulWidget {
   const _SpeechRow({required this.session});
 
   final JobSession session;
 
   @override
+  State<_SpeechRow> createState() => _SpeechRowState();
+}
+
+class _SpeechRowState extends State<_SpeechRow>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _tilt = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 500),
+  );
+  int _lastWobbles = 0;
+
+  @override
+  void didUpdateWidget(covariant _SpeechRow oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.session.wobbles != _lastWobbles &&
+        !JungleMotion.still(context)) {
+      _lastWobbles = widget.session.wobbles;
+      _tilt.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _tilt.dispose();
+    super.dispose();
+  }
+
+  void _repeatMission() {
+    widget.session.say(widget.session.spokenMission(context));
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final session = widget.session;
+    final text = session.note ?? session.mission(context);
+    final fill = session.noteKind == JobNoteKind.hint
+        ? AppColors.clayLight
+        : session.noteKind == JobNoteKind.praise
+            ? AppColors.primaryLight
+            : AppColors.paper;
+    final textColor = session.noteKind == JobNoteKind.hint
+        ? AppColors.textPrimary
+        : AppColors.textPrimary;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
       child: Center(
@@ -142,7 +293,36 @@ class _SpeechRow extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 720),
           child: Row(
             children: [
-              Laal(size: 68, cheering: session.busy),
+              AnimatedBuilder(
+                animation: _tilt,
+                builder: (context, child) {
+                  final t = _tilt.value;
+                  final angle = JungleMotion.still(context)
+                      ? 0.0
+                      : -0.08 * math.sin(t * math.pi * 2);
+                  return Transform.rotate(angle: angle, child: child);
+                },
+                child: Semantics(
+                  button: true,
+                  label: context.tr('jobs.hear_again'),
+                  onTap: _repeatMission,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      HopOnTap(
+                        onTap: _repeatMission,
+                        child: Laal(size: 68, cheering: session.busy),
+                      ),
+                      if (session.busy)
+                        const Positioned(
+                          left: 20,
+                          top: -12,
+                          child: SparkleBurst(size: 48, particleCount: 6),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Container(
@@ -151,7 +331,7 @@ class _SpeechRow extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.paper,
+                    color: fill,
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(6),
                       topRight: Radius.circular(22),
@@ -160,14 +340,29 @@ class _SpeechRow extends StatelessWidget {
                     ),
                     border: Border.all(color: AppColors.plankDark, width: 2.5),
                   ),
-                  child: Text(
-                    session.note ?? session.mission(context),
-                    style: AppTypography.bodyStrong.copyWith(
-                      fontSize: 17,
-                      height: 1.2,
-                      color: session.busy
-                          ? AppColors.primary
-                          : AppColors.textPrimary,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    switchInCurve: Curves.easeOut,
+                    transitionBuilder: (child, animation) {
+                      if (JungleMotion.still(context)) return child;
+                      return ScaleTransition(
+                        scale: Tween<double>(begin: 0.9, end: 1).animate(
+                          animation,
+                        ),
+                        child: FadeTransition(
+                          opacity: animation,
+                          child: child,
+                        ),
+                      );
+                    },
+                    child: Text(
+                      text,
+                      key: ValueKey(text),
+                      style: AppTypography.bodyStrong.copyWith(
+                        fontSize: 17,
+                        height: 1.2,
+                        color: textColor,
+                      ),
                     ),
                   ),
                 ),

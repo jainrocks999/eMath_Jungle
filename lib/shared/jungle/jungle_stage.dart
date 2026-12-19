@@ -98,7 +98,7 @@ class Wobble extends StatelessWidget {
       tween: Tween(begin: count == 0 ? 1 : 0, end: 1),
       duration: const Duration(milliseconds: 420),
       builder: (context, t, child) => Transform.translate(
-        offset: Offset(math.sin(t * math.pi * 5) * 9 * (1 - t), 0),
+        offset: Offset(math.sin(t * math.pi * 5) * 6 * (1 - t), 0),
         child: child,
       ),
       child: child,

@@ -13,6 +13,7 @@ import '../../core/services/daily_rescue_service.dart';
 import '../../core/services/jungle_garden_service.dart';
 import '../../core/services/reward_progress_service.dart';
 import '../../shared/jungle/jungle_art.dart';
+import '../../shared/jungle/jungle_motion.dart';
 import '../../shared/jungle/jungle_sound.dart';
 import '../../shared/widgets/parental_gate.dart';
 import '../jobs/job_catalog.dart';
@@ -269,31 +270,17 @@ class _Pressable extends StatefulWidget {
 }
 
 class _PressableState extends State<_Pressable> {
-  bool _down = false;
-
-  void _set(bool down) {
-    if (_down != down) setState(() => _down = down);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       button: true,
       label: widget.label,
       excludeSemantics: true,
       onTap: widget.onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => _set(true),
-        onTapCancel: () => _set(false),
-        onTapUp: (_) => _set(false),
+      child: Squishy(
+        pressDown: true,
         onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: still ? Duration.zero : const Duration(milliseconds: 70),
-          transform: Matrix4.translationValues(0, _down && !still ? 3 : 0, 0),
-          child: widget.child,
-        ),
+        child: widget.child,
       ),
     );
   }
@@ -417,7 +404,6 @@ class _ProfileChip extends StatelessWidget {
     );
   }
 }
-
 
 // ---------------------------------------------------------------------------
 // Wordmark

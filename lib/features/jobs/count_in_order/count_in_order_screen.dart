@@ -202,6 +202,7 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
       setState(() {
         _solved = true;
         note = praise;
+        noteKind = JobNoteKind.praise;
       });
       say(praise);
       after(const Duration(milliseconds: 1300), () {
@@ -281,7 +282,8 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
                   'from': '${_chunk.first}',
                   'to': '${_chunk.last}',
                 }),
-                style: AppTypography.bodyStrong.copyWith(color: AppColors.primary),
+                style:
+                    AppTypography.bodyStrong.copyWith(color: AppColors.primary),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -343,17 +345,19 @@ class _CountInOrderScreenState extends State<CountInOrderScreen>
         if (!_inIntro)
           for (var i = 0; i < _choices.length; i++)
             StageItem(
-            center: Offset(
-              mid + (i - (_choices.length - 1) / 2) * mathMin(88.0, (size.width - 16) / 4),
-              size.height - 58,
+              center: Offset(
+                mid +
+                    (i - (_choices.length - 1) / 2) *
+                        mathMin(88.0, (size.width - 16) / 4),
+                size.height - 58,
+              ),
+              width: mathMin(88.0, (size.width - 16) / 4) - 10,
+              height: mathMin(88.0, (size.width - 16) / 4) - 10,
+              child: _ChoiceCard(
+                number: _choices[i],
+                onTap: () => _pick(_choices[i]),
+              ),
             ),
-            width: mathMin(88.0, (size.width - 16) / 4) - 10,
-            height: mathMin(88.0, (size.width - 16) / 4) - 10,
-            child: _ChoiceCard(
-              number: _choices[i],
-              onTap: () => _pick(_choices[i]),
-            ),
-          ),
       ],
     );
   }
@@ -452,7 +456,8 @@ class _ChoiceCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: AppColors.plankDark, width: 2.5),
           boxShadow: const [
-            BoxShadow(color: Color(0x14000000), blurRadius: 4, offset: Offset(0, 2)),
+            BoxShadow(
+                color: Color(0x14000000), blurRadius: 4, offset: Offset(0, 2)),
           ],
         ),
         child: Center(

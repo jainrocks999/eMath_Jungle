@@ -10,6 +10,9 @@ import '../../core/services/reward_progress_service.dart';
 import '../../shared/jungle/jungle_sound.dart';
 import 'job_level.dart';
 
+/// Identifies the kind of text in the shared speech bubble.
+enum JobNoteKind { mission, hint, praise }
+
 /// Runs the rounds of a job: says the mission, counts tries for the parent
 /// report, praises, and moves on.
 ///
@@ -37,6 +40,7 @@ mixin JobSession<T extends StatefulWidget> on State<T> {
 
   /// Short line shown instead of the mission, e.g. a hint or praise.
   String? note;
+  JobNoteKind noteKind = JobNoteKind.mission;
 
   bool get open => !busy && !finished;
 
@@ -91,6 +95,7 @@ mixin JobSession<T extends StatefulWidget> on State<T> {
     setState(() {
       wobbles++;
       note = hint;
+      noteKind = JobNoteKind.hint;
     });
     say(hint);
   }
@@ -111,6 +116,7 @@ mixin JobSession<T extends StatefulWidget> on State<T> {
     setState(() {
       busy = true;
       note = praise;
+      noteKind = JobNoteKind.praise;
     });
     after(const Duration(milliseconds: 350), () => say(praise));
     after(hold, _advance);
@@ -132,6 +138,7 @@ mixin JobSession<T extends StatefulWidget> on State<T> {
       round++;
       busy = false;
       note = null;
+      noteKind = JobNoteKind.mission;
       setUpRound();
     });
     tracker.start();
@@ -144,6 +151,7 @@ mixin JobSession<T extends StatefulWidget> on State<T> {
       busy = false;
       finished = false;
       note = null;
+      noteKind = JobNoteKind.mission;
       wobbles = 0;
       setUpRound();
     });
