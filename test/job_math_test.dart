@@ -31,6 +31,8 @@ void main() {
     test('creates an order with offered fruits including wanted kinds', () {
       final order = FruitOrder.create(math.Random(2), JobLevel.scout, 1);
       expect(order.wanted.isNotEmpty, isTrue);
+      expect(order.offered.length, 3);
+      expect(order.offered.toSet().length, 3);
       for (final fruit in order.wanted.keys) {
         expect(order.offered.contains(fruit), isTrue);
       }

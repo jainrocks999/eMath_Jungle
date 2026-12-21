@@ -25,7 +25,6 @@ class ToucanBasketScreen extends StatefulWidget {
 
 class _ToucanBasketScreenState extends State<ToucanBasketScreen>
     with JobSession, TickerProviderStateMixin {
-  static const fruits = ['banana', 'mango', 'papaya'];
   static const cream = Color(0xFFFFF6E3);
   static const wood = Color(0xFFB5773A);
   static const woodBorder = Color(0xFFC08A48);
@@ -53,6 +52,7 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
 
   OverlayEntry? ghostEntry;
   OverlayEntry? flightEntry;
+  Timer? flightCleanupTimer;
   ValueNotifier<_GhostData?>? ghostNotifier;
 
   @override
@@ -85,7 +85,13 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
   @override
   void dispose() {
     ghostEntry?.remove();
-    flightEntry?.remove();
+    final flight = flightEntry;
+    if (flight != null) {
+      flightEntry = null;
+      flight.remove();
+      flight.dispose();
+    }
+    flightCleanupTimer?.cancel();
     ghostNotifier?.dispose();
     super.dispose();
   }
@@ -204,22 +210,40 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
     Offset to,
     VoidCallback done,
   ) {
-    flightEntry?.remove();
-    final entry = OverlayEntry(
+    flightCleanupTimer?.cancel();
+    flightCleanupTimer = null;
+    final previousFlight = flightEntry;
+    if (previousFlight != null) {
+      flightEntry = null;
+      previousFlight.remove();
+      previousFlight.dispose();
+    }
+    late final OverlayEntry entry;
+    entry = OverlayEntry(
       builder: (_) => _FlyingFruit(
         fruit: fruit,
         from: from,
         to: to,
         still: JungleMotion.still(context),
-        onComplete: () {
-          flightEntry?.remove();
-          flightEntry = null;
-          done();
-        },
+        onComplete: () => finishFlight(entry, done),
       ),
     );
     flightEntry = entry;
     Overlay.of(context).insert(entry);
+    flightCleanupTimer = Timer(
+      const Duration(milliseconds: 600),
+      () => finishFlight(entry, done),
+    );
+  }
+
+  void finishFlight(OverlayEntry entry, VoidCallback done) {
+    if (!identical(flightEntry, entry)) return;
+    flightEntry = null;
+    flightCleanupTimer?.cancel();
+    flightCleanupTimer = null;
+    entry.remove();
+    entry.dispose();
+    done();
   }
 
   void addFruit(String fruit, {Offset? from, bool immediate = false}) {
@@ -263,6 +287,7 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
     setState(() {
       basket.removeAt(index);
       draggingIndex = null;
+      basketHot = false;
       basketBounce++;
       bubbleFruit = null;
     });
@@ -293,7 +318,7 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
       speak('First, put fruits in the basket!');
       return;
     }
-    for (final fruit in fruits) {
+    for (final fruit in order.offered) {
       if (!order.wanted.containsKey(fruit) && count(fruit) > 0) {
         setState(() {
           serveWiggle++;
@@ -597,13 +622,14 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
   }
 
   Widget fruitTrays() {
+    final offered = order.offered;
     return SizedBox(
       height: 84,
       child: Row(
         children: [
-          for (var i = 0; i < fruits.length; i++) ...[
+          for (var i = 0; i < offered.length; i++) ...[
             if (i > 0) const SizedBox(width: 8),
-            Expanded(child: fruitTray(fruits[i])),
+            Expanded(child: fruitTray(offered[i])),
           ],
         ],
       ),
@@ -754,11 +780,11 @@ class _ToucanBasketScreenState extends State<ToucanBasketScreen>
                     },
                     onFruitPanEnd: (index, position) {
                       hideGhost();
-                      setState(() {
-                        draggingIndex = null;
-                        basketHot = false;
-                      });
                       if (dropZone.contains(position)) {
+                        setState(() {
+                          draggingIndex = null;
+                          basketHot = false;
+                        });
                         bounceBasket();
                       } else {
                         takeFruit(index, releasePoint: position);
